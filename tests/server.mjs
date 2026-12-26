@@ -4,6 +4,7 @@ export async function serve(mode='local'){
   const env={...process.env,APP_ENV:mode,NEXT_PUBLIC_SUPABASE_URL:'',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'',SITE_ORIGIN:'https://example.org',NEXT_TELEMETRY_DISABLED:'1'}
   delete env.SUPABASE_ACCESS_TOKEN
   delete env.Q2_TEMP
+  delete env.Q4_TEMP
   if(mode==='identity'){
     env.APP_ENV='development'
     env.NEXT_PUBLIC_SUPABASE_URL='https://identity-test.supabase.co'

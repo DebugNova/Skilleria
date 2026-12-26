@@ -42,6 +42,7 @@ export type Database = { public: {
   }
   Views: Record<never,never>
   Functions: {
+    commission_board_v1: { Args: Record<PropertyKey,never>, Returns: unknown }
     work_board_v1: { Args: Record<PropertyKey,never>, Returns: unknown }
     search_catalog: { Args: { q: string, area: string, kind: string, after_id: number | null }, Returns: unknown }
   }

@@ -1,3 +1,4 @@
+import {commissionPath} from '@/domain/commissions'
 import {workPath} from '@/domain/work'
 import {Identity} from '@/features/identity'
 import {identityRoute,returnPath} from '@/domain/identity'
@@ -20,7 +21,7 @@ async function context(props:Props){
 }
 export async function generateMetadata(props:Props){
   const {page,lang,t,query,path}=await context(props)
-  if(identityRoute(path)||workPath(path)&&process.env.APP_ENV==='development')return {title:(path.startsWith('p/')||path==='passport'?t.passport:translate(lang)('dashboard'))+' | Skilleria',robots:{index:false,follow:false}}
+  if(identityRoute(path)||(workPath(path)||commissionPath(path))&&process.env.APP_ENV==='development')return {title:(path.startsWith('p/')||path==='passport'?t.passport:translate(lang)('dashboard'))+' | Skilleria',robots:{index:false,follow:false}}
   const site=origin(process.env.APP_ENV,process.env.SITE_ORIGIN)
   const index=!!site&&lang==='en'&&page!==null&&page!=='unavailable'&&page!=='error'&&!Object.keys(query).length
   const description=page==='hire'?t.hireBody:page==='careers'?t.passInfo:page==='services'?t.servicesInfo:page==='freelance'?t.remoteInfo:
@@ -30,7 +31,7 @@ export async function generateMetadata(props:Props){
 }
 export default async function Page(props:Props){
   const {page,lang,t,query,path}=await context(props)
-  if(identityRoute(path)||workPath(path)&&process.env.APP_ENV==='development'){
+  if(identityRoute(path)||(workPath(path)||commissionPath(path))&&process.env.APP_ENV==='development'){
     const {APP_ENV:env,NEXT_PUBLIC_SUPABASE_URL:url,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:key}=process.env
     const config=env==='development'&&url&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)&&key?.startsWith('sb_publishable_')?{url,key}:null
     const next=returnPath(['join','login','recover'].includes(path)&&typeof query.next==='string'?query.next:'/'+path)

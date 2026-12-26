@@ -2,7 +2,7 @@
 
 [Project](../README.md) / [Status](../STATUS.md) / [Release](release.md)
 
-[Phase 1 results](phase-1-evidence.md) cover Q1. [Phase 2 results](phase-2-evidence.md) cover development Q2. [Phase 3 evidence](phase-3-evidence.md) covers the four employment journeys and hosted races. Q4–Q6 remain pending.
+[Phase 1 results](phase-1-evidence.md) cover Q1. [Phase 2 results](phase-2-evidence.md) cover development Q2. [Phase 3 evidence](phase-3-evidence.md) covers the four employment journeys and hosted races. [Phase 4 evidence](phase-4-evidence.md) covers Q4. Q5 and Q6 remain pending.
 
 ## Shared checks for all phases
 
@@ -35,10 +35,10 @@
 
 ## Q4 · Services and Freelance
 
-- [ ] Q4.1 Compare quotes, expire one, accept another and prevent overlapping bookings. Verify the rejected provider cannot see the private address.
-- [ ] Q4.2 Reschedule, add agreed extras, complete and rebook. Reject unauthorized price changes and preserve the original slot after failed rescheduling.
-- [ ] Q4.3 Award a project once. Approve one milestone, request a revision on another and dispute delivery. Preserve file versions and deny other bidders access.
-- [ ] Q4.4 Block and report a participant. Check that attachments, unread counts and reconnect behavior respect membership.
+- [x] Q4.1 Compare quotes, expire one, accept another and prevent overlapping bookings. Verify the rejected provider cannot see the private address.
+- [x] Q4.2 Reschedule, add agreed extras, complete and rebook. Reject unauthorized price changes and preserve the original slot after failed rescheduling.
+- [x] Q4.3 Award a project once. Approve one milestone, request a revision on another and dispute delivery. Preserve file versions and deny other bidders access.
+- [x] Q4.4 Block and report a participant. Check that attachments, unread counts and reconnect behavior respect membership.
 
 ## Q5 · Commerce and trust
 

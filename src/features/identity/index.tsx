@@ -1,5 +1,8 @@
 'use client'
 /* eslint-disable @next/next/no-html-link-for-pages -- Full navigations discard private views. */
+import { Commissions } from '../commissions'
+import { labelsFor } from '../commissions/copy'
+import { commissionPath } from '@/domain/commissions'
 import { Work } from '../work'
 import { words } from '../work/copy'
 import { workPath } from '@/domain/work'
@@ -252,6 +255,8 @@ export function Identity({ lang, config, path, next }: Props) {
           {profile ? <PassportCard profile={profile} lang={lang} /> : <p role="alert">{l('expired')}</p>}
         </div>
       )
+    if (view === 'guest' && /^(services|freelance|projects)(\/|$)/.test(path) && commissionPath(path))
+      return <Commissions client={client} path={path} lang={lang} signed={false} />
     if (view === 'guest' && (path === 'work' || path.startsWith('work/')))
       return <Work client={client} path={path} lang={lang} />
     if (view === 'guest' && (path === 'hire' || path === 'careers')) {
@@ -347,7 +352,15 @@ function Account({ c, path, invite }: { c: Controls; path: string; invite: strin
         {logout}
       </>
     )
-  if (workPath(path)) return <Work key={a.id} account={c} client={client} lang={lang} path={path} />
+  const commissions = <Commissions key={a.id} client={client} lang={lang} path={path} />
+  if (commissionPath(path)) return commissions
+  if (workPath(path))
+    return (
+      <>
+        <Work key={a.id} account={c} client={client} lang={lang} path={path} />
+        {['inbox', 'schedule'].includes(path) && commissions}
+      </>
+    )
   const active = tabs.find(([k]) => k === section)?.[0] ?? 'dashboard'
   return (
     <div className="desk">
@@ -364,6 +377,9 @@ function Account({ c, path, invite }: { c: Controls; path: string; invite: strin
               </a>
             ),
           )}
+          <a href="/services">{t.services}</a>
+          <a href="/provider">{l('provider')}</a>
+          <a href="/freelance">{t.freelance}</a>
           <a href="/applications">{words(lang)('applications')}</a>
           <a href="/schedule">{words(lang)('schedule')}</a>
           <a href="/saved">{words(lang)('saved')}</a>
@@ -413,6 +429,7 @@ function Account({ c, path, invite }: { c: Controls; path: string; invite: strin
         {active === 'admin' && (
           <>
             <Admin {...c} />
+            {w.authority && commissions}
             {w.authority && <Work account={c} client={client} lang={lang} path="admin" />}
           </>
         )}
@@ -429,23 +446,25 @@ function Account({ c, path, invite }: { c: Controls; path: string; invite: strin
                 <strong>
                   {!m.seen && '● '}
                   {l('event')} ·{' '}
-                  {words(lang)(m.kind) !== m.kind
-                    ? words(lang)(m.kind)
-                    : l(
-                        (
-                          {
-                            consent: 'onboarding',
-                            create: 'create',
-                            review: 'review',
-                            submit: 'submit',
-                            accept: 'accept',
-                            remove: 'remove',
-                            leave: 'leave',
-                            transfer: 'transfer',
-                            report: 'report',
-                          } as Record<string, Label>
-                        )[m.kind] ?? 'event',
-                      )}
+                  {m.kind.startsWith('commission.')
+                    ? labelsFor(lang)(m.kind.slice(11))
+                    : words(lang)(m.kind) !== m.kind
+                      ? words(lang)(m.kind)
+                      : l(
+                          (
+                            {
+                              consent: 'onboarding',
+                              create: 'create',
+                              review: 'review',
+                              submit: 'submit',
+                              accept: 'accept',
+                              remove: 'remove',
+                              leave: 'leave',
+                              transfer: 'transfer',
+                              report: 'report',
+                            } as Record<string, Label>
+                          )[m.kind] ?? 'event',
+                        )}
                 </strong>
                 <time>{date(m.created, lang)} IST</time>
               </div>

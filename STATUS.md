@@ -1,17 +1,17 @@
 # Skilleria project status
 
-**26 December 2026 · Phase 3 verified in development · Phase 4 awaits founder instruction**
+**26 December 2026 · Phase 4 verified in development · Phase 5 awaits founder instruction**
 
 Open [development instructions](docs/development.md) for desktop, phone and test commands. Use the Git checkout of [DebugNova/Skilleria](https://github.com/DebugNova/Skilleria) on main. The old Desktop planning folder lacks the implementation. Keep one working copy.
 
-**Resume here** — Phase 3 is complete for synthetic development. Read [Q3 evidence](docs/phase-3-evidence.md), [decisions](DECISIONS.md) and the [Phase 4 handoff](prompt.md#phase-04--services-and-freelance). Wait for explicit founder instruction before starting Phase 4. On authorization, fetch origin/main, verify Actions, confirm all three Mumbai migrations and rerun Q1–Q3 and the hosted smoke test. No release, real registration, paid provider or external email is authorized.
+**Resume here** — Phase 4 is complete for synthetic development. Read [Q4 evidence](docs/phase-4-evidence.md), [decisions](DECISIONS.md) and the [Phase 5 handoff](prompt.md#phase-05--commerce-trust-and-support). Wait for explicit founder instruction. On authorization, fetch origin/main, verify the push run and all four Mumbai migrations, rerun npm run test:hosted and npm run check, then establish the approved sandbox and pricing scope. No release, real registration, paid provider or external contact is authorized.
 
 | Phase | State | Evidence or requirement |
 |---|---|---|
 | [01](phases/01-foundation.md) | Verified | [Q1](docs/qa.md) and [test record](docs/phase-1-evidence.md) |
 | [02](phases/02-identity.md) | Verified | [Q2 development results and limits](docs/phase-2-evidence.md) |
 | [03](phases/03-work.md) | Verified | [Q3 hiring journeys, permission checks and races](docs/phase-3-evidence.md) |
-| [04](phases/04-services-freelance.md) | Pending | Bookings, proposals and delivery tests |
+| [04](phases/04-services-freelance.md) | Verified | [Q4 competing quotes, scheduling, contracts, private files and disputes](docs/phase-4-evidence.md) |
 | [05](phases/05-payments-trust.md) | Pending | Sandbox payments, disputes and reconciliation |
 | [06](phases/06-release.md) | Pending | Production evidence and founder sign-off |
 
@@ -21,12 +21,16 @@ Use Pending / Ready / In progress / Blocked / Verified. Keep a partially blocked
 
 | Environment | Target | Last applied migration | Last verified |
 |---|---|---|---|
-| Local | Disposable PGlite PostgreSQL | 20261226115602 | 26 December 2026 |
-| Hosted development | skilleria-dev, Mumbai, Free | 20261226115602 | 26 December 2026 via MCP and HTTPS |
+| Local | Disposable PGlite PostgreSQL | 20261226173326 | 26 December 2026 |
+| Hosted development | skilleria-dev, Mumbai, Free | 20261226173326 | 26 December 2026 via MCP and HTTPS |
 | Preview | No deployment | None | Never |
 | Production | No deployment | None | Never |
 
 ## Evidence log
+
+**26 December 2026 · Phase 4 · Codex** — Clean main matched 8d34e14 and the [preceding workflow](https://github.com/DebugNova/Skilleria/actions/runs/51980307149) passed. Updated src/features/commissions, src/domain/commissions.ts, account routes, three languages, styling, generated types, migration, scripts, tests, Windows CI and docs. Applied 20261226173326_commissions once via MCP after confirming all prior history. Passed npm ci --no-audit --no-fund, npm run db:types, npm run check, npm run test:hosted and manual authenticated tests/hosted-commissions.mjs. [Full evidence](docs/phase-4-evidence.md) records repaired failures, skipped device and policy checks and informational advisors including the composite winner foreign key. Confirmed zero remaining synthetic users, staff, sessions and projects. The commit containing this update identifies the submission.
+
+**Try Phase 4** — [Connected development](docs/development.md#try-phase-4) includes /services, /provider and /freelance. Overlapping reservations and duplicate awards failed. A corrected design was accepted, then a second milestone disputed. Payments remain disabled. No deployment, real service, customer contact or new spend. The ₹50,000 development and ₹3,00,000 marketing ceilings are unchanged.
 
 **26 December 2026 · Phase 3 follow-up · Codex** — [8569ba6](https://github.com/DebugNova/Skilleria/commit/8569ba679cf278e27748c8de6699fdd1b424d02b) matched origin/main and tree a843a19. Its [Windows Actions run](https://github.com/DebugNova/Skilleria/actions/runs/51945451226) passed. A populated phone review exposed two presentation defects. Updated src/features/work/index.tsx, src/app/identity.css and tests/work-browser.mjs to separate the hiring destination from the confirmation action and keep white text on teal listing links. The hosted smoke test passed again. No new migration, cost or deployment. See [follow-up evidence](docs/phase-3-evidence.md#populated-screen-review).
 

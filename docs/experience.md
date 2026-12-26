@@ -59,3 +59,9 @@ In connected development, /work supports a URL-backed role, area, kind and optio
 Use /hire for the approved team editor, opted-in availability and pipeline. /careers brings together CVs, selected evidence, application history and internal guidance. /applications, /schedule and /inbox share the same participant view with timeline, offer differences by version, attendance, private thread and reporting. /admin also shows hiring moderation and the exception queue. Restricted operations use the database contracts even when invoked directly.
 
 Dates use India time. Enter rupees in the editor. The client converts to integer paise before submitting. Recheck on foreground, reconnect and a 15-second foreground interval. Attendance code entry opens 30 minutes before a shift. A change in offer version clears the acceptance checkbox. Delivery is in-app only.
+
+## Implemented in Phase 4
+
+Connected development uses /services and /services/[uuid] for moderated service discovery and requests. /provider lists availability and appointments by time. Open /bookings/[uuid] from My activity to compare quotes, manage changes and finish the visit. Use /freelance and /projects/[uuid] to browse reviewed briefs. /contracts/[uuid] is the participant workspace from draft through delivery. /schedule, /inbox, /notifications and /admin combine applicable journeys. All these development pages are noindex. The released public catalog flags remain off.
+
+Separate the original quote from later versions and mutually agreed changes. Transaction status always shows payments disabled. The address, conversation and files stay out of public responses, URLs and page metadata. After reconnect, recheck participants and reload the latest page. Earlier messages use the oldest visible ID as a cursor. [Walkthrough](development.md#try-phase-4).

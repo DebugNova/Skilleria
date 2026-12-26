@@ -16,10 +16,10 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/unit.test.mjs",
     "test:hosted": "node --env-file=.env.development.local scripts/verify-hosted.mjs",
-    "test:db": "node scripts/database.mjs && node tests/identity.mjs && node tests/work.mjs",
+    "test:db": "node scripts/database.mjs && node tests/identity.mjs && node tests/work.mjs && node tests/commissions.mjs",
     "db:types": "node scripts/database.mjs --generate",
     "test:integration": "node --test tests/integration.test.mjs",
-    "test:browser": "node tests/browser.mjs && node tests/identity-browser.mjs && node tests/work-browser.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/identity-browser.mjs && node tests/work-browser.mjs && node tests/commission-browser.mjs",
     "check": "npm run lint && npm run typecheck && npm test && npm run test:db && npm run build && npm run test:integration && npm run test:browser"
   },
   "dependencies": {

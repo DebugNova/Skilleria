@@ -57,15 +57,24 @@ export async function fixture(context, db) {
             JSON.stringify({ sub: id, session_id: session, aal: 'aal2' }),
           ])
           await tx.exec('set local role ' + (signed ? 'authenticated' : 'anon'))
-          const res = path.endsWith('/work_v1')
-            ? await tx.query('select public.work_v1($1,$2) as data', [cmd, payload])
-            : path.endsWith('/work_board_v1')
-              ? await tx.query('select public.work_board_v1() as data')
-              : cmd
-                ? await tx.query('select public.identity_v1($1,$2) as data', [cmd, payload])
-                : await tx.query('select public.passport_v1($1) as data', [secret])
+          const res = path.endsWith('/commission_v1')
+            ? await tx.query('select public.commission_v1($1,$2) as data', [cmd, payload])
+            : path.endsWith('/commission_board_v1')
+              ? await tx.query('select public.commission_board_v1() as data')
+              : path.endsWith('/work_v1')
+                ? await tx.query('select public.work_v1($1,$2) as data', [cmd, payload])
+                : path.endsWith('/work_board_v1')
+                  ? await tx.query('select public.work_board_v1() as data')
+                  : cmd
+                    ? await tx.query('select public.identity_v1($1,$2) as data', [cmd, payload])
+                    : await tx.query('select public.passport_v1($1) as data', [secret])
           return res.rows[0].data
         })
+        // Lose the acknowledgement after a committed message. Retrying must reuse its request ID.
+        if (interrupt && cmd === 'post') {
+          interrupt = false
+          return route.abort()
+        }
         return route.fulfill({
           status: 200,
           contentType: 'application/json',

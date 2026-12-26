@@ -13,4 +13,8 @@ if(error||!data?.available||data.areas?.length!==5||!Array.isArray(data.items)){
   const privateRead=await db.rpc('work_v1',{cmd:'load',payload:{}}).abortSignal(AbortSignal.timeout(8000))
   if(board.error||!Array.isArray(board.data)||privateRead.error?.code!=='42501')throw Error('Check work migration and anonymous grants')
   console.log('Hosted work board read and anonymous private denial passed')
+  const listings=await db.rpc('commission_board_v1').abortSignal(AbortSignal.timeout(8000))
+  const denied=await db.rpc('commission_v1',{cmd:'load',payload:{}}).abortSignal(AbortSignal.timeout(8000))
+  if(listings.error||!Array.isArray(listings.data.services)||!Array.isArray(listings.data.briefs)||denied.error?.code!=='42501')throw Error('Check commission migration and anonymous grants')
+  console.log('Hosted service and freelance discovery and anonymous private denial passed')
 }

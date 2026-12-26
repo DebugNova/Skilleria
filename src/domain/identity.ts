@@ -22,7 +22,7 @@ export function identityRoute(path: string) {
 export function returnPath(value: string | null) {
   if (
     !value ||
-    !/^\/(applications|saved|schedule|inbox|work\/[a-f0-9-]{36}|dashboard|settings|passport|provider|onboarding|notifications|admin|business(\/[a-f0-9-]{36})?|(work|services|freelance|careers|hire)(\?[^#\\\s]*)?)$/.test(
+    !/^\/(applications|saved|schedule|inbox|(work|services|projects|contracts|bookings)\/[a-f0-9-]{36}|dashboard|settings|passport|provider|onboarding|notifications|admin|business(\/[a-f0-9-]{36})?|(work|services|freelance|careers|hire)(\?[^#\\\s]*)?)$/.test(
       value,
     )
   )

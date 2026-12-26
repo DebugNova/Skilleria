@@ -191,6 +191,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      commission_board_v1: { Args: Record<PropertyKey, never>; Returns: Json }
+      commission_v1: { Args: { cmd: string; payload: Json }; Returns: Json }
       identity_v1: { Args: { cmd: string; payload: Json }; Returns: Json }
       passport_v1: { Args: { secret: string }; Returns: Json }
       search_catalog: {

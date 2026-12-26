@@ -62,3 +62,15 @@ Open the checkout containing package.json and src, under OneDrive/Documents/Chat
 5. For a salaried role use a weekday start, monthly pay and a ceiling. Compare versions, accept and confirm hire. Part-time uses digits 1 through 7 for Monday through Sunday, with one optional skipped date. A skilled contract uses daily occurrences and an exact Passport certificate claim.
 
 For a repeatable demonstration without an account or email, run `npm.cmd run build` followed by `node tests/work-browser.mjs`. The automated Chromium and WebKit contexts use synthetic Auth transport and actual PostgreSQL migrations. `node tests/work.mjs` covers attendance, privacy, negative cases and transitions. See [development evidence](phase-3-evidence.md) for separate concurrent HTTPS checks. Never point local test fixtures at hosted data.
+
+## Try Phase 4
+
+Use connected development with separate authorized synthetic sessions. The anonymous development boards start empty after cleanup. For a self-contained demonstration without hosted credentials run `npm.cmd run build`, then `node tests/commission-browser.mjs`. This exercises actual local PostgreSQL in two browser engines. It writes synthetic screenshots under ignored test-results. Run `node tests/commissions.mjs` for competing offers, overlap denial, limited roles and additional terminal outcomes.
+
+1. Open /provider as each of two different providers. List cleaning in Dispur, covering the visit plus travel each way. Enter the price basis and synthetic training. A distinct designated reviewer checks each listing on /admin.
+2. On /services filter for Dispur and cleaning. Choose both providers. Enter a request with a separate synthetic address and optional room image. Set acceptance before the visit. Open My activity on each side. Providers send separate quotes with an expiry no later than the request cutoff. Compare the totals and select one.
+3. The selected provider confirms on /provider. Try a time change or extra with the other party's approval. Mark arrival from 30 minutes before the visit, submit completion evidence and have the customer confirm. Request again for new terms.
+4. On /freelance save a design brief and send it for review. A separate reviewer opens it. Two freelancers can propose their own price breakdowns. Put the proposal expiry before the first due date and both milestones within the brief deadline. Keep each rate positive and the sum equal to the total. Agree on a revision limit of at least one to try a correction.
+5. Shortlist, discuss and accept one proposal. From My activity the freelancer starts the first milestone and submits a test text file. Ask for a revision, submit again and compare both private versions before approval. Dispute the second delivery with a reason. Try the conversation, attachment preview, unread marker and block controls. Blocking stops future contact and access to shared files. Preserve the agreement for review.
+
+Use rupees in forms and IST for all dates. No payment, refund or real service is available. See [development evidence](phase-4-evidence.md).

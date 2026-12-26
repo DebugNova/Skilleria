@@ -67,6 +67,8 @@ Complete the phase checklist and docs/qa.md group Q4 plus affected regressions. 
 [Read the phase plan](phases/05-payments-trust.md)
 
 ```text
+Wait for explicit Phase 5 founder instruction. Use the main checkout under OneDrive/Documents/ChatGPT/skilleria. Confirm origin/main, inspect the latest push workflow and read docs/phase-4-evidence.md. Check skilleria-dev in Mumbai on Free and preserve 20261226064920, 20261226103909, 20261226115602 and 20261226173326. Do not replay or reset hosted history. Rerun npm run test:hosted and npm run check. Preserve separate approval, dispute and payment states. Use synthetic inputs only and no unapproved partner activation. After completing the phase, verify the GitHub push, commit, tree and workflow under D07.
+
 Implement Phase 5 of Skilleria in the existing skilleria folder. Read AGENTS.md, STATUS.md, DECISIONS.md, phases/05-payments-trust.md and its linked references. Inspect the working tree and verify prerequisites before editing. Preserve existing work.
 
 Implement approved employer plans, entitlements, transparent pricing and provider-backed transactions in sandbox mode. Add idempotent webhooks, refunds, transfer tracking, reconciliation, reviews, reporting, appeals, moderation, audit logs and support operations. Test duplicate and delayed events, a failed payout and a disputed wage. Reconcile the test balances. Do not handle live money. If partner approval is missing, complete independent work and state exactly which provider checks remain open.

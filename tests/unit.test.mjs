@@ -70,3 +70,22 @@ test('employment search uses IST weeks, schedule exceptions and combined filters
   assert.equal(returnPath('/'+path),'/'+path)
   assert.equal(returnPath('/work/../../evil'),'/dashboard')
 })
+
+import {paise,commissionPath,payments} from '../src/domain/commissions.ts'
+test('commission route, exact paise and disabled payment adapter',()=>{
+  assert.equal(paise('123456.78'),12345678)
+  assert.equal(paise('0.29'),29)
+  for(const v of ['0.001','-1','1e3','Infinity',''])assert.throws(()=>paise(v))
+  for(const path of ['services','provider','freelance','contracts/00000000-0000-4000-8000-000000000000']){
+    assert.ok(commissionPath(path))
+    assert.equal(returnPath('/'+path),'/'+path)
+  }
+  assert.ok(!commissionPath('contracts/../../admin'))
+  const review={total:50500,payoutBasis:50500,currency:'INR',payment:'disabled',revision:1}
+  assert.deepEqual(payments.review(review),review)
+  assert.throws(()=>payments.review({...review,total:0}))
+  for(const status of ['approved','paid','funded','failed']) {
+    assert.throws(()=>payments.receive({status,environment:'test'}),/DISABLED/)
+    assert.throws(()=>payments.review({...review,payment:status}),/INVALID/)
+  }
+})

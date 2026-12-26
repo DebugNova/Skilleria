@@ -2,7 +2,7 @@
 
 [Project](../README.md) / [Supabase](supabase.md) / [Operations](operations.md)
 
-This is a logical design for reviewed migrations. The catalog, identity and Phase 3 employment groups exist in hosted development. Later groups remain planned. Use stable IDs, explicit foreign keys, timezone-aware timestamps, unique keys and checked state transitions. Store INR as integer paise and currency. Store instants in UTC and recurring rules with their intended local zone.
+The catalog, identity, employment, service and freelance groups exist in hosted development. Later groups remain planned. Use stable IDs, explicit foreign keys, timezone-aware timestamps, unique keys and checked state transitions. Store INR as integer paise and currency. Store instants in UTC and recurring rules with their intended local zone.
 
 ## Logical records
 
@@ -114,3 +114,23 @@ Use local YYYY-MM-DDTHH:mm strings interpreted in Asia/Kolkata. Time ranges are 
 - Contract adds scope, lastDay, certificate, safety and supervisor. Track daily occurrences through the inclusive end date, at most 181 days.
 
 Complete an assignment after all its shifts have been resolved and at least one worked. Exactly one outcome record may reference the application. The audit event ID ties timeline and outbox writes together. Development metrics count completions and withdrawals/cancellations by listing and minutes to first fill. Keep them out of pilot reporting.
+
+## Phase 4 services and freelance
+
+Use the [RPCs](openapi.yaml) on isolated development only. commission_board_v1 exposes approved service terms and open moderated briefs. commission_v1 checks the confirmed session, eligibility and account status through the identity dispatcher. Staff authority requires the designated factor and MFA. The private tables have no client grants. One person acts for themselves in each project. A recruiter cannot act for a colleague.
+
+Pass cmd and payload. Call load for permitted projects, participant history, approved or pending own services and scoped review queues. Use request UUID on every mutation, version for the locked project or listing, bid and bidVersion for existing offers, step for a milestone. One action commits with audit, fingerprint and applicable outbox events. Reuse the UUID with identical inputs after an uncertain response. A changed retry fails. New bids and chat do not invalidate unrelated offers. STALE requires reloading. DENIED, INVALID, EXPIRED, CONFLICT, OVERLAP, LIMIT and SESSION leave the prior state intact. The separate read cursor and message ID are independent of agreement version.
+
+| Commands | Terms and rules |
+|---|---|
+| offerService, approveService, pauseService, prohibit | Send private credential plus title, category cleaning or organising, areas, rate, basis, start, end, optional pause and resume, and buffer minutes each way. A separate reviewer must approve with a note. Approval lasts up to 90 days within the window. Pause and replace a listing for different terms. Each listing describes one window. |
+| requestQuotes | Choose one to five distinct providers with service id and version. Send title, area, category, scope, start, end and expires in terms. Send address separately, optional photo and consent. Each invited provider has a distinct thread. Only the buyer and selected provider can read the address during reservation, confirmation and arrival. Delivery removes provider access. A repeat creates a fresh request. |
+| brief, submitBrief, publishBrief, prohibit | Save title, scope, skills, budget, deadline, ownership, confidentiality and expires. Submit for independent moderation. Staff record reasons. Only approved, unexpired briefs accept proposals. |
+| bid, shortlistBid, refuse, award | Seller consents to scope, exclusions and expires. Local quote adds start, end, base, materials and visit. Remote proposal adds a first display label, portfolio, availability, total and plan of 1–8 items with title, due, rate and revision limit from 0–10. Due dates increase after expiry through the deadline. Rates sum to the proposed total within budget. New offers append a version. Buyer accepts the latest exact bid version once. The project points to a single winning bid within that project. Other conversations close. |
+| confirmBooking, remind, move, extra, agree, declineChange | Award reserves a buffered slot. The provider confirms. A reminder is in-app. Either side proposes start and end or an amount and reason. The other must consent. Recheck travel, break, availability, job and booking conflicts on approval before replacing the original range. Both service reservation and employment acceptance take the same transaction lock by worker. |
+| arrive, absent, deliver, finish, complaint, cancelProject | Arrival opens 30 minutes before start. Absence requires a reason after 15 minutes. Record evidence and obtain customer confirmation. A complaint preserves the issue and stops normal progress. Cancel before arrival or during active project work with a reason. Keep accepted milestones intact. |
+| amend, beginStep, submitStep, revise, approveStep, disputeStep | Either party can request a written addendum by agreement while active. It cannot silently rewrite the original price or plan. Freelancer starts and delivers a new immutable version. Client requests a bounded revision with reason or accepts the submission. All accepted completes the project. Either party can dispute outstanding work and freeze progression. |
+| post, older, readPosts, block, removeBid, reportTask | Send a note with consent and optional file. Get the latest 20 on load or an earlier page using bid and before. Mark through a message ID in the thread. Either side may block. Buyer may remove before award. Stop contact and attachment access on removal. Preserve agreement history. Report with a reason, limited to five per day. |
+| preview | Pass the opaque file ID. Recheck current context each time. Allow plain text up to 65,536 bytes for chat and submissions or up to 320 × 320 raw RGB pixels for photos and previews. No storage URL. Originals and metadata are discarded. |
+
+All monetary inputs are integer INR paise. All wall times use Asia/Kolkata. The database computes service labour + materials + visit and later agreed extras. The customer or client sees the total, zero fee and discount, gross provider basis and payment disabled. No cancellation charge, tax calculation, payout or funding status exists. The Phase 5 adapter rejects all events. See [evidence and limits](phase-4-evidence.md).

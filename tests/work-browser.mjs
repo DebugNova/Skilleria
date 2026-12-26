@@ -52,21 +52,21 @@ async function exercise(engine, executablePath) {
     const text = (page, label) => page.getByText(label, { exact: true }).first()
     const saved = async (page) => {
       await page
-        .locator('.workDesk [role=status]')
+        .locator('.workDesk:not(.commissions) [role=status]')
         .getByText('Saved', { exact: true })
-        .or(page.locator('.workDesk .note', { hasText: 'Saved' }))
+        .or(page.locator('.workDesk:not(.commissions) .note', { hasText: 'Saved' }))
         .first()
         .waitFor()
     }
     const open = async (page, path) => {
       await page.goto(local.url + path)
-      await page.locator('.workDesk fieldset').waitFor()
+      await page.locator('.workDesk:not(.commissions) fieldset').waitFor()
     }
     for (const width of [320, 360, 390, 768, 1024, 1440]) {
       await p.setViewportSize({ width, height: 900 })
       for (const lang of ['hi', 'as', 'en']) {
         await open(p, '/hire?lang=' + lang)
-        await p.locator('.workDesk details summary').first().click()
+        await p.locator('.workDesk:not(.commissions) details summary').first().click()
         await fit(p)
         if (engine === chromium && lang === 'en' && [320, 1440].includes(width)) await inspect(p)
       }
@@ -125,7 +125,7 @@ async function exercise(engine, executablePath) {
       await click(p, 'Submit for review')
       await text(p, 'Under review').waitFor()
       await open(r, '/admin')
-      const decision = r.locator('.workDesk form').first()
+      const decision = r.locator('.workDesk:not(.commissions) form').first()
       await decision.locator('[name=note]').fill('Test terms checked')
       await click(decision, 'Approve and open')
       await saved(r)
@@ -142,7 +142,7 @@ async function exercise(engine, executablePath) {
         if (engine === chromium) await inspect(b)
         worker.interrupt()
         await click(b, 'Apply free')
-        await b.locator('.workDesk [role=alert]').waitFor()
+        await b.locator('.workDesk:not(.commissions) [role=alert]').waitFor()
       }
       await click(b, 'Apply free')
       await saved(b)
