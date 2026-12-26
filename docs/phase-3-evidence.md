@@ -27,6 +27,12 @@ Chromium 161.0.8219.4 and WebKit 27.2 ran the public, identity and work journeys
 
 Further checks included denial of direct reads and writes on all nine new tables as anon and authenticated, denied direct snapshot execution, recruiter revocation, alerts, favourite roles, opt-in talent lists, block and report, retained message evidence and staff self-review denial. A browser interrupted the first application request and retried. Local tests move only synthetic shift times to exercise real-time boundaries without waiting. PGlite serializes transactions. Only the hosted HTTPS tests establish independent concurrent database behavior.
 
+## Populated screen review
+
+The [first push passed CI](https://github.com/DebugNova/Skilleria/actions/runs/51945451226). Review of synthetic screenshots exposed a destination labelled “Confirm hire” and a low-contrast “Work terms” link. The heading and navigation now use “Hire Talent” in the selected language. The action still reads “Confirm hire”. The shared account link style now leaves primary buttons alone. Added regression assertions for the employer heading and worker tab, plus Chromium axe on populated results. Confirmed white text on the teal link at 390 CSS pixels. A fresh local production build using development configuration served /, /work, /hire and /careers with HTTP 200 and no page error alerts.
+
+After both fixes, npm run check and npm run test:hosted passed again. The full local suite included all seven unit tests, five HTTP tests, role and workflow checks, production build and all four browser journeys in both engines.
+
 ## Hosted method and cleanup
 
 MCP confirmed skilleria-dev in Mumbai on Free with no users, two existing migrations and the intended tables. Preserved 20261226064920_catalog and 20261226103909_identity. Applied 20261226115602_work once, reconciled the CLI-created local filename and verified hosted history. Security and performance advisors showed 20 informational RLS-without-policy notices for deliberately private tables and 19 informational unused indexes. No warning or error in either report.

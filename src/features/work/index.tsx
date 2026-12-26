@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { type Client, type Controls, type Data } from '../identity/client'
 import { translate } from '../identity/copy'
-import { type Locale } from '@/i18n'
+import { copy, type Locale } from '@/i18n'
 import { routes, type Listing, type Workspace } from '@/domain/work'
 import { words } from './copy'
 import { type Context } from './terms'
@@ -120,20 +120,21 @@ export function Work({
       : section === 'inbox' ||
         (a.mine && (section !== 'schedule' || a.state === 'accepted' || a.state === 'hired')),
   )
+  const destination = (key: string) => key === 'hire' ? copy[lang].hire : l(key)
   const showApps = ['applications', 'careers', 'hire', 'schedule', 'inbox'].includes(section)
   return (
     <div className="workDesk">
       {!admin && (
         <>
           <div className="row">
-            <h1>{l(section)}</h1>
+            <h1>{destination(section)}</h1>
             {account && <span className="pill">{i(account.w.account.active_role)}</span>}
           </div>
           {account && (
             <nav className="workTabs" aria-label={l('applications')}>
               {routes.map((k) => (
                 <a key={k} href={'/' + k} aria-current={k === section ? 'page' : undefined}>
-                  {l(k)}
+                  {destination(k)}
                 </a>
               ))}
               <a href="/dashboard">{i('dashboard')}</a>

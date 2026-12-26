@@ -52,10 +52,10 @@ html:not([lang='en']) .identity h1 {
   font-weight: 620;
   max-width: 100%;
 }
-.identity :is(a, button:not(.btn), summary) {
+.identity :is(a:not(.btn), button:not(.btn), summary) {
   color: var(--dark);
 }
-.identity :is(a, button:not(.btn), summary):hover {
+.identity :is(a:not(.btn), button:not(.btn), summary):hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }

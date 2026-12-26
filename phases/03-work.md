@@ -40,4 +40,6 @@ A Guwahati caterer needs two servers. Three eligible people accept concurrently.
 - [x] Four work paths function end to end. Capacity and schedule constraints survive concurrent requests. No staff bypass or cross-business exposure. Direct payment claims cannot create a platform receipt. Public activation waits for Phase 6.
 - [x] Update [STATUS.md](../STATUS.md) with evidence and [DECISIONS.md](../DECISIONS.md) with any change. Report remaining risks.
 
+The [populated screen review](../docs/phase-3-evidence.md#populated-screen-review) covers the signed-in heading and mobile link contrast fixes.
+
 Next only on new founder instruction — [Phase 04](04-services-freelance.md).
