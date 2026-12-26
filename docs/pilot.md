@@ -62,3 +62,7 @@ Report per market, locality, category, channel and week. Exclude test accounts a
 ## Proposed expansion test
 
 Review at least 150 completed assignments and two mature 30-day cohorts. Initial targets are ≥70% seat fill, ≥40% repeat employers, ≥95% on-time pay and <10% no-shows. Require a staffed support route, no unresolved critical incident, manageable disputes and positive category contribution or a documented correction before expanding. Treat these as hypotheses. For infrequent services or salaried hiring set appropriate windows separately. If results miss, diagnose supply, terms, timing or price before spending more.
+
+## Development counters
+
+Phase 3 shows completed applications, cancellations including withdrawals, and minutes from publication to first full capacity per vacancy. A replacement does not reset the original fill time. Permanent hires are separate from completed shifts. All current exercises are synthetic and excluded from pilot metrics. The development counters do not establish demand or any expansion threshold.

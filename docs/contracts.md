@@ -2,7 +2,7 @@
 
 [Project](../README.md) / [Supabase](supabase.md) / [Operations](operations.md)
 
-This is a logical design for reviewed migrations. The catalog and Phase 2 identity groups exist in hosted development. Later groups remain planned. Use stable IDs, explicit foreign keys, timezone-aware timestamps, unique keys and checked state transitions. Store INR as integer paise and currency. Store instants in UTC and recurring rules with their intended local zone.
+This is a logical design for reviewed migrations. The catalog, identity and Phase 3 employment groups exist in hosted development. Later groups remain planned. Use stable IDs, explicit foreign keys, timezone-aware timestamps, unique keys and checked state transitions. Store INR as integer paise and currency. Store instants in UTC and recurring rules with their intended local zone.
 
 ## Logical records
 
@@ -82,3 +82,35 @@ Supabase Auth owns verified email, password and MFA. The only new public databas
 | seen, withdraw, close | Mark delivered notices read. Withdrawal disables optional communications and sharing. Closure requests also disable normal access, cancel invitations and revoke checks and memberships. Preserve case and consent history pending authorized retention processing. |
 
 Mutations take a unique request UUID and expected account version. Team edits also take team and teamVersion. Lock and authorize inside the transaction. Replaying the same committed mutation returns the same empty acknowledgement. Reusing a UUID with changed input fails. File reads use fresh audit request IDs. Fetch load after changes. In-app messages are queued transactionally with a unique event and recipient. The next authorized load marks pending rows delivered atomically. A retry cannot duplicate an inbox entry. No outbound transport or paid worker runs.
+
+## Phase 3 employment contracts
+
+Use the two [work RPCs](openapi.yaml) on the approved development target. The public board is a separate read model for moderated development listings. The earlier catalog settings remain disabled. Search and application cost ₹0. All nine tables are private with RLS, no client table privileges and a fixed-path dispatcher. A verified identity load checks live session, eligibility, restrictions, closure and designated staff factor. The actor account row serializes that worker's acceptances across jobs. Lock the job before checking seat count, then the team and applicable application. Only an approved current owner or member has employer authority.
+
+Every mutation takes a fresh request UUID. A replay by the same actor with the same body returns the original empty acknowledgement. New input requires a new UUID. Jobs take job and version. Application actions take job, app and application version, including shift events which also take shift. Staff decisions on issues take issue and issue version. A stale operation fails without consuming capacity. Read load after writes. The client uses generic localized errors and never displays raw SQL.
+
+| Action | Preconditions and result |
+|---|---|
+| draft, duplicate, edit | Draft uses team and complete terms. Duplicate creates a new draft. Edit a draft, rejected or paused listing without active applicants. Review again before opening. |
+| submitJob, approve, rejectJob | A nonmember with staff MFA must give a reason. Open vacancies require an active business check, published market and locality, time remaining and spare seats. |
+| pause, resumeJob, cancelJob, closeJob | Pause stops intake. Closing or cancelling requires a reason and first resolving accepted assignments. Time and remaining capacity determine expired and filled states. Preserve the original time of first fill. |
+| apply | One application per person and listing. No team self-application. Optional cv and proof belong to the applicant. portfolio=yes adds a contact-filtered snapshot. Contract certificate must match a comma-separated Passport claim at application and acceptance. No licensing authority is implied. |
+| shortlist, reserve, interview, interviewYes, interviewNo, offer, reject | Interviews use meeting time before the deadline. Only the worker responds. Team rejection requires a reason. Reserve consumes no place. Send a new offer after withdrawal. |
+| acceptOffer, decline, hire | Offer history snapshots price, shift times and optional recurring exception. Worker supplies consent=true for agreed terms and the private outcome. The existing agreement stands until a replacement is accepted. Check all occurrences against other agreements, create slots and notify atomically. Hire records a permanent outcome without shifts. |
+| withdrawApp, release, remind | Withdrawal or employer cancellation requires a reason and no started attendance. An employer can send an in-app reminder once per hour per application while offered, interviewing or accepted. |
+| message, block, reportWork | Only participants can write to an application. Block stops messages. Retain the timeline. Report a listing or application with a private reason. A report never automatically accuses a worker or employer publicly. |
+| code, in, out, correct, confirm | Employer shares an eight-digit code in person. Issue from 30 minutes before start, expiring in five minutes or at shift end. Store its digest. Worker checks in once and out. Correct with a reason and 1–1440 minutes. Reset confirmations on any change. Both parties must confirm. |
+| noShow, claimIssue, resolve | A team flags absence after start. Independent staff claim an exception before viewing evidence. Record a reason, excuse or uphold absence. An excused worker can correct attendance. Wage resolutions reopen the direct amount as due. |
+| paid, acknowledge, dispute | After agreement, employer reports direct payment and worker acknowledges or disputes with a reason. No checkout, charge, platform receipt or ledger entry. |
+| discover, addTalent, removeTalent | Opt in with from/to instants. Approved teams can search visible Passport fields and filter by first shift availability. Save a team shortlist. No unsolicited messages. |
+| saveSearch, removeSearch, favourite, unfavourite | Up to ten filters. Match title/duties, locality, kind, day, pay unit, experience, remote and shift duration. Updates enabled accounts receive an in-app match when a job opens or reopens. |
+| hideProof, showProof | Only owner can change availability. Applications select a single record explicitly. Hiding revokes its display on prior applications. Consent withdrawal disables discovery, searches and proof visibility. |
+
+Use local YYYY-MM-DDTHH:mm strings interpreted in Asia/Kolkata. Time ranges are half open. Amounts are integer INR paise. All editors require title, locality, responsible team, duties, eligibility, experience, remote choice, positive pay, basis, cycle, 1–100 places, cancellation terms, acceptance deadline and first shift start/end within 12 hours.
+
+- Gig adds break minutes, travel, payDate, cutoff and urgency. The deadline can precede the cancellation cutoff. A late withdrawal still releases capacity.
+- Part-time adds unique ISO weekday digits, 1–26 weeks and optional skipped occurrence. The first day must match. Weekly hours derive from duration and day count.
+- Permanent adds ceiling, workplace, probation and benefits. Monday–Friday from first start. Pay must be monthly and within range.
+- Contract adds scope, lastDay, certificate, safety and supervisor. Track daily occurrences through the inclusive end date, at most 181 days.
+
+Complete an assignment after all its shifts have been resolved and at least one worked. Exactly one outcome record may reference the application. The audit event ID ties timeline and outbox writes together. Development metrics count completions and withdrawals/cancellations by listing and minutes to first fill. Keep them out of pilot reporting.

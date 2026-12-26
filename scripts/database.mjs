@@ -30,9 +30,12 @@ async function types(db) {
   assert.deepEqual(fn.proargnames,['q','area','kind','after_id'])
   assert.equal(fn.args,'text, text, text, integer')
   assert.equal(fn.ret,'jsonb')
+  const {rows:work}=await db.query("select proname,oidvectortypes(proargtypes) args,prorettype::regtype::text ret from pg_proc where proname like 'work%v1' and pronamespace='public'::regnamespace order by proname")
+  assert.deepEqual(work,[{proname:'work_board_v1',args:'',ret:'jsonb'},{proname:'work_v1',args:'text, jsonb',ret:'jsonb'}])
   return result+`  }
   Views: Record<never,never>
   Functions: {
+    work_board_v1: { Args: Record<PropertyKey,never>, Returns: unknown }
     search_catalog: { Args: { q: string, area: string, kind: string, after_id: number | null }, Returns: unknown }
   }
   Enums: Record<never,never>

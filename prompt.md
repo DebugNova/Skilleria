@@ -53,11 +53,13 @@ Complete the phase checklist and docs/qa.md group Q3 plus affected regressions. 
 [Read the phase plan](phases/04-services-freelance.md)
 
 ```text
+Start Phase 4 only on explicit founder instruction. Use the Git checkout under OneDrive/Documents/ChatGPT/skilleria, compare local main with origin/main at https://github.com/DebugNova/Skilleria.git and verify the latest push workflow. Read docs/phase-3-evidence.md, agent.md, README.md and docs/supabase.md. Confirm skilleria-dev in Mumbai on Free. Preserve migrations 20261226064920, 20261226103909 and 20261226115602. Never replay or reset hosted history. Run npm run test:hosted and Q1–Q3 before extending the verified session, participant checks, INR, India time and schedule conflict rules. Use synthetic data and ₹0 new spend. No deployment, live booking, real contact or paid integration.
+
 Implement Phase 4 of Skilleria in the existing skilleria folder. Read AGENTS.md, STATUS.md, DECISIONS.md, phases/04-services-freelance.md and its linked references. Inspect the working tree and verify prerequisites before editing. Preserve existing work.
 
 Build local service discovery, protected requests, provider availability, quote comparison, booking, rescheduling, completion and rebooking. Build remote briefs, competing proposals, versioned contracts, milestones, revision and dispute journeys. Finish private threads, attachments, notifications and staff views. Demonstrate one booking conflict and one disputed deliverable. Protect addresses and file versions. Prepare payment boundaries without simulating live payment success.
 
-Complete the phase checklist and docs/qa.md group Q4 plus affected regressions. Record actual commands, results, remaining risks and the next action in STATUS.md. Update decisions and check off only proven outcomes. Respect the separate ₹50,000 development and ₹3,00,000 marketing limits. No unapproved spending, publication or customer contact. Stop at this phase's handoff.
+Complete the phase checklist and docs/qa.md group Q4 plus affected regressions. Record actual commands, results, remaining risks and the next action in STATUS.md. Update decisions and check off only proven outcomes. Respect the separate ₹50,000 development and ₹3,00,000 marketing limits. No unapproved spending, publication or customer contact. After tests and docs, commit and push to origin/main and verify the remote commit, tree and Actions. Stop before Phase 5.
 ```
 
 ## Phase 05 · Commerce, trust and support

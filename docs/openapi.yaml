@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
-  title: Skilleria public catalog
-  version: 1.0.0
+  title: Skilleria catalog, identity and hiring
+  version: 1.2.0
 paths:
   /api/health:
     get:
@@ -126,7 +126,82 @@ paths:
             application/json:
               example: {skills: Carpentry, locality: dispur}
         '401': {description: Invalid publishable key}
+  /rest/v1/rpc/work_board_v1:
+    post:
+      servers: [{url: 'https://{project}.supabase.co', variables: {project: {default: development}}}]
+      summary: Read approved Guwahati development vacancies
+      security: [{publishable: []}]
+      responses:
+        '200':
+          description: Safe open listings with INR paise, India local terms, owner check expiry and places left
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, label, terms, state, version, remaining, posted, valid]
+                  properties:
+                    id: {type: string, format: uuid}
+                    terms: {$ref: '#/components/schemas/WorkTerms'}
+                    remaining: {type: integer, minimum: 1}
+                    version: {type: integer}
+  /rest/v1/rpc/work_v1:
+    post:
+      servers: [{url: 'https://{project}.supabase.co', variables: {project: {default: development}}}]
+      summary: Development hiring and attendance actions
+      description: See contracts.md for actor, version and term requirements. Reuse a request UUID only for an identical retry. Refresh with load after success.
+      security: [{publishable: [], session: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cmd, payload]
+              properties:
+                cmd:
+                  type: string
+                  enum: [load, draft, edit, duplicate, submitJob, approve, rejectJob, pause, resumeJob, cancelJob, closeJob, apply, discover, saveSearch, removeSearch, favourite, unfavourite, addTalent, removeTalent, hideProof, showProof, claimIssue, resolve, reportWork, block, message, reject, withdrawApp, release, hire, remind, code, in, out, correct, confirm, noShow, paid, acknowledge, dispute, shortlist, reserve, interview, offer, interviewYes, interviewNo, acceptOffer, decline]
+                payload:
+                  type: object
+                  properties:
+                    request: {type: string, format: uuid}
+                    job: {type: string, format: uuid}
+                    app: {type: string, format: uuid}
+                    shift: {type: string, format: uuid}
+                    version: {type: integer, minimum: 1}
+                    terms: {$ref: '#/components/schemas/WorkTerms'}
+                    consent: {type: boolean}
+                    pin: {type: string, pattern: '^[0-9]{8}$', writeOnly: true}
+            example: {cmd: apply, payload: {job: '00000000-0000-4000-8000-000000000001', version: 3, request: '00000000-0000-4000-8000-000000000002'}}
+      responses:
+        '200':
+          description: Scoped workspace for load or an empty object for successful mutations
+          content:
+            application/json:
+              example: {}
+        '400': {description: Invalid, denied, expired, throttled, duplicate, overlapping schedule or stale version. Fetch fresh state on conflict.}
+        '401': {description: Session required}
+        '403': {description: Missing execution grant}
+        '409':
+          description: No remaining seat
+          content:
+            application/json:
+              example: {code: PT409, message: SHIFT_FULL}
 components:
+  schemas:
+    WorkTerms:
+      type: object
+      description: Required fields vary by kind. See contracts.md. All datetime-local strings use Asia/Kolkata.
+      required: [title, kind, area, duties, eligibility, experience, responsible, remote, seats, start, end, deadline, unit, pay, cycle, cancellation]
+      properties:
+        kind: {enum: [gig, part-time, full-time, contract]}
+        pay: {type: integer, minimum: 1, maximum: 10000000000}
+        seats: {oneOf: [{type: integer, minimum: 1, maximum: 100}, {type: string, pattern: '^([1-9][0-9]?|100)$'}]}
+        unit: {enum: [hour, shift, month, contract]}
+        experience: {enum: [entry, experienced]}
+        remote: {enum: ['yes', 'no']}
   securitySchemes:
     publishable: {type: apiKey, in: header, name: apikey}
     session: {type: http, scheme: bearer, bearerFormat: JWT}

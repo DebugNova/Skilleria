@@ -3,6 +3,8 @@ import Image from 'next/image'
 import {ArrowRight,Search,MapPin,ChevronDown,CalendarDays,BriefcaseBusiness,Clock3,FileText,LayoutGrid,ArrowUpRight,HardHat,Monitor,BookOpen,SearchX,AlertCircle,RefreshCw} from 'lucide-react'
 import {copy,type Copy,type Locale} from '@/i18n'
 import {areas,date,money,type Filters,type Catalog} from '@/domain/catalog'
+import {matches,instant,type Listing} from '@/domain/work'
+import {publicClient} from '@/lib/supabase/client'
 import {readCatalog} from '@/server/catalog'
 
 export function Pathways({t}:{t:Copy}){
@@ -19,7 +21,10 @@ export async function Discovery({page,lang,query}:{page:DiscoveryPage,lang:Local
   const t=copy[lang], home=page==='', work=home||page==='work'
   const target=work?'/work':'/'+page
   const filters=query??{q:'',area:'',kind:'all',after_id:null}
-  const result=query?await readCatalog(query):'invalid'
+  const devBoard=home&&process.env.APP_ENV==='development'&&query?publicClient():null
+  const openings=devBoard?await devBoard.rpc('work_board_v1').abortSignal(AbortSignal.timeout(4500)):null
+  const jobs=(openings?.data as Listing[]|null)?.filter(j=>matches(j.terms,{q:filters.q,area:filters.area,kind:filters.kind})).slice(0,6)
+  const result=openings?.error?'unreachable':query?await readCatalog(query):'invalid'
   const choices=typeof result==='string'?areas:areas.filter(a=>result.areas.includes(a))
   const selected=!!(filters.q||filters.area||filters.after_id||(work&&filters.kind!=='all'))
   const url=(kind:string,cursor?:number)=>{
@@ -60,6 +65,12 @@ export async function Discovery({page,lang,query}:{page:DiscoveryPage,lang:Local
         {result!=='invalid'&&<p>{result==='configuration'?t.configBody:t.errorBody}</p>}</div>
         {result!=='invalid'&&<a className="link" href={home?'/':url(filters.kind,filters.after_id??undefined)}><RefreshCw size={17}/>{t.retry}</a>}</div>:
         !result.available?<div className="state" role="status">{t.unavailable}</div>:
+        jobs?.length?<div className="listings">{jobs.map(j=><Link key={j.id} className="card" prefetch={false} href={'/work/'+j.id}>
+          <strong>{t[j.terms.kind as 'gig'|'part-time'|'full-time'|'contract']} · {t[j.terms.area as typeof areas[number]]}</strong>
+          <h3>{j.terms.title}</h3><p>{j.label} · {t.verified}</p>
+          <p>{money(Number(j.terms.pay),lang)} / {t[j.terms.unit as 'shift'|'hour'|'month'|'contract']}</p>
+          <time>{date(new Date(instant(j.terms.start)).toISOString(),lang)} IST</time>
+        </Link>)}</div>:
         !result.items.length?<div className="state" role="status">
           <span className="emptyIcon"><SearchX size={32}/></span>
           <div><h3>{selected?t.noMatch:work?t.empty:t.emptyOther}</h3>

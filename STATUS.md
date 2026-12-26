@@ -1,16 +1,16 @@
 # Skilleria project status
 
-**26 December 2026 · Phase 2 verified in development · Phase 3 pending founder instruction**
+**26 December 2026 · Phase 3 verified in development · Phase 4 awaits founder instruction**
 
 Open [development instructions](docs/development.md) for desktop, phone and test commands. Use the Git checkout of [DebugNova/Skilleria](https://github.com/DebugNova/Skilleria) on main. The old Desktop planning folder lacks the implementation. Keep one working copy.
 
-**Resume here** — Phase 2 is complete for synthetic development. Read [Q2 evidence](docs/phase-2-evidence.md), [decisions](DECISIONS.md) and the [Phase 3 handoff](prompt.md#phase-03--work-and-careers). Wait for explicit founder instruction before starting Phase 3. No release, real registration, paid provider or external email is authorized.
+**Resume here** — Phase 3 is complete for synthetic development. Read [Q3 evidence](docs/phase-3-evidence.md), [decisions](DECISIONS.md) and the [Phase 4 handoff](prompt.md#phase-04--services-and-freelance). Wait for explicit founder instruction before starting Phase 4. On authorization, fetch origin/main, verify Actions, confirm all three Mumbai migrations and rerun Q1–Q3 and the hosted smoke test. No release, real registration, paid provider or external email is authorized.
 
 | Phase | State | Evidence or requirement |
 |---|---|---|
 | [01](phases/01-foundation.md) | Verified | [Q1](docs/qa.md) and [test record](docs/phase-1-evidence.md) |
 | [02](phases/02-identity.md) | Verified | [Q2 development results and limits](docs/phase-2-evidence.md) |
-| [03](phases/03-work.md) | Pending | Four hiring journeys and race tests |
+| [03](phases/03-work.md) | Verified | [Q3 hiring journeys, permission checks and races](docs/phase-3-evidence.md) |
 | [04](phases/04-services-freelance.md) | Pending | Bookings, proposals and delivery tests |
 | [05](phases/05-payments-trust.md) | Pending | Sandbox payments, disputes and reconciliation |
 | [06](phases/06-release.md) | Pending | Production evidence and founder sign-off |
@@ -21,12 +21,16 @@ Use Pending / Ready / In progress / Blocked / Verified. Keep a partially blocked
 
 | Environment | Target | Last applied migration | Last verified |
 |---|---|---|---|
-| Local | Disposable PGlite PostgreSQL | 20261226103909 | 26 December 2026 |
-| Hosted development | skilleria-dev, Mumbai, Free | 20261226103909 | 26 December 2026 via MCP and HTTPS |
+| Local | Disposable PGlite PostgreSQL | 20261226115602 | 26 December 2026 |
+| Hosted development | skilleria-dev, Mumbai, Free | 20261226115602 | 26 December 2026 via MCP and HTTPS |
 | Preview | No deployment | None | Never |
 | Production | No deployment | None | Never |
 
 ## Evidence log
+
+**26 December 2026 · Phase 3 · Codex** — Began on clean origin/main 15f8f9a after verifying its successful push workflow. Updated src/features/work, src/domain/work.ts, account routes, discovery, styling, all three languages, scripts, tests, CI, OpenAPI and reference docs. Applied supabase/migrations/20261226115602_work.sql once to the authorized Mumbai Free project. Preserved catalog and identity. Regenerated local and hosted types. Passed npm ci --no-audit --no-fund, npm run db:types, npm run check, npm run test:hosted and manual hosted Q2 and Q3 harnesses. The [test record](docs/phase-3-evidence.md) separates expected denials, repaired failures and deferred device, performance and policy checks. Verified cleanup of all nine test identities, teams, jobs and staff. The commit containing this record identifies the submission. Check [Actions](https://github.com/DebugNova/Skilleria/actions/workflows/check.yml) against origin/main.
+
+**Try Phase 3** — Use [connected development](docs/development.md#try-phase-3) for /work, /hire and /careers. A two-seat gig accepted two of three concurrent requests. After a withdrawal, the reserve accepted a separate offer. Another two workers raced for a single place. One succeeded. A permanent hire used the second offer without issuing shift credit. No pilot data, public activation, external messages, paid providers, release or Phase 4 work. New spend ₹0. Both ceilings unchanged.
 
 **26 December 2026 · Phase 2 · Codex** — Started from c8e2dd0 on origin/main. Verified hosted HTTP before implementation. Added src/features/identity, src/domain/identity.ts, responsive routes, UI, translations, private storage, Supabase migration 20261226103909_identity, regenerated hosted types and extended tests and CI. Catalog 20261226064920 preserved. Passed npm ci, npm run check, npm run test:hosted and hosted Q2 exercises. [Detailed evidence](docs/phase-2-evidence.md) records the CLI 401, test inbox method, isolated cleanup and informational advisor findings. No standing staff, sample companies or synthetic accounts remain. No spend or deployment. Both budgets are unchanged.
 

@@ -7,4 +7,10 @@ const {data,error}=await db.rpc('search_catalog',{q:'',area:'',kind:'all',after_
 if(error||!data?.available||data.areas?.length!==5||!Array.isArray(data.items)){
   console.error('Hosted catalog read failed. Check development network, configuration and migration history.')
   process.exitCode=1
-}else console.log('Hosted public catalog RPC passed')
+}else {
+  console.log('Hosted public catalog RPC passed')
+  const board=await db.rpc('work_board_v1').abortSignal(AbortSignal.timeout(8000))
+  const privateRead=await db.rpc('work_v1',{cmd:'load',payload:{}}).abortSignal(AbortSignal.timeout(8000))
+  if(board.error||!Array.isArray(board.data)||privateRead.error?.code!=='42501')throw Error('Check work migration and anonymous grants')
+  console.log('Hosted work board read and anonymous private denial passed')
+}

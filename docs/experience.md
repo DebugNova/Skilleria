@@ -51,3 +51,11 @@ Public search uses /work, /services and /freelance. Search, area, kind and curso
 Account routes are enabled for connected development. /join, /login, /recover and /auth/callback use email and PKCE. /dashboard, /onboarding and /provider offer progressive profile editing. /passport includes visibility, print and revocation. /business lists teams and /business/[org] checks current membership. /settings includes authenticator enrollment. /notifications and /inbox show in-app updates only. /admin requires a designated staff factor. /legal/terms and /legal/privacy show unapproved development terms.
 
 Public links use /p/view and invitations use /business with the capability after a hash. This replaces path tokens to keep secrets out of HTTP request targets. Links and QR codes share the same projection. Access is checked on fetch and refreshed on visibility, reconnect and a 15-second foreground interval. A copied or printed record cannot be recalled. Use only synthetic data.
+
+## Implemented in Phase 3
+
+In connected development, /work supports a URL-backed role, area, kind and optional pay unit, experience, day, duration and remote filters. /work/[uuid] displays reviewed terms and returns there after sign-in. /saved holds favourite openings and searches. The home feed shows up to six matching development entries. No examples are inserted into empty markets.
+
+Use /hire for the approved team editor, opted-in availability and pipeline. /careers brings together CVs, selected evidence, application history and internal guidance. /applications, /schedule and /inbox share the same participant view with timeline, offer differences by version, attendance, private thread and reporting. /admin also shows hiring moderation and the exception queue. Restricted operations use the database contracts even when invoked directly.
+
+Dates use India time. Enter rupees in the editor. The client converts to integer paise before submitting. Recheck on foreground, reconnect and a 15-second foreground interval. Attendance code entry opens 30 minutes before a shift. A change in offer version clears the acceptance checkbox. Delivery is in-app only.

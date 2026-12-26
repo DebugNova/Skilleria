@@ -52,3 +52,9 @@ Before Phase 6 closes, test an independent client against development. Document 
 ## Reliability and cost
 
 Start with indexed queries by market, state, skill and time. Measure plans before adding search infrastructure. Cap file sizes and request volume. Budget email, SMS, storage, backups and egress. Monitor slow actions, error rate, queue age, database limits and provider spend. Keep a disable switch for each paid or high-risk feature.
+
+## Phase 3 implementation
+
+[src/domain/work.ts](../src/domain/work.ts) defines portable types and India-time search. [Work screens](../src/features/work/) reuse the identity client and authenticated shell. The server homepage uses an anonymous, separate board read in development. The browser never holds elevated credentials. No production route enables employment writes.
+
+The [employment contract](contracts.md#phase-3-employment-contracts) implements actions through Supabase RPC, in place of the illustrative REST paths above. Lock actor, job and application within the request transaction. Restrict direct access to the underlying records. Status and expiry are computed at read and decision time. Audit and in-app outbox events commit with the action. No scheduled service runs. Board and workspace responses are intentionally scoped to a small development cohort. Add pagination, bounded history and measured polling/load budgets before live use.

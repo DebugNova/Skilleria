@@ -47,3 +47,26 @@ test('identity paths reject redirects and private document misuse',()=>{
   assert.equal(validateText('Resume'), 'Resume')
   for(const value of ['','<script>','অ'.repeat(24000)])assert.throws(()=>validateText(value))
 })
+
+import {matches, hours, localTime, workPath} from '../src/domain/work.ts'
+
+test('employment search uses IST weeks, schedule exceptions and combined filters', () => {
+  const d = {
+    title:'Assistant', duties:'Event setup', area:'dispur', kind:'part-time',
+    start:'2027-01-04T10:00', end:'2027-01-04T16:00', days:'13', weeks:2,
+    skip:'2027-01-06', unit:'shift', experience:'entry', remote:'no'
+  }
+  const f = {q:'EVENT', area:'dispur', kind:'part-time', day:'2027-01-11', unit:'shift', duration:'short', experience:'entry', remote:'no'}
+  assert.equal(hours(d),6)
+  assert.equal(matches(d,f),true)
+  for(const wrong of [{q:'Driver'}, {day:'2027-01-06'}, {day:'2027-01-18'}, {day:'2027-01-05'},
+    {remote:'yes'}, {duration:'long'}, {unit:'month'}, {area:'beltola'}, {experience:'experienced'}])
+    assert.equal(matches(d,{...f,...wrong}),false)
+  assert.equal(matches(d,{kind:'week'},Date.parse('2027-01-03T18:29Z')),false)
+  assert.equal(matches(d,{kind:'week'},Date.parse('2027-01-03T18:30Z')),true)
+  assert.equal(localTime('2027-01-03T18:30Z'),'2027-01-04T00:00')
+  const path='work/00000000-0000-4000-8000-000000000001'
+  assert.ok(workPath(path))
+  assert.equal(returnPath('/'+path),'/'+path)
+  assert.equal(returnPath('/work/../../evil'),'/dashboard')
+})

@@ -197,6 +197,8 @@ export type Database = {
         Args: { after_id: number; area: string; kind: string; q: string }
         Returns: Json
       }
+      work_board_v1: { Args: Record<PropertyKey, never>; Returns: Json }
+      work_v1: { Args: { cmd: string; payload: Json }; Returns: Json }
     }
     Enums: {
       [_ in never]: never

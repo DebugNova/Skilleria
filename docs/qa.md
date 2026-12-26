@@ -2,7 +2,7 @@
 
 [Project](../README.md) / [Status](../STATUS.md) / [Release](release.md)
 
-[Phase 1 results](phase-1-evidence.md) cover Q1. [Phase 2 results](phase-2-evidence.md) cover development Q2. Q3–Q6 remain pending.
+[Phase 1 results](phase-1-evidence.md) cover Q1. [Phase 2 results](phase-2-evidence.md) cover development Q2. [Phase 3 evidence](phase-3-evidence.md) covers the four employment journeys and hosted races. Q4–Q6 remain pending.
 
 ## Shared checks for all phases
 
@@ -28,10 +28,10 @@
 
 ## Q3 · Work and Careers
 
-- [ ] Q3.1 Run gig, part-time, permanent and skilled contract paths with their required terms. Reject missing pay, conflicting hours and invalid qualifications.
-- [ ] Q3.2 Send simultaneous accepts for the last place. Exactly one succeeds. A retry adds no extra seat, notification or work record.
-- [ ] Q3.3 Exercise expiry, replacement, no-show correction, withdrawal, changed terms and disputed wages. Check the timeline from both sides.
-- [ ] Q3.4 Interview and hire a professional with a versioned offer. Confirm the worker controls which records appear on a future application.
+- [x] Q3.1 Run gig, part-time, permanent and skilled contract paths with their required terms. Reject missing pay, conflicting hours and invalid qualifications.
+- [x] Q3.2 Send simultaneous accepts for the last place. Exactly one succeeds. A retry adds no extra seat, notification or work record.
+- [x] Q3.3 Exercise expiry, replacement, no-show correction, withdrawal, changed terms and disputed wages. Check the timeline from both sides.
+- [x] Q3.4 Interview and hire a professional with a versioned offer. Confirm the worker controls which records appear on a future application.
 
 ## Q4 · Services and Freelance
 

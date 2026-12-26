@@ -416,3 +416,122 @@ html:not([lang='en']) .identity h1 {
     break-inside: avoid;
   }
 }
+
+.identity .workDesk {
+  max-width: 940px;
+  margin: auto;
+  min-width: 0;
+}
+.workDesk > * + *,
+.workDesk > fieldset > * + * {
+  margin-top: 20px;
+}
+.workDesk .workTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 16px;
+}
+.workTabs a {
+  padding: 6px 14px;
+  border-radius: 11px;
+  font-size: 15px;
+}
+.workTabs a[aria-current] {
+  background: var(--mint);
+}
+.workDesk .jobGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.workDesk dl.jobGrid {
+  align-items: start;
+  background: #f5faf9;
+  padding: 18px;
+  border-radius: 14px;
+}
+.workDesk dt {
+  margin: 0;
+}
+.workDesk h3 {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  margin-top: 12px;
+  line-height: 1.28;
+}
+.workDesk .jobHead p {
+  margin-top: 6px;
+}
+.workDesk .urgent {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #fff4db;
+  color: #764700;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+.workDesk .note {
+  z-index: 3;
+}
+.workDesk fieldset,
+.workDesk details,
+.workDesk :is(select, input) {
+  min-width: 0;
+  max-width: 100%;
+}
+.workDesk summary {
+  overflow-wrap: anywhere;
+}
+.workDesk .panel .panel {
+  padding: 14px;
+  border-radius: 12px;
+}
+.workDesk .result + .result {
+  margin-top: 8px;
+}
+.workDesk .row > * {
+  min-width: 0;
+}
+
+.identity .workIntro {
+  background: linear-gradient(130deg, #093b3c, #075d52);
+  color: white;
+  padding: clamp(24px, 6vw, 64px);
+}
+.identity .workIntro p {
+  color: #e0f5ee;
+  max-width: 52ch;
+  font-size: 18px;
+}
+.identity .workIntro .btn {
+  background: #ffc65c;
+  color: var(--ink);
+  margin-top: 24px;
+}
+.identity .journey {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 10px;
+}
+.journey li {
+  border: 1px solid var(--line);
+  background: white;
+  padding: 18px;
+  border-radius: 16px;
+  font-weight: 630;
+}
+.journey span {
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  background: var(--mint);
+  color: var(--dark);
+  width: 32px;
+  height: 32px;
+  margin-bottom: 14px;
+}

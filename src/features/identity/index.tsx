@@ -1,5 +1,8 @@
 'use client'
 /* eslint-disable @next/next/no-html-link-for-pages -- Full navigations discard private views. */
+import { Work } from '../work'
+import { words } from '../work/copy'
+import { workPath } from '@/domain/work'
 import { useEffect, useState, useRef } from 'react'
 import { UserRound, BookOpen, Building2, Bell, Settings2, ShieldCheck, LogOut } from 'lucide-react'
 import { copy, type Locale } from '@/i18n'
@@ -101,8 +104,7 @@ export function Identity({ lang, config, path, next }: Props) {
         const response = await c.auth.exchangeCodeForSession(code)
         if (response.error) throw Error('EXPIRED')
         const dest = returnPath(localStorage.getItem('skilleria-next'))
-        const recover =
-          localStorage.getItem('skilleria-mode') === 'recover'
+        const recover = localStorage.getItem('skilleria-mode') === 'recover'
         localStorage.removeItem('skilleria-next')
         localStorage.removeItem('skilleria-mode')
         if (recover) sessionStorage.setItem('skilleria-recover', '1')
@@ -250,6 +252,41 @@ export function Identity({ lang, config, path, next }: Props) {
           {profile ? <PassportCard profile={profile} lang={lang} /> : <p role="alert">{l('expired')}</p>}
         </div>
       )
+    if (view === 'guest' && (path === 'work' || path.startsWith('work/')))
+      return <Work client={client} path={path} lang={lang} />
+    if (view === 'guest' && (path === 'hire' || path === 'careers')) {
+      const hiring = path === 'hire',
+        label = words(lang)
+      const steps = hiring
+        ? ['team', 'post', 'applications', 'interview', 'hire']
+        : ['passport', 'saved', 'applications', 'schedule', 'proof']
+      return (
+        <section className="workDesk">
+          <div className="panel workIntro">
+            <span className="pill">
+              {t.city} · {t.free}
+            </span>
+            <h1>{t[path]}</h1>
+            <p>{hiring ? t.hireBody : t.passBody}</p>
+            <a href={'/login?next=/' + path} className="btn">
+              {t.sign} →
+            </a>
+          </div>
+          <ol className="journey">
+            {steps.map((item, n) => (
+              <li key={item}>
+                <span>{n + 1}</span>
+                {label(item)}
+              </li>
+            ))}
+          </ol>
+          <div className="row">
+            <a href="/work">{t.work} →</a>
+            <a href="/safety">{t.safety} →</a>
+          </div>
+        </section>
+      )
+    }
     if (view === 'guest') return <Access {...auth} client={client} />
     if (view === 'recover') return <Password {...auth} client={client} />
     if (!w) return null
@@ -310,6 +347,7 @@ function Account({ c, path, invite }: { c: Controls; path: string; invite: strin
         {logout}
       </>
     )
+  if (workPath(path)) return <Work key={a.id} account={c} client={client} lang={lang} path={path} />
   const active = tabs.find(([k]) => k === section)?.[0] ?? 'dashboard'
   return (
     <div className="desk">
@@ -326,6 +364,10 @@ function Account({ c, path, invite }: { c: Controls; path: string; invite: strin
               </a>
             ),
           )}
+          <a href="/applications">{words(lang)('applications')}</a>
+          <a href="/schedule">{words(lang)('schedule')}</a>
+          <a href="/saved">{words(lang)('saved')}</a>
+          <a href="/inbox">{words(lang)('inbox')}</a>
         </nav>
         {logout}
       </aside>
@@ -368,7 +410,12 @@ function Account({ c, path, invite }: { c: Controls; path: string; invite: strin
         {active === 'passport' && <Passport {...c} />}
         {active === 'business' && <Business c={c} invite={invite} id={path.split('/')[1]} />}
         {active === 'settings' && <Settings {...c} />}
-        {active === 'admin' && <Admin {...c} />}
+        {active === 'admin' && (
+          <>
+            <Admin {...c} />
+            {w.authority && <Work account={c} client={client} lang={lang} path="admin" />}
+          </>
+        )}
         {active === 'notifications' && (
           <section className="panel">
             <h2>{l('inbox')}</h2>
@@ -382,21 +429,23 @@ function Account({ c, path, invite }: { c: Controls; path: string; invite: strin
                 <strong>
                   {!m.seen && '● '}
                   {l('event')} ·{' '}
-                  {l(
-                    (
-                      {
-                        consent: 'onboarding',
-                        create: 'create',
-                        review: 'review',
-                        submit: 'submit',
-                        accept: 'accept',
-                        remove: 'remove',
-                        leave: 'leave',
-                        transfer: 'transfer',
-                        report: 'report',
-                      } as Record<string, Label>
-                    )[m.kind] ?? 'event',
-                  )}
+                  {words(lang)(m.kind) !== m.kind
+                    ? words(lang)(m.kind)
+                    : l(
+                        (
+                          {
+                            consent: 'onboarding',
+                            create: 'create',
+                            review: 'review',
+                            submit: 'submit',
+                            accept: 'accept',
+                            remove: 'remove',
+                            leave: 'leave',
+                            transfer: 'transfer',
+                            report: 'report',
+                          } as Record<string, Label>
+                        )[m.kind] ?? 'event',
+                      )}
                 </strong>
                 <time>{date(m.created, lang)} IST</time>
               </div>
@@ -408,7 +457,7 @@ function Account({ c, path, invite }: { c: Controls; path: string; invite: strin
         <a href="/">{t.home}</a>
         <a href="/work">{t.browse}</a>
         <a href="/dashboard">{l('activity')}</a>
-        <a href="/notifications">{l('inbox')}</a>
+        <a href="/inbox">{l('inbox')}</a>
         <a href="/settings">{l('dashboard')}</a>
       </nav>
     </div>

@@ -51,3 +51,9 @@ Publish only support hours and response targets the founders can staff. Before o
 ## Launch review questions
 
 Who is the contracting party in each category? What duties follow from actual control of schedules and pay? Which Assam wage, safety and platform obligations apply? Who handles applicable taxes, invoices and refunds? Which data is necessary, where is it retained and how can a person request correction or deletion? What provider, messaging and grievance arrangements are in force? Record qualified answers and owner sign-off in [release.md](release.md) before enabling affected features.
+
+## Development hiring desk
+
+Review pending jobs and exception metadata under /admin using a designated nonparticipant MFA account. Check duties, category, credential, cancellation terms, wage, travel, location and contact privacy. Return unsafe listings with a reason. For a reported active vacancy, ask the verified team to pause intake or use the authorized business revocation route for a serious incident. A report by itself does not determine fault.
+
+Claim a case before accessing thread evidence. For absence, compare the roster and timing. Restore a mistaken absence and request corrected minutes from both parties or uphold an absence with reasons. For direct wage disputes record the finding, return the declaration to due, request employer confirmation and allow the worker to acknowledge or dispute again. No staff command creates a receipt or moves money. Keep safety coverage, qualified policy review and escalation procedures as launch gates.

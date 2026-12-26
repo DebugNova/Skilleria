@@ -1,0 +1,169 @@
+'use client'
+/* eslint-disable @next/next/no-html-link-for-pages -- Full navigations discard private views. */
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { type Client, type Controls, type Data } from '../identity/client'
+import { translate } from '../identity/copy'
+import { type Locale } from '@/i18n'
+import { routes, type Listing, type Workspace } from '@/domain/work'
+import { words } from './copy'
+import { type Context } from './terms'
+import { Application } from './application'
+import { Board, Careers, Hiring } from './board'
+const empty: Workspace = { jobs: [], apps: [], saved: [], records: [], issues: [], talent: [] }
+async function rpc(client: Client, cmd: string, payload: Data = {}) {
+  const { data, error } = await client
+    .rpc('work_v1', { cmd, payload })
+    .abortSignal(AbortSignal.timeout(12000))
+  if (error) throw Error(['P0001', 'PT409'].includes(error.code) ? error.message : 'NETWORK')
+  return data as unknown as Workspace
+}
+export function Work({
+  account,
+  client,
+  path,
+  lang,
+}: {
+  account?: Controls
+  client: Client
+  path: string
+  lang: Locale
+}) {
+  const l = words(lang),
+    i = translate(lang),
+    section = path.split('/')[0],
+    admin = section === 'admin'
+  const [state, setState] = useState<{ w: Workspace; board: Listing[]; now: number }>()
+  const [notice, setNotice] = useState(''),
+    [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const pending = useRef({ body: '', id: '' }),
+    seq = useRef(0),
+    writing = useRef(false)
+  const user = account?.w.account.id
+  const refresh = useCallback(async () => {
+    const n = ++seq.current
+    const w = user ? await rpc(client, 'load') : empty
+    let board: Listing[] = []
+    if (['work', 'saved'].includes(section)) {
+      const r = await client.rpc('work_board_v1').abortSignal(AbortSignal.timeout(10000))
+      if (r.error) throw Error('NETWORK')
+      board = r.data as unknown as Listing[]
+    }
+    if (n === seq.current) {
+      setState({ w, board, now: Date.now() })
+      if (!writing.current) setError((current) => (current === 'NETWORK' ? '' : current))
+    }
+  }, [client, section, user])
+  useEffect(() => {
+    let active = true
+    function sync() {
+      if (!writing.current && !document.hidden)
+        void refresh().catch(() => {
+          if (active && !writing.current) {
+            setError('NETWORK')
+            setState(undefined)
+          }
+        })
+    }
+    const timer = setInterval(sync, 15000),
+      first = setTimeout(sync, 0)
+    document.addEventListener('visibilitychange', sync)
+    window.addEventListener('online', sync)
+    return () => {
+      active = false
+      clearTimeout(first)
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', sync)
+      window.removeEventListener('online', sync)
+    }
+  }, [refresh])
+  const send: Context['send'] = async (cmd, data, done) => {
+    if (writing.current) return
+    writing.current = true
+    seq.current++
+    setBusy(true)
+    setError('')
+    setNotice('')
+    const body = JSON.stringify([cmd, data])
+    if (pending.current.body !== body) pending.current = { body, id: crypto.randomUUID() }
+    try {
+      await rpc(client, cmd, { ...data, request: pending.current.id })
+      await refresh()
+      pending.current = { body: '', id: '' }
+      done?.()
+      setNotice(i('saved'))
+    } catch (e) {
+      const code = e instanceof Error ? e.message : 'NETWORK'
+      setError(code)
+      if (code !== 'NETWORK') await refresh().catch(() => setState(undefined))
+    } finally {
+      writing.current = false
+      setBusy(false)
+    }
+  }
+  const errors = {
+    DENIED: 'denied',
+    INVALID: 'invalid',
+    LIMIT: 'limit',
+    STALE: 'stale',
+    CONFLICT: 'stale',
+    EXPIRED: 'expired',
+    SESSION: 'denied',
+  } as const
+  const message = ['SHIFT_FULL', 'OVERLAP', 'QUALIFICATION'].includes(error)
+    ? l(error)
+    : i(errors[error as keyof typeof errors] ?? 'failure')
+  const c: Context = { account, client, now: state?.now ?? 0, w: state?.w ?? empty, l, send, lang }
+  const apps = (state?.w ?? empty).apps.filter((a) =>
+    section === 'hire'
+      ? !a.mine
+      : section === 'inbox' ||
+        (a.mine && (section !== 'schedule' || a.state === 'accepted' || a.state === 'hired')),
+  )
+  const showApps = ['applications', 'careers', 'hire', 'schedule', 'inbox'].includes(section)
+  return (
+    <div className="workDesk">
+      {!admin && (
+        <>
+          <div className="row">
+            <h1>{l(section)}</h1>
+            {account && <span className="pill">{i(account.w.account.active_role)}</span>}
+          </div>
+          {account && (
+            <nav className="workTabs" aria-label={l('applications')}>
+              {routes.map((k) => (
+                <a key={k} href={'/' + k} aria-current={k === section ? 'page' : undefined}>
+                  {l(k)}
+                </a>
+              ))}
+              <a href="/dashboard">{i('dashboard')}</a>
+            </nav>
+          )}
+        </>
+      )}
+      {error ? (
+        <div role="alert" className="note">
+          {message}
+          <button onClick={() => location.reload()}>{i('retry')}</button>
+        </div>
+      ) : busy || !state || notice ? (
+        <div role="status" className="note">
+          {busy || !state ? i('loading') : notice}
+        </div>
+      ) : null}
+      {state && (
+        <fieldset disabled={busy}>
+          {['work', 'saved'].includes(section) && <Board c={c} board={state.board} path={path} />}
+          {section === 'careers' && <Careers c={c} />}
+          {(section === 'hire' || admin) && <Hiring c={c} admin={admin} />}
+          {showApps &&
+            (!apps.length ? (
+              <div className="panel">{i('none')}</div>
+            ) : (
+              apps.map((a) => <Application key={a.id} a={a} c={c} />)
+            ))}
+        </fieldset>
+      )}
+    </div>
+  )
+}

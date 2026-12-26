@@ -37,7 +37,7 @@ For an isolated database replay run `npm.cmd run test:db`. It creates a new data
 
 ## Try the public site
 
-Search for a role around GS Road, choose Part-time, reload, go back, switch language, and clear filters. Open the menu and city picker with the keyboard. Check Services, Freelance, Careers, Hire Talent, Help and Safety. Accounts require hosted development configuration. Posting, applications, payments and public support intake remain closed. Try /not-a-page and /error. The health endpoint reports process liveness only. Use /api/v1/opportunities for catalog readiness.
+Search for a role around GS Road, choose Part-time, reload, go back, switch language, and clear filters. Open the menu and city picker with the keyboard. Check Services, Freelance, Careers, Hire Talent, Help and Safety. Accounts require hosted development configuration. The disposable public preview keeps posting and applications closed. Use connected development for Phase 3. Payments and public support intake remain closed. Try /not-a-page and /error. The health endpoint reports process liveness only. Use /api/v1/opportunities for catalog readiness.
 
 ## Try Phase 2
 
@@ -50,3 +50,15 @@ Use the hosted development configuration above at http://localhost:3000. The dis
 5. Only designated MFA staff can see /admin data. See [Supabase operations](supabase.md) for assignment rules.
 
 CI runs tests/identity.mjs with actual PostgreSQL limited roles. tests/identity-browser.mjs uses separate contexts, a synthetic Auth transport and real migrations on disposable PGlite. It never calls hosted services. See [hosted evidence](phase-2-evidence.md) for the separate development exercise.
+
+## Try Phase 3
+
+Open the checkout containing package.json and src, under OneDrive/Documents/ChatGPT/skilleria on the founders' PC. The Desktop folder contains the original plan. Start the connected development site with `npm.cmd run dev -- --hostname localhost` and open [Find Work](http://localhost:3000/work), [Hire Talent](http://localhost:3000/hire) and [Careers](http://localhost:3000/careers). The homepage and board start empty. The work tools are available only with development configuration. The public build and disposable preview do not grant an identity.
+
+1. Use authorized synthetic accounts in separate browser profiles. Follow Phase 2 to approve a test business with a separate designated reviewer using MFA. No standing credentials, sample accounts or reviewer grants ship with the project.
+2. On /hire create a gig. Enter future dates in India time. Set a deadline before the start, select seats and write cancellation rules. Save, preview and submit. A nonmember reviewer opens /admin and approves with a reason.
+3. Open /work. Choose filters, save the search and open the detail. Apply without a CV. /careers lets you opt in to discovery, select a portfolio or manage CVs. Select any permitted proof on the next application. View /saved, /applications, /schedule, /inbox and /notifications.
+4. The hiring team can offer, shortlist or invite to interview. A reserve waits for a new offer and must accept. During a shift the team creates a five-minute code, the worker signs in and checks out, and both confirm minutes. Correct errors before both confirmations. Try reporting a direct wage and disputing it. Staff claim exceptions in /admin.
+5. For a salaried role use a weekday start, monthly pay and a ceiling. Compare versions, accept and confirm hire. Part-time uses digits 1 through 7 for Monday through Sunday, with one optional skipped date. A skilled contract uses daily occurrences and an exact Passport certificate claim.
+
+For a repeatable demonstration without an account or email, run `npm.cmd run build` followed by `node tests/work-browser.mjs`. The automated Chromium and WebKit contexts use synthetic Auth transport and actual PostgreSQL migrations. `node tests/work.mjs` covers attendance, privacy, negative cases and transitions. See [development evidence](phase-3-evidence.md) for separate concurrent HTTPS checks. Never point local test fixtures at hosted data.
