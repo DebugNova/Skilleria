@@ -1,0 +1,45 @@
+{
+  "name": "skilleria",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.17.0"
+  },
+  "packageManager": "npm@11.13.0",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "preview:local": "node scripts/preview.mjs",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint src tests scripts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/unit.test.mjs",
+    "test:hosted": "node --env-file=.env.development.local scripts/verify-hosted.mjs",
+    "test:db": "node scripts/database.mjs",
+    "db:types": "node scripts/database.mjs --generate",
+    "test:integration": "node --test tests/integration.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:db && npm run build && npm run test:integration && npm run test:browser"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0",
+    "lucide-react": "1.84.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.2.10",
+    "playwright-core": "1.66.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}

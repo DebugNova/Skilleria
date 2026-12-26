@@ -1,0 +1,46 @@
+# Decision register
+
+## Confirmed by the founders · 26 December 2026
+
+| ID | Decision | Consequence |
+|---|---|---|
+| D01 | Skilleria is the public brand. Skillarea is the folder. | Use one spelling in UI, metadata and email. |
+| D02 | Both founders are 22+ and based in Guwahati. | Pilot locally. Founder age does not establish user eligibility. |
+| D03 | Website first, six complete phases. Review a mobile app after roughly six months. | Prepare reusable interfaces now. Defer native clients. |
+| D04 | Fresh Supabase backend using MCP. | Check for the intended organization and project before creating anything. No existing database is presumed disposable. |
+| D05 | Expected government funding, ₹50,000 development and ₹3,00,000 marketing. | Maintain separate ceilings and records. No assumption of disbursement. |
+| D06 | Use the supplied business blueprint as the long-term scope. | All six categories fit in this web plan. Start geographically narrow. |
+
+## Proposed defaults
+
+Change these when evidence or founder guidance warrants it. Record the reason below.
+
+| ID | Proposal | Decide by |
+|---|---|---|
+| P01 | Next.js App Router, TypeScript, Tailwind, Supabase, one repository, preview hosting on a suitable commercial plan | Before the initial dependency lock |
+| P02 | English, Assamese and Hindi. Human review before opening each locale. | Phase 1 for structure, Phase 6 for sign-off |
+| P03 | Adults only for initial participation, lower-risk work first, no public home addresses or private ID scans by default | Before onboarding real users |
+| P04 | Start field outreach with event, hospitality and retail employers in a compact Guwahati area | Before pilot acquisition |
+| P05 | Email verification first with phone OTP once approved and configured. No mandatory social login. | Phase 2 |
+| P06 | Employers pay wages directly. Eligible service and freelance transactions use an approved payment partner. Employer-paid tools first. | Before binding terms or money movement |
+| P07 | Founder A coordinates product and engineering. Founder B coordinates field operations and trust. | Assign real owners before collecting user data |
+
+## Decisions that require evidence
+
+- **Before creating hosted resources** — Which Supabase organization, existing empty project or new target, region, cost ceiling and account owner? Check the connected tools first.
+- **Before public registration** — Which entity operates the site, what support channel is staffed, what user eligibility, data retention and verification policies are approved, and which messaging providers can operate?
+- **Before enabling checkout** — Who invoices whom, which amounts are taxable, who handles refunds, which payout model is supported, and what purchase limits and prices have been approved?
+- **Before release** — Record actual funding terms, ongoing operating cover, domain control, founder release authority, policy review, category restrictions and recovery targets.
+- **At the app review** — Measure return use and mobile friction. Agree which journeys justify native work and what budget exists.
+
+## Changes
+
+Append date, decision ID, owner, evidence, old choice, new choice and affected contracts or tests. Keep prior entries.
+
+### 26 December 2026 · Phase 1
+
+- D01 · Founder. The working folder name changed from Skillarea to skilleria. The original Desktop plan was read-only in the session. Use the Git checkout for all further development.
+- D04 · Founder. Use the existing skilleria-dev in Mumbai on Free at zero monthly cost. The initial migration is 20261226064920. No reset or second project.
+- D07 · Founder. The founder authorizes a GitHub push after every completed phase. After tests and documentation updates, inspect the diff, exclude secrets and unrelated files, commit, push to origin/main at https://github.com/DebugNova/Skilleria.git and verify the remote commit and tree. Report the commit link. Never force-push, discard remote work, or report a blocked push as complete. This authorization covers version control only. Deployment, spending and starting the next phase require their own authorization.
+- P01 · Implementation. Adopted the proposed stack with Node 24.17.0, npm 11.13.0, Next 16.5.3, React 19.3.1, TypeScript 5.9.3, Tailwind 4.3.5 and Supabase JS 2.121.0. PGlite 0.6.4 is disposable local PostgreSQL. Hosting remains undecided.
+- P02 · Implementation. English, Assamese and Hindi are ready for human review. No public locale sign-off yet.

@@ -1,0 +1,69 @@
+openapi: 3.1.0
+info:
+  title: Skilleria public catalog
+  version: 1.0.0
+paths:
+  /api/health:
+    get:
+      summary: Process liveness
+      security: []
+      responses:
+        '200':
+          description: Process is running
+          content:
+            application/json:
+              example: {status: ok}
+  /api/v1/opportunities:
+    get:
+      summary: Search published Guwahati catalog entries anonymously
+      description: Up to 12 rows in descending ID order. This week ends at the next Monday midnight in Asia/Kolkata. Omit cursor on the first request. Reuse the filters with next to continue.
+      security: []
+      parameters:
+        - {name: market, in: query, schema: {type: string, enum: [guwahati]}}
+        - {name: q, in: query, schema: {type: string, maxLength: 80}, example: server}
+        - {name: area, in: query, schema: {type: string, enum: ['', beltola, dispur, ganeshguri, gs-road, paltan-bazar]}}
+        - {name: kind, in: query, schema: {type: string, enum: [all, week, gig, part-time, full-time, contract, service, freelance]}}
+        - {name: cursor, in: query, schema: {type: integer, minimum: 1, maximum: 2147483647}}
+      responses:
+        '200':
+          description: Public summary only. Amounts are integer INR paise. Times use ISO 8601.
+          content:
+            application/json:
+              example: {available: true, areas: [beltola, dispur, gs-road, ganeshguri, paltan-bazar], items: [], next: null}
+              schema:
+                type: object
+                required: [available, areas, items, next]
+                properties:
+                  available: {type: boolean}
+                  areas: {type: array, items: {type: string}}
+                  next: {type: [integer, 'null']}
+                  items:
+                    type: array
+                    maxItems: 12
+                    items:
+                      type: object
+                      required: [id, title, hours, locality, category, pay_paise, unit, posted_at, verified_business]
+                      properties:
+                        id: {type: integer}
+                        title: {type: string}
+                        hours: {type: string}
+                        locality: {type: string}
+                        category: {type: string}
+                        pay_paise: {type: integer, minimum: 1}
+                        unit: {type: string, enum: [hour, shift, month, milestone]}
+                        posted_at: {type: string, format: date-time}
+                        verified_business: {type: boolean}
+        '400':
+          description: Invalid or repeated filter
+          content:
+            application/json:
+              example: {code: INVALID_FILTERS}
+        '503':
+          description: Catalog not configured or temporarily unreachable
+          content:
+            application/json:
+              examples:
+                setup:
+                  value: {code: CATALOG_NOT_CONFIGURED}
+                connection:
+                  value: {code: UNAVAILABLE}

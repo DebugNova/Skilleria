@@ -1,0 +1,41 @@
+# Phase 06 · Production, Guwahati launch and app handoff
+
+[Project](../README.md) / [Status](../STATUS.md) / [Build prompts](../prompt.md)
+
+**Founder outcome** — Turn a tested website into an operated service with explicit launch evidence and a recovery plan.
+
+Requires Phases 1–5. Use [QA](../docs/qa.md), [release record](../docs/release.md), [operations](../docs/operations.md) and [pilot](../docs/pilot.md).
+
+## Implementation checklist
+
+### 1. Finish the whole website
+
+- [ ] Reconcile every row of [product coverage](../docs/product.md) against routes and tests. Remove dead controls, sample counts, development fixtures and unfinished copy. Confirm all six journeys in a production-like environment.
+- [ ] Complete phone and desktop regression, accessibility, native-speaker review, poor-network retries, performance budgets, search metadata, public link previews, sitemap, robots and correct error responses.
+- [ ] Confirm legal entity, terms, privacy, grievance, eligibility, worker safety, cancellation, fee, dispute, consent and retention policies with qualified reviewers. Test support handoff. Confirm any dependency on business or provider approvals.
+- [ ] Audit secrets, access policies, storage, privileged functions, abuse limits, dependency risks, staff MFA, logs, alerts and recovery. Complete independent review of payment and sensitive access paths.
+
+### 2. Prepare and launch
+
+- [ ] Assign on-call and incident responsibilities, prepare a clean production target, approved domain, TLS, email, OTP if enabled, payment partner, production redirects and spending alerts. Separate preview credentials.
+- [ ] Restore an isolated backup including protected objects, replay migrations, measure recovery, rehearse rollback and document outstanding risk. Confirm exact release revision and feature settings.
+- [ ] Obtain applicable release authorization. Deploy without opening traffic first. Verify anonymous pages, sessions, allowed writes, cross-account denial, notifications and provider health. Never make a real charge for a test without explicit transaction authorization.
+- [ ] Invite an approved Guwahati cohort through approved channels. Record field readiness by category. Open public traffic only where live checks and staffing pass. Monitor errors, inventory, complaints, successful outcomes and settlement daily.
+- [ ] Schedule or assign 24-hour, 7-day and 30-day owner reviews. Record observed results separately from scheduled checks. Stop affected flows on safety or financial incidents.
+
+### 3. Prepare the app decision
+
+- [ ] Deliver versioned contracts, mobile-safe session requirements, deep-link map, event definitions, upload rules and supported error states. Exercise them from a second test client.
+- [ ] Collect mobile abandonment, repeat usage, slow-network and notification evidence. Produce a decision note around month six covering demand, device priorities, budget and migration risks.
+
+### 4. Demonstrate it
+
+Follow a new worker from a public job link to a genuine outcome without revealing private data. Repeat a customer and freelancer journey in staging. Show monitoring, rollback evidence, a verified support route and the release record.
+
+## Exit gate
+
+- [ ] Pass group **Q6** and the shared checks in the [acceptance suite](../docs/qa.md). Rerun earlier tests affected by these changes.
+- [ ] Finish the release record. Report engineering readiness, authorized production deployment and open categories separately. Do not mark the phase fully live if a required capability, domain, approval or real environment check is missing. Subsequent review dates and the native app decision remain owned follow-ups.
+- [ ] Update [STATUS.md](../STATUS.md) with evidence and [DECISIONS.md](../DECISIONS.md) with any change. Report remaining risks.
+
+Then follow [the operating review](../docs/pilot.md). No seventh website phase is needed.
