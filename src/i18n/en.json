@@ -40,7 +40,7 @@
   "noMatch": "No matches yet",
   "widen": "Try a different skill, nearby areas or a wider date range.",
   "emptyOther": "No listings yet",
-  "alerts": "Saved alerts will be available after accounts open.",
+  "alerts": "Saved alerts are not available yet.",
   "config": "Search isn’t set up yet",
   "configBody": "Connect the development catalog or start the local preview, then retry.",
   "error": "We couldn’t load these results",
@@ -59,11 +59,11 @@
   "passport": "Skill Passport",
   "servicesInfo": "Search for nearby help with repairs, installations and more.",
   "remoteInfo": "Explore remote projects by skill and scope.",
-  "passInfo": "Preview how you’ll share skills and work history.",
-  "passBody": "Your record will be private by default. You’ll choose which skills, references and completed work to share, and you’ll be able to revoke access.",
+  "passInfo": "Build a private profile and choose what to share.",
+  "passBody": "Add your skills, experience and availability. Preview what others will see and revoke links at any time.",
   "preview": "Preview only",
-  "hireBody": "Plan a shift or a longer hire. Prepare the role, locality, hours, pay and payment date. Business registration and job posting aren’t open yet.",
-  "helpBody": "Search by role or skill and choose an area. Clear filters to see all work. Sign-in, applications and direct support are not open yet.",
+  "hireBody": "Register a test business and invite recruiters. Job posting is still closed.",
+  "helpBody": "Search by role or skill and choose an area. Account tools are in testing. Applications and direct support are closed.",
   "safeBody": "Searching and applying for work are free. Never pay a deposit to get a job. Check the hours, pay and payment date before accepting work.",
   "free": "Free to search and apply",
   "terms": "Terms",
@@ -80,5 +80,6 @@
   "dispur": "Dispur",
   "ganeshguri": "Ganeshguri",
   "gs-road": "GS Road",
-  "paltan-bazar": "Paltan Bazar"
+  "paltan-bazar": "Paltan Bazar",
+  "account": "My account"
 }

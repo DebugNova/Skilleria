@@ -45,3 +45,9 @@ Paths are proposed. Record changes here alongside redirects and access tests. Br
 ## Implemented in Phase 1
 
 Public search uses /work, /services and /freelance. Search, area, kind and cursor survive refresh via the URL. The language preference is separate. Guidance is available at /hire, /careers, /help and /safety. Reserved routes show a noindex unavailable state. /error offers retry and unknown paths return 404. See [verification](phase-1-evidence.md).
+
+## Implemented in Phase 2
+
+Account routes are enabled for connected development. /join, /login, /recover and /auth/callback use email and PKCE. /dashboard, /onboarding and /provider offer progressive profile editing. /passport includes visibility, print and revocation. /business lists teams and /business/[org] checks current membership. /settings includes authenticator enrollment. /notifications and /inbox show in-app updates only. /admin requires a designated staff factor. /legal/terms and /legal/privacy show unapproved development terms.
+
+Public links use /p/view and invitations use /business with the capability after a hash. This replaces path tokens to keep secrets out of HTTP request targets. Links and QR codes share the same projection. Access is checked on fetch and refreshed on visibility, reconnect and a 15-second foreground interval. A copied or printed record cannot be recalled. Use only synthetic data.

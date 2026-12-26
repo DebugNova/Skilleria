@@ -45,3 +45,13 @@
 ## Official references for the implementing agent
 
 Recheck the live documentation before provisioning. [Supabase MCP](https://supabase.com/docs/guides/ai-tools/mcp) · [API keys](https://supabase.com/docs/guides/getting-started/api-keys) · [Server-side clients](https://supabase.com/docs/guides/auth/server-side/creating-a-client) · [Phone login](https://supabase.com/docs/guides/auth/phone-login) · [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) · [Storage](https://supabase.com/docs/guides/storage/security/access-control) · [Migrations](https://supabase.com/docs/guides/deployment/database-migrations) · [Backups](https://supabase.com/docs/guides/platform/backups) · [Going into production](https://supabase.com/docs/guides/deployment/going-into-prod)
+
+## Identity operations · 26 December 2026
+
+Migration 20261226103909 follows 20261226064920. Do not replay either on Mumbai. The public wrappers are identity_v1 and passport_v1. The private schema intentionally has RLS enabled without direct client policies. Avoid adding it to exposed schemas. For emergency containment revoke execute on both wrappers and their private entry points, preserve records and repair forward. No new Storage bucket or paid service is necessary. Evidence and CV text live in identity_private.documents with permission-checked reads.
+
+Keep email confirmation enabled. Use the exact development callback, short-lived links, a separate browser profile per actor and authorized test inboxes. Phone sign-in remains disabled. Before real registration approve the sender, redirects, session settings, rate limits, account eligibility, retention and localized templates. Do not enable real uploads before content and retention review.
+
+Provision staff out of band only after owner authorization. An operator checks the intended test user's confirmed identity and verified TOTP factor, then records that pair in identity_private.staff with reviewer or lead authority. Never derive either from user metadata. Require a fresh AAL2 session using that exact factor. To suspend staff immediately, restrict the account through an authorized database operator and revoke its sessions. Preserve assignment and decision history. No standing test staff remain.
+
+Use [Supabase sessions](https://supabase.com/docs/guides/auth/sessions), [Auth testing](https://supabase.com/docs/guides/auth/testing-auth-flows) and [generateLink](https://supabase.com/docs/reference/javascript/auth-admin-generatelink) for future integration testing. Keep all admin operations outside the app.

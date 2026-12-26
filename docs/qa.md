@@ -2,7 +2,7 @@
 
 [Project](../README.md) / [Status](../STATUS.md) / [Release](release.md)
 
-[Phase 1 results](phase-1-evidence.md) cover Q1. Later acceptance groups remain pending.
+[Phase 1 results](phase-1-evidence.md) cover Q1. [Phase 2 results](phase-2-evidence.md) cover development Q2. Q3–Q6 remain pending.
 
 ## Shared checks for all phases
 
@@ -21,10 +21,10 @@
 
 ## Q2 · Identity
 
-- [ ] Q2.1 Join, verify, request an expired recovery link, recover correctly and revoke a second session. Check OTP abuse limits if enabled.
-- [ ] Q2.2 Switch worker and recruiter roles. Remove a recruiter while signed in. Old business links, subscriptions, file paths and update attempts stop working appropriately.
-- [ ] Q2.3 Preview and revoke a shared Passport. Prove an unrelated account cannot read private contacts or evidence. Test rejected uploads and reviewer self-approval denial.
-- [ ] Q2.4 Export only the user's permitted records. Exercise closure, retained cases and suppression of future marketing.
+- [x] Q2.1 Join, verify, request an expired recovery link, recover correctly and revoke a second session. Check OTP abuse limits if enabled.
+- [x] Q2.2 Switch worker and recruiter roles. Remove a recruiter while signed in. Old business links, subscriptions, file paths and update attempts stop working appropriately.
+- [x] Q2.3 Preview and revoke a shared Passport. Prove an unrelated account cannot read private contacts or evidence. Test rejected uploads and reviewer self-approval denial.
+- [x] Q2.4 Export only the user's permitted records. Exercise closure, retained cases and suppression of future marketing.
 
 ## Q3 · Work and Careers
 

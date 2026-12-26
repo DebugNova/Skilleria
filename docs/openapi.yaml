@@ -67,3 +67,66 @@ paths:
                   value: {code: CATALOG_NOT_CONFIGURED}
                 connection:
                   value: {code: UNAVAILABLE}
+  /rest/v1/rpc/identity_v1:
+    post:
+      servers: [{url: 'https://{project}.supabase.co', variables: {project: {default: development}}}]
+      summary: Account actions under a verified Supabase session
+      description: See contracts.md for command payloads and version rules. Mutations require request and version. Team writes also require team and teamVersion.
+      security: [{publishable: [], session: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cmd, payload]
+              properties:
+                cmd:
+                  type: string
+                  enum: [load, export, consent, preferences, profile, role, share, revoke, create, invite, cancelInvite, accept, leave, remove, transfer, resume, evidence, read, discard, submit, claim, review, report, escalate, restrict, seen, withdraw, close]
+                payload:
+                  type: object
+                  properties:
+                    version: {type: integer, minimum: 0}
+                    request: {type: string, format: uuid}
+                    team: {type: string, format: uuid}
+                    teamVersion: {type: integer, minimum: 1}
+            example: {cmd: role, payload: {version: 1, role: worker, request: '00000000-0000-4000-8000-000000000001'}}
+      responses:
+        '200':
+          description: Actor-scoped JSON or mutation acknowledgement
+          content:
+            application/json:
+              example: {}
+        '400':
+          description: Validation, access, throttle or version conflict. Refresh on STALE. Never display raw database errors.
+          content:
+            application/json:
+              example: {code: P0001, message: STALE}
+        '401': {description: Missing or invalid session}
+        '403': {description: Insufficient privileges}
+  /rest/v1/rpc/passport_v1:
+    post:
+      servers: [{url: 'https://{project}.supabase.co', variables: {project: {default: development}}}]
+      summary: Read an unexpired scoped Passport
+      security: [{publishable: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [secret]
+              properties:
+                secret: {type: string, pattern: '^[a-f0-9]{64}$', writeOnly: true}
+      responses:
+        '200':
+          description: Visible fields or null for missing, expired or revoked links
+          content:
+            application/json:
+              example: {skills: Carpentry, locality: dispur}
+        '401': {description: Invalid publishable key}
+components:
+  securitySchemes:
+    publishable: {type: apiKey, in: header, name: apikey}
+    session: {type: http, scheme: bearer, bearerFormat: JWT}

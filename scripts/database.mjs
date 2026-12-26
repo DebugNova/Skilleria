@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 export async function freshDatabase() {
   const db = new PGlite()
   await db.exec('create role anon; create role authenticated;')
+  await db.exec(readFileSync('supabase/tests/auth-local.sql','utf8'))
   for(const file of readdirSync('supabase/migrations').filter(f=>f.endsWith('.sql')).sort()){
     await db.exec(readFileSync('supabase/migrations/'+file,'utf8'))
   }

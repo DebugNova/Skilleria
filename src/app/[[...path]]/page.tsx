@@ -1,3 +1,6 @@
+import {Identity} from '@/features/identity'
+import {identityRoute,returnPath} from '@/domain/identity'
+import {translate} from '@/features/identity/copy'
 import {Suspense} from 'react'
 import {headers} from 'next/headers'
 import {notFound} from 'next/navigation'
@@ -12,10 +15,11 @@ async function context(props:Props){
   const path=(await props.params).path?.join('/')??''
   const lang=language((await headers()).get('x-skilleria-language'))
   const page=route(path)
-  return {page,lang,t:copy[lang],query:await props.searchParams}
+  return {path,page,lang,t:copy[lang],query:await props.searchParams}
 }
 export async function generateMetadata(props:Props){
-  const {page,lang,t,query}=await context(props)
+  const {page,lang,t,query,path}=await context(props)
+  if(identityRoute(path))return {title:(path.startsWith('p/')||path==='passport'?t.passport:translate(lang)('dashboard'))+' | Skilleria',robots:{index:false,follow:false}}
   const site=origin(process.env.APP_ENV,process.env.SITE_ORIGIN)
   const index=!!site&&lang==='en'&&page!==null&&page!=='unavailable'&&page!=='error'&&!Object.keys(query).length
   const description=page==='hire'?t.hireBody:page==='careers'?t.passInfo:page==='services'?t.servicesInfo:page==='freelance'?t.remoteInfo:
@@ -24,7 +28,13 @@ export async function generateMetadata(props:Props){
     robots:{index,follow:index},alternates:index?{canonical:site+'/'+page}:undefined}
 }
 export default async function Page(props:Props){
-  const {page,lang,t,query}=await context(props)
+  const {page,lang,t,query,path}=await context(props)
+  if(identityRoute(path)){
+    const {APP_ENV:env,NEXT_PUBLIC_SUPABASE_URL:url,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:key}=process.env
+    const config=env==='development'&&url&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)&&key?.startsWith('sb_publishable_')?{url,key}:null
+    const next=returnPath(['join','login','recover'].includes(path)&&typeof query.next==='string'?query.next:'/'+path)
+    return <Identity path={path} next={next} lang={lang} config={config}/>
+  }
   if(page===null)notFound()
   if(page===''||page==='work'||page==='services'||page==='freelance')return <Suspense fallback={
     <div className="wrap skeleton" role="status"><span className="sr-only">{t.loading}</span></div>}>
@@ -32,11 +42,10 @@ export default async function Page(props:Props){
   </Suspense>
   return <>
     <section className="wrap info">
-      {page==='careers'&&<strong>{t.preview}</strong>}
       <h1>{page==='careers'?t.passport:t[page]}</h1>
       <p>{({careers:t.passBody,hire:t.hireBody,help:t.helpBody,safety:t.safeBody,unavailable:t.later,error:t.errorBody})[page]}</p>
-      <a className="btn" href={page==='hire'?'/help':page==='error'?'/':'/work'}>
-        {page==='hire'?t.help:page==='error'?t.retry:t.work}<ArrowRight size={18}/></a>
+      <a className="btn" href={page==='hire'?'/business':page==='careers'?'/passport':page==='error'?'/':'/work'}>
+        {page==='hire'?translate(lang)('business'):page==='careers'?t.passport:page==='error'?t.retry:t.work}<ArrowRight size={18}/></a>
     </section>
     {page!=='unavailable'&&page!=='error'&&<Pathways t={t}/>}
   </>

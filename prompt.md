@@ -39,11 +39,13 @@ Implement Phase 2 only. Follow the complete Phase 2 checklist, security rules an
 [Read the phase plan](phases/03-work.md)
 
 ```text
-Implement Phase 3 of Skilleria in the existing skilleria folder. Read AGENTS.md, STATUS.md, DECISIONS.md, phases/03-work.md and its linked references. Inspect the working tree and verify prerequisites before editing. Preserve existing work.
+Start Phase 3 only on explicit founder instruction. Use the latest origin/main from https://github.com/DebugNova/Skilleria.git in the skilleria checkout. Inspect changes and compare HEAD, the remote commit and GitHub Actions before editing. Read AGENTS.md, agent.md, README.md, STATUS.md, DECISIONS.md, prompt.md, phases/03-work.md, docs/phase-2-evidence.md and all linked references.
+
+Verify Q1 and Q2 regressions and npm run test:hosted. Confirm skilleria-dev in Mumbai on Free and preserve 20261226064920_catalog and 20261226103909_identity. Never reset, recreate or reapply migrations. Use synthetic data, no paid services and no deployment. Reuse the verified session and current team membership checks. Do not grant posting permission from the role switcher. First demonstrate a verified owner posting a valid gig and a signed-in worker applying without a CV.
 
 Implement Find Work, Hire Talent and Careers for gig, part-time, full-time and skilled contracts. Build posting, search, applications, messaging, interviews, offers, schedule conflicts, urgent staffing, attendance, replacements, direct wage confirmation, employer tools and proof of completed work. Show the last-seat race with independent sessions and the salaried hiring path. Verify all four journeys persist after refresh. Keep worker applications free.
 
-Complete the phase checklist and docs/qa.md group Q3 plus affected regressions. Record actual commands, results, remaining risks and the next action in STATUS.md. Update decisions and check off only proven outcomes. Respect the separate ₹50,000 development and ₹3,00,000 marketing limits. No unapproved spending, publication or customer contact. Stop at this phase's handoff.
+Complete the phase checklist and docs/qa.md group Q3 plus affected regressions. Record actual commands, results, remaining risks and the next action in STATUS.md. Update decisions and check off only proven outcomes. Respect the separate ₹50,000 development and ₹3,00,000 marketing limits. No unapproved spending, publication or customer contact. After completion review the diff, commit, push to origin/main, verify the remote commit, tree and Actions result and prepare a Phase 4 handoff. Do not start Phase 4.
 ```
 
 ## Phase 04 · Services and Freelance

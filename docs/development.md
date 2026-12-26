@@ -22,7 +22,7 @@ If PowerShell blocks npm.ps1, use npm.cmd. If the port is occupied set `$env:POR
 
 The only authorized target is **skilleria-dev**, Mumbai, under **skilleria**, on Free. The active workspace uses ignored .env.development.local with APP_ENV set to development, NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. In a fresh source export, copy .env.example to .env.development.local and populate these from the development project using a secure local editor. Only use the publishable key. Never use a personal access token, database password or secret key in the app.
 
-Run `npm.cmd run test:hosted` for an anonymous read-only smoke test, then `npm.cmd run dev -- --hostname 127.0.0.1`. Without a configured catalog, the site explains how to retry. The development file is not loaded by production builds. Use a separate credential set for each environment. An empty APP_ENV or preview disables indexing. Only production with a validated HTTPS SITE_ORIGIN may emit public canonical links. Never configure a real production target for these tests.
+Run `npm.cmd run test:hosted` for an anonymous read-only smoke test, then `npm.cmd run dev -- --hostname localhost`. Without a configured catalog, the site explains how to retry. The development file is not loaded by production builds. Use a separate credential set for each environment. An empty APP_ENV or preview disables indexing. Only production with a validated HTTPS SITE_ORIGIN may emit public canonical links. Never configure a real production target for these tests.
 
 ## Reproduce checks
 
@@ -31,10 +31,22 @@ node node_modules/playwright-core/cli.js install chromium webkit
 npm.cmd run check
 ```
 
-The aggregate command runs lint, strict type checking, unit tests, disposable database checks, production build, HTTP integration and browser checks. Optional CHROME_BIN and WEBKIT_BIN point to compatible Playwright executables. Browser tests run on loopback and override catalog configuration. CI is defined for Windows. Publication and remote CI execution require separate approval.
+The aggregate command runs lint, strict type checking, unit tests, disposable database checks, production build, HTTP integration and browser checks. Optional CHROME_BIN and WEBKIT_BIN point to compatible Playwright executables. Browser tests run on loopback and override catalog configuration. CI is defined for Windows. The phase push runs CI. Publication needs separate approval.
 
 For an isolated database replay run `npm.cmd run test:db`. It creates a new database for each role, replays migrations in order, tests the unpopulated catalog, loads synthetic SQL from supabase/tests/fixture.sql and closes it. Never run that fixture on a hosted project. `npm.cmd run db:types` regenerates the local read-only model. Refresh hosted.types.ts using the Supabase type generator after a reviewed migration and compare it with the local model.
 
 ## Try the public site
 
-Search for a role around GS Road, choose Part-time, reload, go back, switch language, and clear filters. Open the menu and city picker with the keyboard. Check Services, Freelance, Careers, Hire Talent, Help and Safety. The Skill Passport explanation is a preview. No real account, posting, application, payment or support intake is enabled. Try /not-a-page and /error. The health endpoint reports process liveness only. Use /api/v1/opportunities for catalog readiness.
+Search for a role around GS Road, choose Part-time, reload, go back, switch language, and clear filters. Open the menu and city picker with the keyboard. Check Services, Freelance, Careers, Hire Talent, Help and Safety. Accounts require hosted development configuration. Posting, applications, payments and public support intake remain closed. Try /not-a-page and /error. The health endpoint reports process liveness only. Use /api/v1/opportunities for catalog readiness.
+
+## Try Phase 2
+
+Use the hosted development configuration above at http://localhost:3000. The disposable catalog preview and production builds without APP_ENV=development keep accounts unavailable. The browser uses the publishable key and the current user's own Supabase session. Do not put server keys in browser variables.
+
+1. Start at /join or /login. Use only approved development test inboxes. Open the verification or recovery email in the same browser for PKCE. For the default localhost redirect, the root forwards the authorization code to /auth/callback. Configure the exact callback URL before testing another origin. Check the sender restrictions before requesting a real message.
+2. Accept the dev-1 test terms and notice, save skills, locality and availability on /dashboard and reload. Switch roles without creating a new identity. No CV is required. On /passport choose fields, save, preview, generate a link, check it privately, then revoke it and refresh. Print uses the full saved CV.
+3. On /business create a synthetic team. Generate an invitation for another confirmed test account. Use the one-time link in a separate browser profile. Upload a synthetic plain-text authority letter, confirm authority and submit. After review, remove the recruiter and revisit the same team page from that session.
+4. On /settings manage optional notices, email, MFA, export, consent withdrawal and closure. Closure is a retained request. Only use it on a disposable test account. On /notifications look for in-app delivery. No SMS, outbound marketing or external invitations run.
+5. Only designated MFA staff can see /admin data. See [Supabase operations](supabase.md) for assignment rules.
+
+CI runs tests/identity.mjs with actual PostgreSQL limited roles. tests/identity-browser.mjs uses separate contexts, a synthetic Auth transport and real migrations on disposable PGlite. It never calls hosted services. See [hosted evidence](phase-2-evidence.md) for the separate development exercise.

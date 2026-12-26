@@ -38,3 +38,12 @@ test('translation parity',()=>{
     assert.ok(Object.values(dictionary(lang)).every(Boolean))
   }
 })
+
+import {returnPath,identityRoute,validateText} from '../src/domain/identity.ts'
+test('identity paths reject redirects and private document misuse',()=>{
+  for(const value of ['//external.invalid','/\\other','https://external.invalid','/login','/%2fexternal.invalid','/admin?next=x','/work#hidden'])assert.equal(returnPath(value),'/dashboard')
+  assert.equal(returnPath('/work?area=dispur'),'/work?area=dispur')
+  assert.ok(identityRoute('p/view')&&identityRoute('business')&&!identityRoute('business/../../'))
+  assert.equal(validateText('Resume'), 'Resume')
+  for(const value of ['','<script>','অ'.repeat(24000)])assert.throws(()=>validateText(value))
+})

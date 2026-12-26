@@ -44,3 +44,10 @@ Append date, decision ID, owner, evidence, old choice, new choice and affected c
 - D07 · Founder. The founder authorizes a GitHub push after every completed phase. After tests and documentation updates, inspect the diff, exclude secrets and unrelated files, commit, push to origin/main at https://github.com/DebugNova/Skilleria.git and verify the remote commit and tree. Report the commit link. Never force-push, discard remote work, or report a blocked push as complete. This authorization covers version control only. Deployment, spending and starting the next phase require their own authorization.
 - P01 · Implementation. Adopted the proposed stack with Node 24.17.0, npm 11.13.0, Next 16.5.3, React 19.3.1, TypeScript 5.9.3, Tailwind 4.3.5 and Supabase JS 2.121.0. PGlite 0.6.4 is disposable local PostgreSQL. Hosting remains undecided.
 - P02 · Implementation. English, Assamese and Hindi are ready for human review. No public locale sign-off yet.
+
+### 26 December 2026 · Phase 2
+
+- D04 / D07 · Founder. Reuse skilleria-dev in Mumbai on Free. Commit to main after Q1 and Q2. No reset, paid activation, deployment or Phase 3 implementation.
+- P03 · Development assumption. Adults-only self-attestation and version dev-1 test terms and privacy notice. No approval for real registration or legally binding copy. Closure preserves the case and consent record pending retention review.
+- P05 · Implementation. Confirmed email, PKCE, optional TOTP and mandatory factor-bound staff MFA. Phone login is disabled because there is no approved provider. The notifications test inbox uses transactional in-app delivery only.
+- P08 · Implementation. Restrict private uploads to 64 KiB plain-text CVs and authority letters stored in PostgreSQL. Exclude scans, PDFs and active markup pending a safe review pipeline. Links use URL fragments, one-time invitation digests, 1/7/30-day Passport access and revocation. Reviewer evidence access lasts at most 24 hours. Business contact checks last at most 90 days. These are development defaults for founder review.

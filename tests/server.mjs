@@ -3,6 +3,17 @@ import {once} from 'node:events'
 export async function serve(mode='local'){
   const env={...process.env,APP_ENV:mode,NEXT_PUBLIC_SUPABASE_URL:'',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'',SITE_ORIGIN:'https://example.org',NEXT_TELEMETRY_DISABLED:'1'}
   delete env.SUPABASE_ACCESS_TOKEN
+  delete env.Q2_TEMP
+  if(mode==='identity'){
+    env.APP_ENV='development'
+    env.NEXT_PUBLIC_SUPABASE_URL='https://identity-test.supabase.co'
+    env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY='sb_publishable_synthetic'
+  }
+  if(mode==='hosted-identity'){
+    env.APP_ENV='development'
+    env.NEXT_PUBLIC_SUPABASE_URL=process.env.NEXT_PUBLIC_SUPABASE_URL
+    env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  }
   const flags=[]
   if(mode==='transport'){
     env.NEXT_PUBLIC_SUPABASE_URL='https://catalog-test.supabase.co'

@@ -2,7 +2,7 @@
 
 [Project](../README.md) / [Supabase](supabase.md) / [Operations](operations.md)
 
-This is a logical design for reviewed migrations. The Phase 1 catalog exists in hosted development. Other groups remain planned. Use stable IDs, explicit foreign keys, timezone-aware timestamps, unique keys and checked state transitions. Store INR as integer paise and currency. Store instants in UTC and recurring rules with their intended local zone.
+This is a logical design for reviewed migrations. The catalog and Phase 2 identity groups exist in hosted development. Later groups remain planned. Use stable IDs, explicit foreign keys, timezone-aware timestamps, unique keys and checked state transitions. Store INR as integer paise and currency. Store instants in UTC and recurring rules with their intended local zone.
 
 ## Logical records
 
@@ -64,3 +64,21 @@ Each row describes a normal path. Reject invalid jumps and log exceptions. Deriv
 ## Phase 1 public catalog
 
 The [OpenAPI contract](openapi.yaml) covers process liveness and public inventory. The security-invoker search_catalog function returns allowlisted fields under RLS. Visibility requires a published market, locality, category, enabled market setting and an unexpired published entry. The server projects up to 12 results and uses the last ID as the next cursor. All categories begin closed for posting.
+
+## Phase 2 identity contracts
+
+Supabase Auth owns verified email, password and MFA. The only new public database interfaces are POST RPCs [in OpenAPI](openapi.yaml). A public invoker wrapper calls a single restricted implementation under a fixed search path. All 11 identity tables are in an unexposed schema with RLS and no direct client grants. The database derives the actor, verifies a live session and confirmed email and checks the account and current organization on each operation. An active role is a preference, never authority. No realtime subscriptions or cached bearer file URLs exist.
+
+| Command | Input and effect |
+|---|---|
+| load, export | Empty payload. Load returns the account, applicable invitations, teams, visible document metadata, inbox and authorized staff views. Export projects the actor's own data and permitted document content, omitting reviewer notes, teammate details and token digests. |
+| consent, preferences | Eligible adult, terms and privacy version dev-1, then independent marketing, in-app and locale choices. Separate consent events persist. |
+| profile, role | Profile strings up to 500 characters, display name up to 80, locality from the catalog. Choose visible non-empty fields explicitly. Worker, recruiter, provider, customer, client or freelancer. Save incomplete records without a CV. |
+| share, revoke | Generate 32 random bytes client-side. Send hex secret and 1, 7 or 30 days. Store only a digest, expiry and scope. Revoke by ID. A narrower profile permanently narrows old links. Anonymous preview uses the same allowlist and never joins private documents or contacts. |
+| create, invite, cancelInvite, accept, leave, remove, transfer | One owner per team. Bind recruiter invitation to a confirmed email digest for 48 hours. Atomically consume or cancel. Transfer to an active member invalidates previous checks. Removal cancels outstanding invites. |
+| resume, evidence, read, discard | Immutable UTF-8 text up to 65,536 bytes each, maximum 50 documents per person. Reject markup, control characters and unsupported formats. Read by opaque ID. Submitter and current owner must match for evidence. Only assigned reviewers can read the current owner's evidence for up to 24 hours while reviewing. Owners may delete their own CV. |
+| submit, claim, review | Confirm authority, verified owner email and attached evidence. A nonmember MFA reviewer claims the submission. Decisions require reasons. Changes, rejection, revocation or expiry allow resubmission. Approval lasts 90 days subject to the same owner contact and account status. |
+| report, escalate, restrict | Report team ID and reason, capped at five per day. Assigned reviewers can escalate to leads. Only leads can restrict or restore nonstaff accounts. No client staff-grant operation. |
+| seen, withdraw, close | Mark delivered notices read. Withdrawal disables optional communications and sharing. Closure requests also disable normal access, cancel invitations and revoke checks and memberships. Preserve case and consent history pending authorized retention processing. |
+
+Mutations take a unique request UUID and expected account version. Team edits also take team and teamVersion. Lock and authorize inside the transaction. Replaying the same committed mutation returns the same empty acknowledgement. Reusing a UUID with changed input fails. File reads use fresh audit request IDs. Fetch load after changes. In-app messages are queued transactionally with a unique event and recipient. The next authorized load marks pending rows delivered atomically. A retry cannot duplicate an inbox entry. No outbound transport or paid worker runs.

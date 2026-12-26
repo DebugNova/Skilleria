@@ -4,7 +4,7 @@
 
 A person should be able to take a shift, prove what they did and use that experience to get their next job. A business should know who has actually accepted. A customer should know what a service will cost before agreeing. Use those three outcomes to judge every release.
 
-**Phase 1 passed Q1.** Open [STATUS](STATUS.md) for evidence and the network limitation. See [setup and testing](docs/development.md), [API contract](docs/openapi.yaml) and [prompts](prompt.md). The public brand is Skilleria. Use the skilleria checkout on main.
+**Phase 2 passed Q2 in development.** Open [STATUS](STATUS.md) and [test evidence](docs/phase-2-evidence.md) for the hosted results, scope and release limits. See [setup and testing](docs/development.md), [API contract](docs/openapi.yaml) and [prompts](prompt.md). The public brand is Skilleria. Use the skilleria checkout on main.
 
 Run `npm ci`, `npm run build` and `npm run preview:local` for the disposable demo. Read [AGENTS.md](AGENTS.md) before changes.
 

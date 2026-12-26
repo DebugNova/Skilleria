@@ -33,6 +33,6 @@ Supabase MCP found one authorized organization and no projects. The founder appr
 
 ## Follow-up
 
-- The direct hosted HTTP smoke check was blocked by DNS in the Windows shell. Run `npm run test:hosted` from a connected development checkout before identity work. Do not infer end-to-end hosted HTTP success from the database or transport tests.
+- Resolved on 26 December 2026. The hosted HTTP smoke check passed before identity work and after the Phase 2 migration. See [Phase 2 evidence](phase-2-evidence.md).
 - Physical Android Chrome, iPhone Safari, Firefox, manual assistive technology, native-language review, field performance and dependency advisory review remain prelaunch tasks. The offline installation reported ESLint 9 as deprecated. Check a supported compatible upgrade before release.
 - No payment, storage, membership, email, OTP or production integration was enabled. Those tests belong to later phases.

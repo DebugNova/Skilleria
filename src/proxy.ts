@@ -1,5 +1,10 @@
 import {NextRequest,NextResponse} from 'next/server'
 export function proxy(request:NextRequest){
+  if(request.nextUrl.pathname==='/'&&(request.nextUrl.searchParams.has('code')||request.nextUrl.searchParams.has('error_code'))){
+    const url=request.nextUrl.clone()
+    url.pathname='/auth/callback'
+    return NextResponse.redirect(url)
+  }
   const lang=request.nextUrl.searchParams.get('lang')
   const headers=new Headers(request.headers)
   const choice=lang??request.cookies.get('language')?.value

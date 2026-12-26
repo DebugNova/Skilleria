@@ -20,14 +20,22 @@ function Dialog({label,trigger,children,close,style=''}:{label:string,trigger:Re
 }
 export function Navigation({lang}:{lang:Locale}){
   const t=copy[lang],path=usePathname()
+  const [signed,setSigned]=useState(false)
   const [offline,setOffline]=useState(false)
   useEffect(()=>{
+    const session=()=>setSigned(localStorage.getItem('skilleria-active')==='yes')
+    session()
+    window.addEventListener('storage',session)
+    window.addEventListener('skilleria-session',session)
     const sync=()=>setOffline(!navigator.onLine)
     sync()
     window.addEventListener('offline',sync)
     window.addEventListener('online',sync)
-    return ()=>{window.removeEventListener('offline',sync);window.removeEventListener('online',sync)}
+    return ()=>{window.removeEventListener('storage',session);window.removeEventListener('skilleria-session',session);window.removeEventListener('offline',sync);window.removeEventListener('online',sync)}
   },[])
+  const sign=signed?<a href="/dashboard">{t.account}</a>:<a href={'/login?next='+encodeURIComponent(path)} onClick={e=>{
+    e.currentTarget.href='/login?next='+encodeURIComponent(location.pathname+location.search)
+  }}>{t.sign}</a>
   const links=(['work','services','freelance','careers'] as const).map(key=>
     <a key={key} href={'/'+key} aria-current={path==='/'+key?'page':undefined}>{t[key]}</a>)
   const city=<Dialog label={t.cityLabel} close={t.close} style="city" trigger={<><MapPin/>{t.city}<ChevronDown size={15}/></>}>
@@ -50,9 +58,9 @@ export function Navigation({lang}:{lang:Locale}){
             location.assign(url)
           }}>{languages[l]}{lang===l&&<Check/>}</button>)}
         </Dialog>
-        <div className="desktop account"><a href="/login">{t.sign}</a>{hire}</div>
+        <div className="desktop account">{sign}{hire}</div>
         <Dialog label={t.menu} close={t.close} style="mobile" trigger={<><Menu/>{t.menu}</>}>
-          <nav className="stack">{links}<a href="/help">{t.help}</a><a href="/login">{t.sign}</a>{hire}</nav>
+          <nav className="stack">{links}<a href="/help">{t.help}</a>{sign}{hire}</nav>
         </Dialog>
       </div>
     </div></header>

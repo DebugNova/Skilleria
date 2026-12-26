@@ -191,6 +191,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      identity_v1: { Args: { cmd: string; payload: Json }; Returns: Json }
+      passport_v1: { Args: { secret: string }; Returns: Json }
       search_catalog: {
         Args: { after_id: number; area: string; kind: string; q: string }
         Returns: Json

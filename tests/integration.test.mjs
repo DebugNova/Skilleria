@@ -37,7 +37,9 @@ for (const mode of ['local','preview','production']) test(mode+' production serv
 })
 test('bundles omit private configuration',()=>{
   for(const file of readdirSync('.next/static',{recursive:true}).filter(f=>f.endsWith('.js'))){
-    assert.doesNotMatch(readFileSync('.next/static/'+file,'utf8'),/sbp_[a-f0-9]{20}|sb_secret_|SUPABASE_ACCESS_TOKEN|SUPABASE_SECRET_KEY|service_role/i)
+    // Supabase JS checks the bare secret prefix in its key classifier.
+    const bundle=readFileSync('.next/static/'+file,'utf8').replaceAll('.startsWith("sb_secret_")','')
+    assert.ok(!/sbp_[a-f0-9]{20}|sb_secret_|SUPABASE_ACCESS_TOKEN|SUPABASE_SECRET_KEY|service_role/i.test(bundle),file)
   }
 })
 

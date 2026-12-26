@@ -16,16 +16,17 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/unit.test.mjs",
     "test:hosted": "node --env-file=.env.development.local scripts/verify-hosted.mjs",
-    "test:db": "node scripts/database.mjs",
+    "test:db": "node scripts/database.mjs && node tests/identity.mjs",
     "db:types": "node scripts/database.mjs --generate",
     "test:integration": "node --test tests/integration.test.mjs",
-    "test:browser": "node tests/browser.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/identity-browser.mjs",
     "check": "npm run lint && npm run typecheck && npm test && npm run test:db && npm run build && npm run test:integration && npm run test:browser"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.121.0",
     "lucide-react": "1.84.0",
     "next": "16.5.3",
+    "qrcode.react": "4.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -38,6 +39,7 @@
     "axe-core": "4.14.1",
     "eslint": "9.39.5",
     "eslint-config-next": "16.2.10",
+    "otpauth": "9.6.0",
     "playwright-core": "1.66.1",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3"
