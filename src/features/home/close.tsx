@@ -21,7 +21,7 @@ export function Close({lang}:{lang:Locale}){
   const live=useRef<{value:number,dye:Dye}>({value:1,dye:'white'}),box=useRef<HTMLElement>(null)
   useProgress(box,useCallback(p=>{
     live.current.value=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,Math.max(0,p*1.35-.05))
-    box.current?.style.setProperty('--near',Math.max(0,Math.min(1,p*2.4-1.3)).toFixed(3))
+    box.current?.style.setProperty('--near',Math.max(0,Math.min(1,p*2.4-1.1)).toFixed(3))
   },[]))
   return <section className="close" ref={box}>
     <div className="closePin">

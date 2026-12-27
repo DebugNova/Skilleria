@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { kinds, localTime, instant, searchFrom, type Found, type Listing, type Search } from '@/domain/work'
 import { JobRow, day, hour, pay, plain, sample } from './card'
 import { copy } from '@/i18n'
+import { Strip } from '@/components/strip'
 import { Blade } from '@/components/brand'
 import { Silk } from '@/components/silk'
 import { homeCopy } from '../home/copy'
@@ -220,7 +221,7 @@ export function Board({
               </details>
             </form>
           </section>
-          <nav className="kindTabs" aria-label={l('kind')}>
+          <Strip className="kindTabs" label={l('kind')}>
             {['all', 'week', ...kinds].map((k) => (
               <a
                 key={k}
@@ -232,7 +233,7 @@ export function Board({
                 {l(k)}
               </a>
             ))}
-          </nav>
+          </Strip>
           <div className="found">
             <h2 aria-live="polite">
               {board.total} {l('openings')}

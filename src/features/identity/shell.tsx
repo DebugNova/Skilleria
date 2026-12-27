@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import {
-  Bell, BookOpen, Bookmark, BriefcaseBusiness, Building2, CalendarDays, ChevronDown, FileCheck2, House, Inbox,
+  Bell, BookOpen, Bookmark, BriefcaseBusiness, Building2, CalendarDays, FileCheck2, House, Inbox,
   LogOut, MessagesSquare, ReceiptText, Search, Settings2, ShieldCheck, UserCog, UsersRound,
 } from 'lucide-react'
 import { copy } from '@/i18n'
@@ -43,8 +43,9 @@ export function Logout({ run, client, l }: Controls) {
     </button>
   )
 }
-export function Shell({ c, active, children }: { c: Controls; active: string; children: ReactNode }) {
-  const [expanded, setExpanded] = useState(false)
+// Without a workspace yet, the menu still works: a page can be left while it loads.
+type Frame = Pick<Controls, 'lang' | 'l'> & Partial<Controls>
+export function Shell({ c, active, children }: { c: Frame; active: string; children: ReactNode }) {
   const { w, lang, l } = c,
     t = copy[lang],
     work = words(lang),
@@ -70,17 +71,18 @@ export function Shell({ c, active, children }: { c: Controls; active: string; ch
       ['billing', ReceiptText, desk('billing')],
       ['contact', MessagesSquare, desk('contact')],
       ['settings', Settings2, l('settings')],
-      ...(w.authority ? ([['admin', ShieldCheck, l('admin')]] as const) : []),
+      ...(w?.authority ? ([['admin', ShieldCheck, l('admin')]] as const) : []),
     ],
   ] as const
-  const current = groups.flatMap((g) => [...g]).find(([k]) => k === active)
+  // On phones the site's own menu and bottom bar take over from this column, so they need to know these two things.
+  const unread = !!w?.messages.some((m) => !m.seen),
+    staff = !!w?.authority
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('skilleria-frame', { detail: { unread, staff } }))
+  }, [unread, staff])
   return (
     <div className="desk">
       <aside>
-        <button className="accountToggle" aria-expanded={expanded} aria-controls="workspaceMenu" onClick={() => setExpanded(!expanded)}>
-          {current?.[2] ?? t.account}
-          <ChevronDown size={18} />
-        </button>
         <nav id="workspaceMenu" aria-label={l('dashboard')}>
           {groups.map((group, n) => (
             <div key={n}>
@@ -88,30 +90,22 @@ export function Shell({ c, active, children }: { c: Controls; active: string; ch
                 <a key={k} aria-current={active === k ? 'page' : undefined} href={'/' + k}>
                   <Icon size={19} />
                   {label}
-                  {k === 'notifications' && w.messages.some((m) => !m.seen) && <span className="unread" />}
+                  {k === 'notifications' && unread && <span className="unread" />}
                 </a>
               ))}
             </div>
           ))}
         </nav>
-        <Logout {...c} />
+        {w ? (
+          <Logout {...(c as Controls)} />
+        ) : (
+          <button disabled>
+            <LogOut size={19} />
+            {l('logout')}
+          </button>
+        )}
       </aside>
       <div className="workspace">{children}</div>
-      <nav className="quick" aria-label={l('activity')}>
-        {(
-          [
-            ['dashboard', House, t.home],
-            ['work', Search, t.search],
-            ['applications', FileCheck2, work('applications')],
-            ['inbox', Inbox, l('inbox')],
-          ] as const
-        ).map(([k, Icon, label]) => (
-          <a key={k} href={'/' + k} aria-current={active === k ? 'page' : undefined}>
-            <Icon size={21} />
-            {label}
-          </a>
-        ))}
-      </nav>
     </div>
   )
 }

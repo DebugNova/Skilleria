@@ -12,6 +12,7 @@ Requires Phases 1–5. Use [QA](../docs/qa.md), [release record](../docs/release
 
 - [x] Replace the whole visual system, the opening film, inner pages and account styling, and verify them in three browser engines and three languages locally.
 - [x] Move job search into the database with aliases, near-miss matching, paging and tests, and apply it to development.
+- [x] Rebuild the phone layout as one app frame with a bottom bar and sheets, and verify it on 11 screen shapes in three browser engines.
 - [ ] Review Hindi and Assamese copy with native readers, and test the opening on physical Android and iPhone devices.
 
 **27 December 2026 · Night globe revision** — The founder requested a further redesign within Phase 6. [D09 and P20](../DECISIONS.md) replace the opening and navigation choices in the earlier follow-up.

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { type Client, type Controls, type Data } from '../identity/client'
 import { translate } from '../identity/copy'
 import { DeskHead } from '../identity/shell'
+import { Bones, Busy } from '@/components/bones'
 import { copy, type Locale } from '@/i18n'
 import { routes, searchFrom, type Found, type Workspace } from '@/domain/work'
 import { words } from './copy'
@@ -25,7 +26,7 @@ export function Work({
   lang,
 }: {
   account?: Controls
-  client: Client
+  client?: Client
   path: string
   lang: Locale
 }) {
@@ -43,6 +44,7 @@ export function Work({
     writing = useRef(false)
   const user = account?.w.account.id
   const refresh = useCallback(async () => {
+    if (!client) return
     const n = ++seq.current
     const w = user ? await rpc(client, 'load') : empty
     let board: Found = { items: [], total: 0, next: null }
@@ -89,7 +91,7 @@ export function Work({
     }
   }, [refresh])
   const send: Context['send'] = async (cmd, data, done) => {
-    if (writing.current) return
+    if (writing.current || !client) return
     writing.current = true
     seq.current++
     setBusy(true)
@@ -124,7 +126,7 @@ export function Work({
   const message = ['SHIFT_FULL', 'OVERLAP', 'QUALIFICATION'].includes(error)
     ? l(error)
     : i(errors[error as keyof typeof errors] ?? 'failure')
-  const c: Context = { account, client, now: state?.now ?? 0, w: state?.w ?? empty, l, send, lang }
+  const c: Context = { account, client: client!, now: state?.now ?? 0, w: state?.w ?? empty, l, send, lang }
   const apps = (state?.w ?? empty).apps.filter((a) =>
     section === 'hire'
       ? !a.mine
@@ -143,8 +145,8 @@ export function Work({
               section={section}
               pill={account && i(account.w.account.active_role)}
             >
-              {account && section === 'work' && (
-                <nav className="workTabs" aria-label={l('applications')}>
+              {(account || !client) && section === 'work' && (
+                <nav className={client ? 'workTabs' : 'workTabs forMember'} aria-label={l('applications')}>
                   {routes.filter((k) => k !== 'work').map((k) => (
                     <a key={k} href={'/' + k}>
                       {destination(k)}
@@ -162,11 +164,19 @@ export function Work({
           {message}
           <button onClick={() => location.reload()}>{i('retry')}</button>
         </div>
-      ) : busy || !state || notice ? (
+      ) : busy ? (
+        <Busy lang={lang} />
+      ) : notice ? (
         <div role="status" className="note">
-          {busy || !state ? i('loading') : notice}
+          {notice}
         </div>
       ) : null}
+      {!state && !error && (
+        <Bones
+          lang={lang}
+          shape={path.startsWith('work/') ? 'job' : section === 'work' ? 'board' : section === 'saved' ? 'rows' : 'panels'}
+        />
+      )}
       {state && (
         <fieldset disabled={busy}>
           {['work', 'saved'].includes(section) && <Board c={c} board={state.board} path={path} more={() => setLimit(48)} />}

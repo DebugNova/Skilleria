@@ -29,6 +29,8 @@ async function visit(page,server,route,lang,mode){
   const label=[mode,route.replace(/[/?=&]/g,'-'),lang,page.viewportSize().width].join('-')
   assert.equal(response.status(),route==='unknown-page'?404:200,label)
   await page.locator('main h1').first().waitFor()
+  // The outline of a page counts as loading, not as the page.
+  await page.locator('.bones:visible').first().waitFor({state:'hidden'})
   // A completed but empty search stays live as a status region.
   await page.locator('.identity .note[role="status"]').first().waitFor({state:'hidden',timeout:5000})
   const problems=await page.evaluate(async()=>{
@@ -115,9 +117,8 @@ try{
   }
   await page.setViewportSize({width:320,height:850})
   await page.goto(app.url+'/dashboard')
-  await page.locator('.accountToggle').click()
-  assert.ok(await page.locator('#workspaceMenu').isVisible())
-  await page.locator('#workspaceMenu a[href="/notifications"]').click()
+  await page.locator('.quick').getByRole('button',{name:'Account'}).click()
+  await page.locator('dialog[open] a[href="/notifications"]').click()
   await page.waitForURL(app.url+'/notifications')
   }
   assert.deepEqual(errors,[])

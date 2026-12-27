@@ -98,6 +98,8 @@ npm.cmd run preview:local
 
 Inspect the homepage, Help, Safety and the three footer notices on a phone and desktop. Preview disallows crawling and returns 404 for /sitemap.xml. The integration suite uses a reserved example origin to test the production-only sitemap and public link cards. To try containment locally, stop preview, set `$env:MAINTENANCE='1'` and restart preview. Expect 503 except on /api/health and static assets. Stop it, set `$env:MAINTENANCE='0'` and restart to recover.
 
+`npm.cmd run test:mobile` checks the phone frame on 11 screen shapes in three engines. Set ENGINE and PART (layout, menus or account) to run parts side by side.
+
 After a build, `npm.cmd run test:release` checks links, screenshots and catalog bursts. `node tests/work-browser.mjs` starts with a public gig, returns from sign-in and exercises all hiring categories. Run `node tests/work.mjs` for attendance and wage evidence. Use `node tests/commission-browser.mjs` for booking and freelance journeys. `node tests/commerce.mjs` covers restore, mismatch containment and urgent alerts. The harnesses close their local servers and disposable databases. Keep test-results private.
 
 ### Independent PostgreSQL connections

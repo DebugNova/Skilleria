@@ -19,6 +19,19 @@ function GoogleMark() {
     </svg>
   )
 }
+export function Welcome({ lang, mode }: { lang: Locale; mode: 'login' | 'join' | 'recover' }) {
+  const l = translate(lang)
+  return (
+    <section className="welcome">
+      <Silk scene="sign" />
+      <h1>{l(mode)}</h1>
+      <p>{l('intro')}</p>
+      <strong>
+        {copy[lang].city} · {copy[lang].free}
+      </strong>
+    </section>
+  )
+}
 export function Access({ client, lang, run, path, next, config }: AuthProps & { config: Config }) {
   const t = copy[lang],
     l = translate(lang),
@@ -40,14 +53,7 @@ export function Access({ client, lang, run, path, next, config }: AuthProps & { 
   const suffix = '?next=' + encodeURIComponent(next)
   return (
     <div className="access">
-      <section className="welcome">
-        <Silk scene="sign" />
-        <h1>{l(mode)}</h1>
-        <p>{l('intro')}</p>
-        <strong>
-          {t.city} · {t.free}
-        </strong>
-      </section>
+      <Welcome lang={lang} mode={mode} />
       <section className="panel">
         {mode !== 'recover' && (
           <>

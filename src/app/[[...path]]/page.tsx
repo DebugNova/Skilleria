@@ -14,6 +14,8 @@ import {origin,route} from '@/domain/routes'
 import {language,copy,type Locale} from '@/i18n'
 import {Discovery} from '@/features/discovery'
 import {Home} from '@/features/home'
+import {CatalogBones} from '@/components/bones'
+import {accountConfig} from '@/server/account'
 
 type Props={params:Promise<{path?:string[]}>,searchParams:Promise<Params>}
 function routeTitle(path:string,lang:Locale){
@@ -35,6 +37,10 @@ async function context(props:Props){
   const page=route(path)
   return {path,page,lang,t:copy[lang],query:await props.searchParams}
 }
+// The phone's status bar takes the colour of the page beneath it.
+export async function generateViewport(props:Props){
+  return {themeColor:(await props.params).path?.length?'#f4f4f6':'#08080a'}
+}
 export async function generateMetadata(props:Props){
   const {page,lang,t,query,path}=await context(props)
   const legal=path==='legal/fees'?t.fees:path==='legal/privacy'?t.privacy:path==='legal/terms'?t.terms:null
@@ -52,22 +58,20 @@ export async function generateMetadata(props:Props){
     robots:{index,follow:index},alternates:index?{canonical:site+'/'+page}:undefined}
 }
 export default async function Page(props:Props){
-  const {page,lang,t,query,path}=await context(props)
+  const {page,lang,query,path}=await context(props)
   const development=process.env.APP_ENV==='development'
   if(path==='legal/fees'||(!development&&(path==='legal/terms'||path==='legal/privacy')))
     return <Handbook scene={path==='legal/fees'?'fees':path==='legal/terms'?'terms':'privacy'} lang={lang} development={development}/>
   if(!development&&(identityRoute(path)||page==='unavailable'))
     return <WayBack scene="unavailable" path={path} title={routeTitle(path,lang)} lang={lang}/>
   if(identityRoute(path)||(workPath(path)||commissionPath(path))&&process.env.APP_ENV==='development'){
-    const {APP_ENV:env,NEXT_PUBLIC_SUPABASE_URL:url,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:key}=process.env
-    const config=env==='development'&&url&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)&&key?.startsWith('sb_publishable_')?{url,key}:null
+    const config=accountConfig()
     const next=returnPath(['join','login','recover'].includes(path)&&typeof query.next==='string'?query.next:'/'+path)
     return <Identity path={path} next={next} lang={lang} config={config}/>
   }
   if(page===null)notFound()
   if(page===''||page==='work'||page==='services'||page==='freelance'){
-    const catalog=<Suspense fallback={
-      <div className="wrap skeleton" role="status"><span className="sr-only">{t.loading}</span></div>}>
+    const catalog=<Suspense fallback={<CatalogBones home={page===''} lang={lang}/>}>
       <Discovery page={page} lang={lang} query={filters(query,page)}/>
     </Suspense>
     if(page!=='')return catalog

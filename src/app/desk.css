@@ -22,7 +22,8 @@
 .identity .roleForm{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px 18px}
 .identity .roleForm label{flex:1 1 200px}
 .identity .roleForm>*{margin:0}
-.identity .note{position:sticky;top:calc(var(--head) + 10px);z-index:12;width:fit-content;margin:0 auto 20px;padding:12px 20px;border-radius:var(--leaf-s);background:var(--ink);color:#fff;box-shadow:0 16px 40px -12px #0007;animation:drop .4s var(--ease)}
+.identity .note{position:sticky;top:calc(var(--top) + 10px);z-index:12;width:fit-content;margin:0 auto 20px;padding:12px 20px;border-radius:var(--leaf-s);background:var(--ink);color:#fff;box-shadow:0 16px 40px -12px #0007;animation:drop .4s var(--ease)}
+.identity .note.busy{display:flex;align-items:center;gap:12px;animation-delay:.18s;animation-fill-mode:backwards}
 .identity .note button{margin-left:14px;min-height:28px;color:#fff;text-decoration:underline;text-underline-offset:4px}
 .identity .note[role=alert]{background:#8f1d1d}
 .identity .panel{background:var(--paper);border-radius:34px 6px 34px 6px;padding:clamp(20px,2.5vw,38px)}
@@ -30,6 +31,11 @@
 :is(.identity .panel,.identity form,.identity details[open],.identity .entry)>*+*{margin-top:16px}
 .identity .narrow{max-width:800px;margin-inline:auto;width:100%}
 .identity .workspace{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-content:start}
+
+/* Content fades in over the outline it replaces. */
+.workDesk>fieldset,.identity .workspace>:not(.deskScene,.workDesk,.bones){animation:arrive .35s ease-out}
+.identity .silk{opacity:0;transition:opacity .7s}
+.identity .silk[data-on]{opacity:1}
 
 /* Page title on a strip of cloth */
 .deskScene{position:relative;isolation:isolate;overflow:hidden;background:var(--paper);border-radius:44px 6px 44px 6px;padding:clamp(22px,2.6vw,40px);min-height:clamp(170px,17vw,240px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
@@ -52,6 +58,9 @@ html:not([lang=en]) .deskScene .row{justify-content:flex-start;gap:10px 18px}
 .identity :is(input,select,textarea):hover{border-color:var(--ink)}
 .identity :is(input:not([type=checkbox]),select,textarea):focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);border-radius:3px 12px 3px 12px}
 .identity ::placeholder{color:#63646d;opacity:1}
+.identity select:not([multiple]){appearance:none;padding-right:42px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e0e11' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:18px}
+/* iOS gives date fields a width of their own unless told otherwise. */
+.identity input:is([type^=date],[type=time]){-webkit-appearance:none;appearance:none;text-align:left}
 .identity textarea{min-height:110px;resize:vertical}
 .identity input[type=file]{height:auto}
 .identity input::file-selector-button{font-weight:500;margin-right:12px;cursor:pointer}
@@ -78,15 +87,14 @@ html:not([lang=en]) .deskScene .row{justify-content:flex-start;gap:10px 18px}
 
 /* Account navigation */
 .identity .desk{display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(20px,2.4vw,40px)}
-.identity aside{height:fit-content;position:sticky;top:calc(var(--head) + 14px)}
+.identity aside{height:fit-content;position:sticky;top:calc(var(--top) + 14px)}
 .identity aside nav>div{display:grid;padding-block:8px;border-top:1px solid var(--line)}
 .identity aside nav>div:first-child{border:0;padding-top:0}
 .identity aside :is(a,button){width:100%;padding:7px 14px;min-height:42px;gap:12px;border-radius:14px 3px 14px 3px;color:#3b3c44;transition:border-radius .4s var(--ease),background .2s}
 .identity aside :is(a,button):hover{background:#e6e6ea;color:var(--ink)}
-.identity aside a[aria-current]{background:var(--ink);color:#fff;border-radius:3px 14px 3px 14px}
+.identity aside a:is([aria-current],[data-going]){background:var(--ink);color:#fff;border-radius:3px 14px 3px 14px}
 .identity aside>button:last-child{margin-top:8px}
-.unread{width:9px;height:9px;border-radius:50%;background:#e2442b;margin-left:auto}
-.identity .accountToggle,.identity .quick,.printOnly{display:none}
+.printOnly{display:none}
 
 .identity .entry{display:block;border-top:1px solid var(--line);padding-top:18px}
 .identity .entry.row{display:flex}
@@ -105,7 +113,7 @@ html:not([lang=en]) .deskScene .row{justify-content:flex-start;gap:10px 18px}
 .identity .vacant{display:block;margin-top:0;padding:clamp(28px,4vw,56px)}
 .identity .vacant>*+*{margin-top:10px}
 .identity .panel.passportCard{color:#fff;background:linear-gradient(115deg,#1b1b20,#0b0b0d 46%,#26262c 60%,#0b0b0d 78%);border-radius:44px 8px 44px 8px;padding:clamp(24px,3vw,44px);--focus:#fff}
-.identity .passportCard :is(dt,p){color:var(--silver)}
+.identity .panel.passportCard :is(dt,p:not(.note)){color:var(--silver)}
 .identity .passportCard dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px 28px}
 
 .shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -122,6 +130,7 @@ html:not([lang=en]) .deskScene .row{justify-content:flex-start;gap:10px 18px}
 .workDesk .jobGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px 20px;align-items:end}
 .workDesk dl.jobGrid{align-items:start;background:var(--ground);padding:20px;border-radius:var(--leaf)}
 .workDesk .panel .panel dl.jobGrid{background:var(--paper)}
+:is(.workDesk,.workDesk>fieldset)>*+.vacant{margin-top:18px}
 .workDesk h3{font-size:clamp(23px,2vw,30px)}
 .jobHead>*+*{margin-top:6px}
 .jobHead h3{margin-top:12px}
@@ -156,7 +165,7 @@ html:not([lang=en]) .deskScene .row{justify-content:flex-start;gap:10px 18px}
 .vacancyBody>div:first-child>*+*{margin-top:12px}
 .termsView section:first-child{border-top:0;padding-top:0}
 .vacancy .termsView dd{font-size:18px}
-.offer{position:sticky;top:calc(var(--head) + 14px);background:var(--paper);border-radius:44px 6px 44px 6px;padding:clamp(22px,2.2vw,34px)}
+.offer{position:sticky;top:calc(var(--top) + 14px);background:var(--paper);border-radius:44px 6px 44px 6px;padding:clamp(22px,2.2vw,34px)}
 .offer>*+*{margin-top:18px}
 .offer .jobPay b,.identity .offer .jobPay b{font-size:44px;line-height:1.05}
 .offer dl{border-block:1px solid var(--line);padding-block:14px;display:grid;gap:9px}
@@ -192,39 +201,44 @@ html:not([lang=en]) .deskScene .row{justify-content:flex-start;gap:10px 18px}
 .commerce .safetyCall{color:var(--ink);background:#fff3d6;padding:18px;border-radius:var(--leaf)}
 .caseTrail li{border-top:1px solid var(--line);padding-block:14px}
 
-@media(max-width:900px){
+@media (max-width:900px),(max-width:1000px) and (max-height:500px){
   .identity .desk{display:block}
-  .identity{padding-bottom:40px}
-  .identity:has(.quick){padding-bottom:110px}
-  .identity aside{position:static;margin-bottom:16px;background:var(--paper);border-radius:var(--leaf);padding:4px 8px}
-  .identity .accountToggle{display:inline-flex}
-  .identity aside .accountToggle:hover{background:none}
-  .identity aside .accountToggle[aria-expanded=false]~*{display:none}
-  .identity .accountToggle svg{margin-left:auto}
-  .identity .accountToggle[aria-expanded=true] svg{transform:rotate(180deg)}
-  .identity aside nav>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .identity{padding-bottom:36px;min-height:70svh}
+  /* The bottom bar and the site menu hold everything this column does. */
+  .identity aside{display:none}
   .identity .access{grid-template-columns:1fr;border-radius:44px 8px 44px 8px}
-  .identity .access .welcome{min-height:460px}
-  /* Thumb-reach navigation, fixed like an app's. */
-  .identity .quick{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
-  .identity .quick a{flex-direction:column;justify-content:center;gap:3px;font-size:13px;min-height:54px;color:var(--muted);text-align:center;line-height:1.1;text-decoration:none!important}
-  .identity .quick a[aria-current]{color:var(--ink)}
+  .identity .access .welcome{min-height:clamp(236px,31svh,440px)}
   .workDesk .filterRow{grid-template-columns:1fr 1fr}
   .workDesk .filterRow>:first-child{grid-column:1/-1}
   .workDesk .filterRow .btn{grid-column:1/-1;width:100%}
   .vacancyBody{grid-template-columns:minmax(0,1fr)}
   .offer{position:static;grid-row:1}
+  .bones .vacancyBody>.panel{grid-row:1}
   .vacancy header{border-radius:44px 8px 44px 8px}
   .shortcuts{grid-template-columns:1fr 1fr}
   .deskScene h1{max-width:none}
-  .deskScene{padding-top:124px}
-  .deskScene .silk{height:150px;bottom:auto}
-  .deskScene .workTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(clamp(22px,2.6vw,40px)*-1)}
+  .deskScene{min-height:0;padding:88px 20px 18px;border-radius:36px 6px 36px 6px;gap:8px}
+  .deskScene .silk{height:96px;bottom:auto}
+  .vacancy header .silk{height:165px;bottom:auto}
+  /* The bottom bar already leads to these. */
+  .workDesk:not(.commissions) .workTabs{display:none}
+  .deskScene .row{gap:6px 12px}
+  .identity .shortcuts a{gap:20px;padding:16px;font-size:16.5px}
+  .deskScene .workTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px}
   .deskScene:has(.workTabs) .workTabs{width:auto;max-width:none;background:none;padding-right:18px}
   .deskScene .workTabs a{white-space:nowrap;flex:none}
 }
 @media(max-width:520px){
-  .identity .profileField{grid-template-columns:1fr;gap:0}
+  .identity .access .welcome{padding:20px 22px}
+  .identity .welcome strong{display:none}
+  .identity .welcome p{font-size:16.5px;margin-top:6px}
+  /* The share tick sits on the field's own label line. */
+  .identity .profileField{position:relative;grid-template-columns:minmax(0,1fr);gap:0}
+  .identity .profileField>label:has([type=checkbox]){position:absolute;top:-13px;right:0;align-items:center;padding-block:7px 9px;z-index:1}
+  .workDesk .finder label:has([name=kind]){display:none}
+  .workDesk .finder .filterRow .btn{grid-column:auto}
+  .identity .commissions form.jobGrid[action]{grid-template-columns:1fr 1fr;gap:12px}
+  .identity .commissions form.jobGrid[action]>:not(label:has(select)){grid-column:1/-1}
   .identity form>.btn{width:100%}
   .termsView section{grid-template-columns:minmax(0,1fr)}
 }

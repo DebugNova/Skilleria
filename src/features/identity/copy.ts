@@ -65,6 +65,7 @@ const labels = {
   ],
   save: ['Save changes', 'सहेजें', 'সাঁচক'],
   saved: ['Saved', 'सहेजा गया', 'সাঁচি থোৱা হ’ল'],
+  signingIn: ['Signing you in…', 'साइन इन हो रहा है…', 'ছাইন ইন হৈ আছে…'],
   loading: ['Please wait…', 'कृपया प्रतीक्षा करें…', 'অপেক্ষা কৰক…'],
   retry: ['Reload', 'फिर लोड करें', 'পুনৰ লোড কৰক'],
   failure: [

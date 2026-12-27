@@ -7,6 +7,7 @@ import { Commissions } from '../commissions'
 import { labelsFor } from '../commissions/copy'
 import { commissionPath } from '@/domain/commissions'
 import { Handbook } from '../sections'
+import { Bones, Busy, Signing } from '@/components/bones'
 import { Work } from '../work'
 import { words } from '../work/copy'
 import { workPath } from '@/domain/work'
@@ -17,7 +18,7 @@ import { fields, roles, returnPath, type Workspace, type Profile } from '@/domai
 import { date } from '@/domain/catalog'
 import { getClient, call, type Config, type Client, type Controls, type Run } from './client'
 import { translate, type Label } from './copy'
-import { Access, Password, Consent, Settings, Export } from './auth'
+import { Access, Welcome, Password, Consent, Settings, Export } from './auth'
 import { Business, Admin } from './business'
 import { Passport, PassportCard, ProfileForm } from './passport'
 type Props = { config: Config | null; lang: Locale; path: string; next: string }
@@ -150,6 +151,7 @@ export function Identity({ lang, config, path, next }: Props) {
       if (e.persisted) location.reload()
     }
     const subscription = c.auth.onAuthStateChange((event, s) => {
+      document.documentElement.toggleAttribute('data-member', !!s)
       if (s) localStorage.setItem('skilleria-active', 'yes')
       else localStorage.removeItem('skilleria-active')
       window.dispatchEvent(new Event('skilleria-session'))
@@ -217,9 +219,7 @@ export function Identity({ lang, config, path, next }: Props) {
     })
   const auth = { lang, run, path, next }
   const alert = working ? (
-    <p className="note" role="status">
-      {l('loading')}
-    </p>
+    <Busy lang={lang} />
   ) : (
     message && (
       <div className="note" role={message.error ? 'alert' : 'status'}>
@@ -228,6 +228,39 @@ export function Identity({ lang, config, path, next }: Props) {
       </div>
     )
   )
+  // The signed-in frame, drawn before the account arrives. It holds nothing private.
+  function member() {
+    if (['login', 'join', 'recover'].includes(path)) return <Signing lang={lang} />
+    const section = path.split('/')[0]
+    if (commissionPath(path))
+      return (
+        <Shell c={{ lang, l }} active={section === 'provider' ? 'provider' : 'schedule'}>
+          <Commissions path={path} lang={lang} />
+        </Shell>
+      )
+    if (workPath(path))
+      return (
+        <Shell c={{ lang, l }} active={section}>
+          <Work path={path} lang={lang} />
+        </Shell>
+      )
+    const titles: Record<string, string> = {
+      passport: t.passport,
+      business: l('business'),
+      notifications: l('notifications'),
+      settings: l('settings'),
+      admin: l('admin'),
+      billing: textFor(lang)('billing'),
+      contact: textFor(lang)('contact'),
+    }
+    const home = !titles[section]
+    return (
+      <Shell c={{ lang, l }} active={home ? 'dashboard' : section}>
+        <DeskHead title={titles[section] ?? <i className="boneTitle" />} section={home ? 'dashboard' : section} />
+        <Bones shape={home ? 'desk' : ['passport', 'settings'].includes(section) ? 'form' : 'panels'} lang={lang} />
+      </Shell>
+    )
+  }
   function content() {
     if (legal)
       return (
@@ -246,8 +279,9 @@ export function Identity({ lang, config, path, next }: Props) {
           <a href="/work">{t.browse} →</a>
         </section>
       )
-    if (view === 'loading' || !client)
-      return message ? (
+    const loading = view === 'loading' || !client
+    if (loading && message)
+      return (
         <div className="panel narrow">
           <DeskHead title={t.account} section="legal" />
           <p>{t.guestAccess}</p>
@@ -257,8 +291,14 @@ export function Identity({ lang, config, path, next }: Props) {
             <a href="/work">{t.work} →</a>
           </div>
         </div>
-      ) : (
-        <p role="status">{l('loading')}</p>
+      )
+    if (loading && path === 'auth/callback') return <Signing lang={lang} />
+    if (loading && path === 'p/view')
+      return (
+        <div className="narrow panel">
+          <DeskHead title={t.passport} section="legal" />
+          <Bones shape="form" lang={lang} />
+        </div>
       )
     if (view === 'share')
       return (
@@ -267,22 +307,38 @@ export function Identity({ lang, config, path, next }: Props) {
           {profile ? <PassportCard profile={profile} lang={lang} /> : <><p className="note" role="alert">{l('expired')}</p><a href="/help">{t.help} →</a></>}
         </div>
       )
-    if (view === 'guest' && /^(services|freelance|projects)(\/|$)/.test(path) && commissionPath(path))
-      return <Commissions client={client} path={path} lang={lang} signed={false} />
-    if (view === 'guest' && (path === 'work' || path.startsWith('work/')))
-      return <Work client={client} path={path} lang={lang} />
+    // Public pages draw their real frame while the session is checked, and keep it once the visitor turns out to be a guest.
+    const guest = view === 'guest' ? client : undefined
+    if ((guest || loading) && /^(services|freelance|projects)(\/|$)/.test(path) && commissionPath(path))
+      return <Commissions client={guest} path={path} lang={lang} signed={false} />
+    if ((guest || loading) && (path === 'work' || path.startsWith('work/')))
+      return <Work client={guest} path={path} lang={lang} />
+    if (loading)
+      return (
+        <>
+          <div className="forGuest">
+            <div className="access">
+              <Welcome lang={lang} mode={path === 'join' || path === 'recover' ? path : 'login'} />
+              <section className="panel">
+                <Bones shape="access" lang={lang} />
+              </section>
+            </div>
+          </div>
+          <div className="forMember">{member()}</div>
+        </>
+      )
     if (view === 'guest') return <Access {...auth} client={client} config={config} />
     if (view === 'recover') return <Password {...auth} client={client} />
     if (!w) return null
     return <Account c={{ client, lang, l, run, save, w }} path={path} invite={invite} />
   }
-  if (view === 'guest' && !message && (path === 'hire' || path === 'careers')) {
+  if (config && ['guest', 'loading'].includes(view) && !message && (path === 'hire' || path === 'careers')) {
     const label = words(lang)
     const steps =
       path === 'hire'
         ? ['team', 'post', 'applications', 'interview', 'hire']
         : ['passport', 'saved', 'applications', 'schedule', 'proof']
-    return (
+    const guide = (
       <Handbook
         scene={path}
         lang={lang}
@@ -301,9 +357,19 @@ export function Identity({ lang, config, path, next }: Props) {
         }
       />
     )
+    return (
+      <>
+        <div className={view === 'loading' ? 'forGuest' : undefined}>{guide}</div>
+        {view === 'loading' && (
+          <div className="identity waiting forMember">
+            <div className="wrap">{member()}</div>
+          </div>
+        )}
+      </>
+    )
   }
   return (
-    <div className="identity">
+    <div className={view === 'loading' ? 'identity waiting' : 'identity'}>
       <div className="wrap">
         {alert}
         <fieldset disabled={working}>{content()}</fieldset>

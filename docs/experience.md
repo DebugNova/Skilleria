@@ -12,7 +12,23 @@ The founders' logo is two folded ribbons, each turned once by half a circle. Eve
 - **Type** — Red Hat Display and Red Hat Text, self-hosted under the SIL Open Font License. The rupee sign comes from Mona Sans. Anek covers Hindi and Assamese.
 - **Ribbon** — src/silk draws cloth in WebGL2 with no library. scenes.ts lists every use. Both ends of a ribbon always run off screen: never show a cut end. It pauses off screen, lowers its resolution on slow graphics, holds still for reduced motion and leaves plain ground without WebGL.
 - **Scroll** — Lenis eases wheel and trackpad with the same settings as the founder's portfolio. Touch stays native, and reduced motion turns it off.
+- **Waiting** — A tap is answered at once: a thin line runs along the top, the tapped link looks selected and an open menu closes (src/components/passage.tsx). The next page opens with its real title and menu above a grey outline of its own layout (src/components/bones.tsx). Never show a bare "Please wait" page. When a page's layout changes, change its outline too. After six seconds a notice says the connection looks slow. Saving shows the mark making half turns. The browser remembers only whether someone is signed in, to pick the outline. That grants no access.
+- **Fetching ahead** — Hovering or pressing a header or account link fetches the next page's frame in browsers that support speculation rules. Account data is never fetched early.
 - **Footer** — Link columns and a legal row on solid black, closed by a low horizon from the founder's portfolio. No words sit on the picture. The pointer moves the sun. src/earth/dawn.ts runs it and public/dawn holds its pictures, fetched only near the foot of a page. Keep the sun on the right, because the mountains' shading is in the picture.
+
+## Phones
+
+The phone layout is the frame a store app would use, so moving to an app should not change how anything works.
+
+- **Bottom bar** — Five places on every page, in src/components/navigation.tsx. Guests see Home, Find Work, Services, Hire Talent and Sign in, or Freelance where accounts are off. Members see Home, Search, Applications, Inbox and Account. It starts at 900 px wide, and also covers phones held sideways.
+- **Sheets** — Every menu and picker uses src/components/sheet.tsx. It rises from the bottom edge and closes by a downward pull, a tap outside, the close button, Escape or a tap on a link. On wide screens the menu is a drawer from the right.
+- **Account menu** — On phones it replaces the left column and works from public pages too, including sign out.
+- **Measures** — Use --top and --foot in globals.css for anything fixed or sticky. They include the notch and the home indicator. --edge is the side margin.
+- **Reach** — Bars and menus have targets of at least 44 px. Fields use 16 px type, because iOS zooms the page into anything smaller.
+- **Short screens** — Below 540 px of height nothing pins, so nothing can be cut off.
+- **Bars and cloth** — Keep the header and bottom bar at 99% opacity. Behind a fully opaque bar, Chromium without a graphics card leaves a hole in the ribbon.
+- **Smoothness** — The Earth and ribbons hold still while a sheet moves. A menu tapped before its code arrives opens as soon as it can.
+- **Home screen** — src/app/manifest.ts and public/app let a phone install the site. Redraw the icons with scripts/app-icons.mjs.
 
 ## Homepage
 

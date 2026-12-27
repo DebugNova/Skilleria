@@ -24,6 +24,7 @@ export function Silk({scene,dye='white',live,className=''}:{scene:SceneName,dye?
     function tick(now:number){
       frame=0
       if(!visible||gone)return
+      if('sheet' in document.documentElement.dataset){last=0;frame=requestAnimationFrame(tick);return}
       const gap=last?now-last:16,step=Math.min(.05,gap/1000);last=now
       heavy=heavy*.93+gap*.07
       if(heavy>26&&quality>.5){quality-=.15;heavy=16;size()}

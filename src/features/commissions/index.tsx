@@ -7,18 +7,20 @@ import { copy, type Locale } from '@/i18n'
 import type { Client } from '../identity/client'
 import { translate } from '../identity/copy'
 import { DeskHead } from '../identity/shell'
+import { Bones, Busy } from '@/components/bones'
 import { labelsFor } from './copy'
 import { rpc, format, type Context } from './forms'
 import { Browse, Provider, Review } from './search'
 import { Workspace } from './project'
 const empty: Desk = { services: [], projects: [], review: [], issues: [] }
+const members = ['provider', 'inbox', 'dashboard']
 export function Commissions({
   client,
   path,
   lang,
   signed = true,
 }: {
-  client: Client
+  client?: Client
   path: string
   lang: Locale
   signed?: boolean
@@ -44,6 +46,7 @@ export function Commissions({
     return () => clearTimeout(timer)
   }, [notice])
   const refresh = useCallback(async () => {
+    if (!client) return
     const n = ++seq.current
     const w = signed ? await rpc<Desk>(client, 'load') : empty
     let board: Board = { services: [], briefs: [] }
@@ -82,7 +85,7 @@ export function Commissions({
     }
   }, [refresh])
   const send: Context['send'] = async (cmd, data, done) => {
-    if (writing.current) return
+    if (writing.current || !client) return
     writing.current = true
     seq.current++
     wait(true)
@@ -105,7 +108,7 @@ export function Commissions({
       wait(false)
     }
   }
-  const c: Context = { client, l, lang, now: state?.now ?? 0, send, fail }
+  const c: Context = { client: client!, l, lang, now: state?.now ?? 0, send, fail }
   const w = state?.w ?? empty
   const page = ['bookings', 'contracts'].includes(section),
     embedded = ['admin', 'schedule', 'inbox'].includes(section)
@@ -141,8 +144,13 @@ export function Commissions({
           >
             {['services', 'freelance', 'projects'].includes(section) && (
               <nav aria-label={l('workHistory')} className="workTabs">
-                {['services', 'freelance', ...(signed ? ['provider', 'inbox', 'dashboard'] : [])].map((k) => (
-                  <a key={k} href={'/' + k} aria-current={k === section ? 'page' : undefined}>
+                {['services', 'freelance', ...(signed || !client ? members : [])].map((k) => (
+                  <a
+                    key={k}
+                    href={'/' + k}
+                    className={!client && members.includes(k) ? 'forMember' : undefined}
+                    aria-current={k === section ? 'page' : undefined}
+                  >
                     {k === 'dashboard' ? i(k) : l(k)}
                   </a>
                 ))}
@@ -164,10 +172,15 @@ export function Commissions({
             {l('retry')}
           </button>
         </div>
+      ) : busy ? (
+        <Busy lang={lang} />
       ) : (
-        <div role="status" className={busy || notice ? 'note' : ''}>
-          {busy || !state ? i('loading') : notice}
+        <div role="status" className={notice ? 'note' : ''}>
+          {notice}
         </div>
+      )}
+      {!state && !error && (
+        <Bones lang={lang} shape={['services', 'freelance'].includes(path) ? 'cards' : 'panels'} />
       )}
       {state && (
         <fieldset disabled={busy} hidden={error === 'NETWORK'}>

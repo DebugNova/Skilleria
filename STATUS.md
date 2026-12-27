@@ -30,6 +30,22 @@ Use Pending / Ready / In progress / Blocked / Verified. Keep a partially blocked
 
 ## Evidence log
 
+**27 December 2026 · Phase 6 phone interface · Claude Code** — Rebuilt the phone layout as one app frame: a bottom bar on every page, animated sheets for all menus, safe areas for notches, shorter page headers, sliding filter chips and a home-screen manifest. The old phone menu was cut off, so Hire Talent, Help and How it works could not be reached. Merged with the loading work below. See [D17 and P25](DECISIONS.md) and Phones in [Website experience](docs/experience.md). No migration, new dependency, deployment or spend (₹0). The founder authorized the push to origin/main.
+
+**Phone paths** — New: src/components/{sheet,strip}.tsx, src/components/brand-paths.ts, src/server/account.ts, src/app/manifest.ts, public/app, scripts/app-icons.mjs, tests/mobile-browser.mjs. Changed: navigation, account shell, layout, all four stylesheets, the home sections, job board, silk and flight.
+
+**Phone checks** — Passed: lint, types, unit, database suites, build, integration, release checks, Q1 to Q5 browser journeys, all route layouts, loading, and the new phone test in Chromium, WebKit and Firefox on 11 screen shapes from 320 × 568 to 932 × 430. Four suites failed once while others ran beside them and passed after a fix or a rerun. At 360 px throttled, median LCP was 628 ms over 14 loads, against 788 ms before. Fixed on the way: text on the Passport card was too dark to read.
+
+**Not checked on phones** — A physical iPhone or Android phone, installing to a home screen, screen readers by hand, native Hindi and Assamese review, npm run test:hosted.
+
+**Phone resume** — Try it on real phones over Wi-Fi with npm run preview:local -- --lan.
+
+**27 December 2026 · Phase 6 loading experience · Claude Code** — Replaced the blank "Please wait" page. Each page opens with its real title and an outline of its layout, every tap shows progress, and header links fetch the next page's frame early. Added src/components/passage.tsx, src/components/bones.tsx and tests/loading-browser.mjs. Changed the layout, page, identity, work, commissions and commerce views and their styles. See [D16](DECISIONS.md). No migration, deployment or spend (₹0). The founder authorized the push to origin/main.
+
+**Loading checks** — Passed: lint, types, unit, database suites, build, integration, release checks, Q1 to Q5 browser journeys in three engines, all route layouts, and the new loading test in three engines at 390 and 1440 px. Q1 (Firefox) and Q4 (WebKit) each timed out once while other suites ran, then passed on rerun. Not checked: physical phones, screen readers by hand, native Hindi and Assamese review of the new lines, npm run test:hosted.
+
+**Loading resume** — Try it on a real iPhone and Android phone.
+
 **27 December 2026 · Phase 6 footer, opening and sign-in · Claude Code** — Rebuilt the footer as link columns on black with the sunrise as a horizon below. The opening shows one question at a time with quieter light. Added Continue with Google to /login and /join, and moving cloth behind the mark. See [D14 and D15](DECISIONS.md). Push authorized by the founder. No migration, deployment or spend (₹0).
 
 **Google sign-in is not live** — The skilleria-dev project reports Google as off. The round trip passed only against the local test stand-in. A founder must follow [these steps](docs/supabase.md#google-sign-in), then sign in once for real. The open checks and resume note below still apply.

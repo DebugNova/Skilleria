@@ -22,7 +22,8 @@
     "test:lab": "node tests/lab.mjs",
     "test:release": "node tests/release-browser.mjs",
     "test:interiors": "node tests/interiors.mjs",
-    "test:browser": "node tests/browser.mjs && node tests/identity-browser.mjs && node tests/work-browser.mjs && node tests/commission-browser.mjs && node tests/commerce-browser.mjs",
+    "test:mobile": "node tests/mobile-browser.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/loading-browser.mjs && node tests/mobile-browser.mjs && node tests/identity-browser.mjs && node tests/work-browser.mjs && node tests/commission-browser.mjs && node tests/commerce-browser.mjs",
     "check": "npm run lint && npm run typecheck && npm test && npm run test:db && npm run build && npm run test:integration && npm run test:release && npm run test:browser"
   },
   "dependencies": {

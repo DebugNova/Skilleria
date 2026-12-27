@@ -35,8 +35,10 @@ export function flight(stage:HTMLElement,hero:HTMLElement):()=>void{
   let pointer:{x:number,y:number}|undefined
   const text=hero.querySelector<HTMLElement>('.heroText')!,headline=text.querySelector('h1')!
 
+  // Words above the globe on tall screens, beside it on wide ones. home.css switches at the same shape.
+  const stacked=()=>width<900&&width*9<height*10
   function shot():Shot{
-    const phone=width<900,ratio=width/height
+    const phone=stacked(),ratio=width/height
     let [lon,lat,distance,elevation]=camera(time)
     const landed=ease((time-8)/2.6)
     // Scrolling moves the morning across the country and brings the camera down to Guwahati.
@@ -56,7 +58,7 @@ export function flight(stage:HTMLElement,hero:HTMLElement):()=>void{
       world:ease((time-2.6)/1.4)*(1-ease((time-7)/1.6))*(1-landed),strength:1-.9*ease(morning*1.6)}
   }
   function labels(s:Shot){
-    const u=time-arrived-.8,there=u>-.6,phone=width<900
+    const u=time-arrived-.8,there=u>-.6,phone=stacked()
     const put=(el:HTMLElement,p:{x:number,y:number})=>{el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`}
     const home=project(s,guwahati)
     put(marker,home)
@@ -98,6 +100,7 @@ export function flight(stage:HTMLElement,hero:HTMLElement):()=>void{
   function step(now:number){
     frame=0
     if(!visible||gone||!loaded)return
+    if('sheet' in document.documentElement.dataset){last=0;frame=requestAnimationFrame(step);return}
     const gapMs=last?now-last:16,dt=last?Math.min(.05,gapMs/1000):0
     last=now
     // Give slower graphics fewer pixels rather than fewer frames.

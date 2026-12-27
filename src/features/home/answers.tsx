@@ -20,7 +20,7 @@ export function Answers({lang}:{lang:Locale}){
             <strong>{h(`q${n}`)}</strong><span className="fold"><span>{h(`a${n}`)}</span></span></button>
         </li>)}</ol>
       </div>
-      <Slip lang={lang} now={now}/>
+      <Slip lang={lang} now={now} asked/>
     </div></div>
   </section>
 }

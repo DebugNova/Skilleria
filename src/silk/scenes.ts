@@ -67,7 +67,7 @@ export const scenes={
   /* Sign in: the mark floats over moving cloth that is re-dyed through the six kinds of work. The pointer turns the mark and stirs the cloth. */
   sign:({time,ratio,x,y,calm})=>{
     const spell=7,i=Math.floor(time/spell),t=calm?0:ease((time%spell-spell+2.2)/2.2),from=colour(dyes[order[i%6]]),to=colour(dyes[order[(i+1)%6]])
-    const flat=ratio>.72&&ratio<1,sway=calm?0:Math.sin(time*.55)*.22
+    const flat=ratio>.72&&ratio<1.8,sway=calm?0:Math.sin(time*.55)*.22
     return [{...base,ground:true,colour:from.map((v,k)=>mix(v,to[k],t)*.86) as Colour,length:Math.max(4.4,ratio*3.4),width:5,wave:[.16,1.15,.5],twist:[.12,.4,.14],
       roll:.5+x*.05,phase:2.2+x*.25+(calm?0:time*.1),at:[0,y*.05,-1.2]},
       ...four.map(b=>({...base,colour:colour(dyes.white),blade:b,fold:1,shadow:.42,size:flat?.38:Math.min(.5,ratio*.56),turn:[sway+x*.55,-y*.35] as [number,number],

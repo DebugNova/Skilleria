@@ -7,6 +7,7 @@ import {publicClient} from '@/lib/supabase/client'
 import {readCatalog} from '@/server/catalog'
 import {Mast,Related,Tips} from './sections'
 import {Blade} from '@/components/brand'
+import {Strip} from '@/components/strip'
 import {JobRow,sample} from './work/card'
 import {homeCopy} from './home/copy'
 import {Kinds} from './home/kinds'
@@ -48,14 +49,14 @@ export async function Discovery({page,lang,query}:{page:DiscoveryPage,lang:Local
     <section className="wrap discovery" aria-labelledby="results">
       <div className="topline"><h2 id="results">{home?homeCopy(lang)('open'):t.results}</h2>
         {(selected||!query)?<a className="link" href={target}>{t.clear}</a>:home&&<Link className="link" href="/work" prefetch={false}>{t.moreJobs}<ArrowRight size={18}/></Link>}</div>
-      {work&&!home&&<div className="chips">
+      {work&&!home&&<Strip className="chips" label={t.choose}>
         {(['all','week','gig','part-time','full-time','contract'] as const).map(kind=>
           <a key={kind} href={url(kind)} className={'kind-'+kind} aria-current={filters.kind===kind?'true':undefined}>{kind!=='all'&&kind!=='week'&&<Blade/>}{t[kind]}</a>)}
-      </div>}
-      {!work&&<div className="chips">
+      </Strip>}
+      {!work&&<Strip className="chips" label={t.skill}>
         {(page==='services'?[t.cleaning,t.organising]:[t.design,t.writing,t.development,t.translation]).map(skill=>
           <a key={skill} href={target+'?'+new URLSearchParams({q:skill,area:filters.area})} aria-current={filters.q===skill?'true':undefined}>{skill}</a>)}
-      </div>}
+      </Strip>}
       {typeof result==='string'?<div role="alert" className="state warn"><AlertCircle/>
         <div><h3>{result==='invalid'?t.invalid:result==='configuration'?t.config:t.error}</h3>
         {result!=='invalid'&&<p>{result==='configuration'?t.configBody:t.errorBody}</p>}</div>

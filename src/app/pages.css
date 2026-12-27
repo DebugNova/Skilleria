@@ -32,8 +32,6 @@ html:not([lang=en]) .mast h1{letter-spacing:0}
 .listings{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px}
 .card{background:var(--paper);border-radius:var(--leaf);padding:24px}
 .card>*+*{margin-top:10px}
-.skeleton{min-height:56svh;margin-block:44px;border-radius:40px 6px 40px 6px;background:linear-gradient(100deg,#e9e9ed 30%,#f8f8fa 48%,#e9e9ed 66%) 0/300% 100%;animation:sheen 1.6s infinite linear}
-@keyframes sheen{from{background-position:120% 0}to{background-position:-60% 0}}
 
 .tips{background:var(--paper);padding-block:clamp(60px,7vw,120px)}
 .tips ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,54px);margin-block:clamp(26px,3vw,48px) 20px}
@@ -67,7 +65,7 @@ html:not([lang=en]) .mast h1{letter-spacing:0}
 .reading details{interpolate-size:allow-keywords}
 .reading details::details-content{height:0;overflow:clip;transition:height .4s var(--ease),content-visibility .4s allow-discrete}
 .reading details[open]::details-content{height:auto}
-#plan{scroll-margin-top:96px;outline:none;position:sticky;top:96px}
+#plan{outline:none;position:sticky;top:calc(var(--top) + 20px)}
 .planner,.resources{background:var(--paper);border-radius:40px 6px 40px 6px;padding:clamp(24px,2.8vw,42px)}
 .planner h2{font-size:clamp(25px,2.1vw,32px)}
 .planner>p{color:var(--muted);margin:10px 0 18px}
@@ -88,8 +86,13 @@ html:not([lang=en]) .mast h1{letter-spacing:0}
 .shown p{max-width:44ch}
 .shown .wrap>div p{margin-top:16px;color:var(--muted);font-size:18px}
 @media(max-width:840px){
-  .mastContent{min-height:0;padding-block:clamp(210px,31svh,280px) 30px}
-  .mast .silk{height:340px;bottom:auto}
+  .mastContent{min-height:0;padding-block:clamp(120px,19svh,176px) 18px}
+  .mast .silk{height:300px;top:-124px;bottom:auto}
+  .mastAction{margin-top:20px}
+  .mast .kicker{margin-top:8px}
+  .discovery{padding-block:26px 56px}
+  .tips,.related,.shown{padding-block:56px}
+  .handbook{padding-block:40px 56px;gap:36px}
   .mast h1,.lead{max-width:none}
   .handbook,.tips ol,.related ul,.shown .wrap,.fact{grid-template-columns:minmax(0,1fr)}
   .tips li b{margin-bottom:10px}

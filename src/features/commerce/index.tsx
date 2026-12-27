@@ -6,6 +6,7 @@ import { paise } from '@/domain/commissions'
 import { copy } from '@/i18n'
 import type { Controls, Data, Client } from '../identity/client'
 import { textFor } from './copy'
+import { Bones } from '@/components/bones'
 
 type Item = { id: string; state: string }
 type Ticket = Item & {
@@ -132,7 +133,7 @@ export function Commerce({ c, path }: { c: Controls; path: string }) {
         {l('failure')} <button onClick={() => location.reload()}>{l('retry')}</button>
       </p>
     )
-  if (!data) return <p role="status">{l('loading')}</p>
+  if (!data) return <Bones shape="panels" lang={lang} />
   const { price, plans, projects, orders, ratings, outcomes, reviews, cases, stats } = data
   function action(cmd: string, args: Data = {}, primary = false) {
     const note = !['order', 'cancelPlan', 'cancelOrder'].includes(cmd)

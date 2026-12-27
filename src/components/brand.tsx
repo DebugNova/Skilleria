@@ -1,8 +1,5 @@
-// The founders' mark, traced from the original artwork: two blades, each turned once by half a circle.
-export const blades=[
-  'M249.4 2.5C199.9 21 148.2 40.2 97.8 59 67.5 70.3 43.6 86.6 43.6 123.5 44.3 140 54.1 157.4 68.3 166 60.2 147.1 68.4 125.5 87.9 118c40-15 79.8-30.7 119.8-45.6C235.8 60.9 252 33.3 249.4 2.5Z',
-  'M47.4 79.6C19.1 93.6-.4 127 1.7 159.5c0 29.2 21.6 57.3 48.2 69.4 12.7 5.7 25.1 12 37.8 17.7 10.3 4.7 20.4 4.9 31.1.9 16.9-6.6 34.3-12.8 50.9-19.9-30.4-14.3-60.9-28.5-91.4-42.8C54.5 174 32.6 152.1 32.6 124.6 32.2 107.4 37.6 92.6 47.4 79.6Z'
-]
+import {blades} from './brand-paths'
+export {blades}
 export function Mark({size=34}:{size?:number}){
   return <svg className="mark" aria-hidden="true" width={size*.705} height={size} viewBox="0 0 268 380" fill="currentColor">
     <path d={blades[0]}/><path d={blades[1]}/>
