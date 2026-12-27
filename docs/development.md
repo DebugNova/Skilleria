@@ -1,6 +1,6 @@
 # Running Skilleria on Windows
 
-Use this folder as the working copy. The original Desktop plan was read-only in the implementation session. Keep one current tree. A source archive omits dependencies, Git metadata, build output and local environment files.
+Open OneDrive/Desktop/skilleria in VS Code on the founders’ PC. The previous Documents path points to this same folder. Keep one current tree. A source archive omits dependencies, Git metadata, build output and local environment files.
 
 ## Start the local preview
 
@@ -53,7 +53,7 @@ CI runs tests/identity.mjs with actual PostgreSQL limited roles. tests/identity-
 
 ## Try Phase 3
 
-Open the checkout containing package.json and src, under OneDrive/Documents/ChatGPT/skilleria on the founders' PC. The Desktop folder contains the original plan. Start the connected development site with `npm.cmd run dev -- --hostname localhost` and open [Find Work](http://localhost:3000/work), [Hire Talent](http://localhost:3000/hire) and [Careers](http://localhost:3000/careers). The homepage and board start empty. The work tools are available only with development configuration. The public build and disposable preview do not grant an identity.
+Open the Desktop checkout containing package.json and src. Start the connected development site with `npm.cmd run dev -- --hostname localhost` and open [Find Work](http://localhost:3000/work), [Hire Talent](http://localhost:3000/hire) and [Careers](http://localhost:3000/careers). The homepage and board start empty. The work tools are available only with development configuration. The public build and disposable preview do not grant an identity.
 
 1. Use authorized synthetic accounts in separate browser profiles. Follow Phase 2 to approve a test business with a separate designated reviewer using MFA. No standing credentials, sample accounts or reviewer grants ship with the project.
 2. On /hire create a gig. Enter future dates in India time. Set a deadline before the start, select seats and write cancellation rules. Save, preview and submit. A nonmember reviewer opens /admin and approves with a reason.

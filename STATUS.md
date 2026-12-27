@@ -2,7 +2,7 @@
 
 **27 December 2026 · Phase 6 candidate · Production on hold**
 
-Open [development instructions](docs/development.md) for desktop, phone and test commands. Use the Git checkout of [DebugNova/Skilleria](https://github.com/DebugNova/Skilleria) on main. The old Desktop planning folder lacks the implementation. Keep one working copy.
+Open [development instructions](docs/development.md) for desktop, phone and test commands. Use the Git checkout of [DebugNova/Skilleria](https://github.com/DebugNova/Skilleria) on main. On the founders’ Windows PC, open OneDrive/Desktop/skilleria in VS Code. The old Documents/ChatGPT/skilleria path is a junction to the same checkout. Keep one working copy.
 
 **Resume here** — Read [release hold](docs/release.md), [Phase 6 results](docs/phase-6-evidence.md), [Q5 partner exceptions](docs/phase-5-evidence.md) and [decisions](DECISIONS.md). Verify origin/main, the push workflow and the five Mumbai migrations before changing anything. Run npm run test:hosted and npm run check. The first payment dependency is a named, approved sandbox partner with credentials in a secure store and reviewed invoicing, tax, refund and settlement rules. Then implement the partner adapter and reconcile independent statements. Keep live checkout off.
 
@@ -29,6 +29,8 @@ Use Pending / Ready / In progress / Blocked / Verified. Keep a partially blocked
 | Production | No deployment | None | Never |
 
 ## Evidence log
+
+**27 December 2026 · Desktop review handoff** — Moved the Git checkout and ignored development configuration to the Desktop. Verified all 21 original planning documents and one local screenshot helper in a separate archive before removing superseded copies. Removed 39 ignored test logs, stale test captures, caches and temporary install files. Updated STATUS.md, DECISIONS.md, prompt.md, docs/development.md and phases/06-release.md. [Application commit c2e8017](https://github.com/DebugNova/Skilleria/commit/c2e8017c8725968b3a9a11c10958373b2a0dec34) passed [Windows CI](https://github.com/DebugNova/Skilleria/actions/runs/52051261770). After relocation, git fsck --no-dangling, npm ls --depth=0, npm test (9/9) and Chromium homepage, catalog and reflow checks at 390 and 1440 px passed on localhost:3000. No application, migration, spend or release changes. No new full deployment tests. Continue the Q5 and Q6 gates above.
 
 **27 December 2026 · Phase 6 · Codex** — Started on 31b5c32 matching origin/main and verified the successful push workflow. Changed public rendering, metadata, navigation, copy, layout and containment in src/app, src/components, src/features, src/i18n and src/proxy.ts. Added src/domain/pilot.ts, scripts/pilot.mjs and tests for independent HTTPS, recovery, reporting, browser accessibility, speed and concurrency. Updated .env.example, package scripts, lockfile, tsconfig, Windows CI, README, phase plan, decisions, contracts, OpenAPI, QA, release, operating, product and handoff docs. No SQL changes. Supabase MCP matched all five migrations through 20261226181659 in Mumbai Free. No reset. Two synthetic sessions passed the independent HTTPS test. Confirmed cleanup.
 

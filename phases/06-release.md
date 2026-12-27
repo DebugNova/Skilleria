@@ -8,6 +8,8 @@ Requires Phases 1–5. Use [QA](../docs/qa.md), [release record](../docs/release
 
 ## Implementation checklist
 
+Desktop handoff on 27 December 2026 verified the same application revision in OneDrive/Desktop/skilleria. See [status](../STATUS.md) for relocation checks. The release gates below are unchanged.
+
 **27 December 2026 · Candidate prepared, launch held.** [Results](../docs/phase-6-evidence.md) distinguish the work below from hosted, operator and live gates. The founders authorized starting this phase with the Phase 5 partner exceptions still open.
 
 - [x] Reconcile the [blueprint register](../docs/product.md) with development routes, tests and gaps.

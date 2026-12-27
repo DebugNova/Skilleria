@@ -77,3 +77,7 @@ Append date, decision ID, owner, evidence, old choice, new choice and affected c
 - D04 / D07 · Founder requested Phase 6, tests and push to origin/main. This supersedes the earlier instruction to stop at Phase 5. The prompt authorizes a candidate when release approvals are missing. Keep the existing Mumbai Free development project and five migrations. No paid services, production write, public rollout, real transaction, invitation or native build.
 - P17 · Engineering assumption. Use 8 concurrent requests and 24 in a burst for a small local drill until founders supply a field forecast. Require zero unexpected failures, no duplicate or lost confirmations and p95 under 2 seconds. [Measured results](docs/phase-6-evidence.md) cannot establish hosted capacity.
 - P18 · Release defaults. Authenticated work remains development-only. Use the website maintenance response and separate database containment. No live analytics collector. Compute private reports from approved, deduplicated observations with test traffic excluded. [Release record](docs/release.md) and [app handoff](docs/app-handoff.md) anchor review dates to an actual controlled opening. No automatic launch or recurring expense.
+
+### 27 December 2026 · Desktop review
+
+- D01 · Founder requested the complete project on the Desktop for VS Code. Use OneDrive/Desktop/skilleria as the physical working tree. The previous Documents path is a compatibility junction. The original planning documents are archived separately. This location supersedes earlier path guidance.
