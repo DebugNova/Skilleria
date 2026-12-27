@@ -4,6 +4,13 @@ const labels = {
   login: ['Welcome back', 'फिर से स्वागत है', 'পুনৰ স্বাগতম'],
   join: ['Create account', 'खाता बनाएँ', 'একাউণ্ট খোলক'],
   recover: ['Reset password', 'पासवर्ड बदलें', 'পাছৱৰ্ড সলাওক'],
+  google: ['Continue with Google', 'Google से जारी रखें', 'Google-ৰে আগবাঢ়ক'],
+  googleOff: [
+    'Google sign-in isn’t switched on yet. Use your email for now.',
+    'Google साइन इन अभी चालू नहीं है। फ़िलहाल ईमेल इस्तेमाल करें।',
+    'Google ছাইন ইন এতিয়াও চালু হোৱা নাই। আপাততঃ ইমেইল ব্যৱহাৰ কৰক।',
+  ],
+  orEmail: ['or use your email', 'या ईमेल से', 'বা ইমেইলেৰে'],
   email: ['Email address', 'ईमेल पता', 'ইমেইল ঠিকনা'],
   password: ['Password', 'पासवर्ड', 'পাছৱৰ্ড'],
   newPassword: [

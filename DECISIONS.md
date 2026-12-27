@@ -105,3 +105,5 @@ Append date, decision ID, owner, evidence, old choice, new choice and affected c
 - D12 · Founder removed the opening logo animation, the Earth/India, pause and replay buttons and the scroll prompt, asked for ribbons without visible ends and smoother scrolling, and asked for the footer from their own portfolio, copied exactly.
 - P24 · Implementation. Space still pauses the opening from the keyboard, because moving content needs a way to stop. Added Lenis 1.3.32 (MIT, free) for scrolling. The footer keeps the Solar System Scope credit, which the opening's licence requires.
 - D13 · Founder then asked for a simpler footer that keeps only the portfolio's Earth, and authorized the push to origin/main.
+- D14 · Founder asked for a professional footer. Links are grouped in columns on black, with the Earth reduced to a horizon below them. Push to origin/main authorized.
+- D15 · Founder asked for a calmer opening, Google sign-in and a livelier sign-in page. One question shows at a time over India. Google uses Supabase OAuth with PKCE and stays unavailable until a founder adds the keys. Signed-in pages no longer load the footer horizon.

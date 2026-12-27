@@ -30,6 +30,10 @@ Use Pending / Ready / In progress / Blocked / Verified. Keep a partially blocked
 
 ## Evidence log
 
+**27 December 2026 · Phase 6 footer, opening and sign-in · Claude Code** — Rebuilt the footer as link columns on black with the sunrise as a horizon below. The opening shows one question at a time with quieter light. Added Continue with Google to /login and /join, and moving cloth behind the mark. See [D14 and D15](DECISIONS.md). Push authorized by the founder. No migration, deployment or spend (₹0).
+
+**Google sign-in is not live** — The skilleria-dev project reports Google as off. The round trip passed only against the local test stand-in. A founder must follow [these steps](docs/supabase.md#google-sign-in), then sign in once for real. The open checks and resume note below still apply.
+
 **27 December 2026 · Phase 6 founder corrections and push · Claude Code** — Removed the opening logo animation, the Earth/India, pause and replay buttons and the scroll prompt. Ribbons now run off screen at both ends with a blurred shadow. Added Lenis 1.3.32 (MIT, free) for smooth scrolling. The footer is now the logo and plain links over the sunrise from the founder's portfolio (src/earth/dawn.ts, public/dawn). See [D12, D13 and P24](DECISIONS.md). The founder authorized the push to origin/main. It includes the earlier uncommitted Phase 6 redesign and the search migration already applied to skilleria-dev. No new migration, deployment or spend (₹0).
 
 **Passed** — Lint, types, unit, all database suites, build, integration, release checks with and without a graphics card, Q1 in three engines, Q2–5 browser journeys and all route layouts. Local p75 LCP 784 ms at 360 px throttled and 224 ms at 1440 px.

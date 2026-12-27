@@ -48,7 +48,7 @@ async function check(engine,executablePath){
       await p.waitForURL(/work\?market=/)
       await p.getByText('No matches yet').waitFor()
       assert.equal(new URL(p.url()).searchParams.get('q'),'Cafe & retail')
-      await p.getByText('Part-time',{exact:true}).click()
+      await p.locator('.chips').getByText('Part-time',{exact:true}).click()
       await p.waitForURL(/kind=part-time/)
       await p.reload()
       assert.equal(await p.getByRole('searchbox').inputValue(),'Cafe & retail')

@@ -61,14 +61,14 @@ export function flight(stage:HTMLElement,hero:HTMLElement):()=>void{
     const home=project(s,guwahati)
     put(marker,home)
     marker.classList.toggle('on',there&&home.seen&&home.x>30&&home.x<width-30)
-    const gap=phone?1.15:.8,life=phone?2.7:4,cycle=gap*asks.length,limitX=phone?0:text.offsetLeft+text.offsetWidth*.42
+    const gap=3.4,life=2.9,cycle=gap*asks.length,limitX=phone?0:text.offsetLeft+text.offsetWidth*.42
     asks.forEach((el,i)=>{
       const p=project(s,places[i]),since=u-i*gap,age=since<0?-1:since%cycle
       put(el,p)
       // Never cover the headline.
       const clear=p.x-80>text.offsetLeft+headline.offsetLeft+headline.offsetWidth||p.y<headline.offsetTop-20||p.y>headline.offsetTop+headline.offsetHeight+90
       const on=p.seen&&clear&&p.x>limitX&&p.x<width-40&&p.y>90&&p.y<height-60&&scroll<.22&&
-        (calm.matches?i<(phone?3:6):there&&age>=0&&age<life)
+        (calm.matches?i<1:there&&age>=0&&age<life)
       el.classList.toggle('on',on);el.classList.toggle('answered',on&&(calm.matches||age>1.2))
     })
     let nearest='',best=30

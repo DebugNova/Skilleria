@@ -271,7 +271,7 @@ export function Identity({ lang, config, path, next }: Props) {
       return <Commissions client={client} path={path} lang={lang} signed={false} />
     if (view === 'guest' && (path === 'work' || path.startsWith('work/')))
       return <Work client={client} path={path} lang={lang} />
-    if (view === 'guest') return <Access {...auth} client={client} />
+    if (view === 'guest') return <Access {...auth} client={client} config={config} />
     if (view === 'recover') return <Password {...auth} client={client} />
     if (!w) return null
     return <Account c={{ client, lang, l, run, save, w }} path={path} invite={invite} />

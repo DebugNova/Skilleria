@@ -44,6 +44,18 @@ async function exercise(engine, executablePath) {
     await open('/join')
     await p.getByRole('button', { name: 'Create account' }).waitFor()
     if (engine === chromium) await inspect(p)
+    const visitor = await page()
+    await visitor.p.goto(local.url + '/login?next=/applications')
+    await click('Continue with Google', visitor.p)
+    await visitor.p.waitForURL(local.url + '/applications')
+    await visitor.p.getByText('I am 18 or older').waitFor()
+    // Until the project has Google switched on, the button says so and goes nowhere.
+    const early = await page()
+    await early.p.route('**/auth/v1/settings', (route) => route.fulfill({ json: { external: { google: false } }, headers: { 'Access-Control-Allow-Origin': '*' } }))
+    await early.p.goto(local.url + '/login')
+    await early.p.getByText('Google sign-in isn’t switched on yet').waitFor()
+    await early.p.getByRole('button', { name: 'Continue with Google' }).click({ force: true })
+    assert.equal(new URL(early.p.url()).pathname, '/login')
     const callback = await page()
     for (const path of ['join', 'recover']) {
       const q = callback.p

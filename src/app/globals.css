@@ -120,27 +120,33 @@ dialog[open]{animation:drop .4s var(--ease)}
 .search .btn{min-height:50px;white-space:nowrap;border-radius:4px 20px 4px 4px}
 .search .btn:hover{border-radius:20px 4px 20px 4px}
 
-/* The end of every page: a few links over the sunrise from the founder's portfolio. */
-.end{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:max(86svh,560px);margin-top:auto;background:#000;color:#fff;--focus:#fff;touch-action:pan-y}
-.end>canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
-.end:after{content:"";position:absolute;inset:auto 0 0;z-index:-1;height:150px;background:linear-gradient(#0000,#000000b3);pointer-events:none}
-.endTop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px 40px;padding-top:clamp(44px,5vw,76px)}
-.end nav{display:flex;flex-wrap:wrap;gap:0 clamp(18px,2.2vw,34px)}
-.end nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 calc(50% + 14px)/0 1.5px no-repeat;transition:background-size .35s var(--ease)}
-.end nav a:hover{background-size:100% 1.5px}
-.endFoot{display:flex;align-items:center;flex-wrap:wrap;gap:0 28px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));font-size:15px}
-.endFoot small{margin-left:auto;font-size:13px;color:#d3d4db}
+/* Footer: columns on black, closed by a quiet horizon that no words sit on. */
+.end{position:relative;overflow:hidden;margin-top:auto;background:var(--black);color:#fff;--focus:#fff;touch-action:pan-y}
+.endTop{display:grid;grid-template-columns:minmax(220px,1fr) 2.3fr;gap:44px clamp(40px,7vw,130px);padding-block:clamp(56px,6vw,96px) clamp(40px,4.4vw,68px)}
+.endBrand p{margin-top:16px;max-width:30ch;font-size:16px;color:#a9aab4}
+.end nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px}
+.end h2,html:not([lang=en]) .end h2{font-family:inherit;font-size:15px;font-weight:600;line-height:1.5;letter-spacing:0;word-spacing:0;margin-bottom:10px}
+.end nav a{display:inline-flex;align-items:center;min-height:36px;font-size:16px;color:#a9aab4;transition:color .2s}
+.end nav a:hover{color:#fff}
+.endFoot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 28px;padding-block:22px;border-top:1px solid #26272d;font-size:14.5px;color:#a9aab4}
+.endFoot small{font-size:13px;color:#8f909a}
+.end>canvas{display:block;width:100%;height:clamp(230px,36svh,400px);-webkit-mask:linear-gradient(#0000,#000 46%);mask:linear-gradient(#0000,#000 46%)}
+body:has(.desk) .end>canvas{display:none}
 
 @media(max-width:1120px){
   :root{--head:66px}
   .desktop{display:none!important}
   .mobile{display:flex}
+  .endTop{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:700px){
   body{font-size:16.5px}
   .actions{gap:14px}
   .brand{gap:10px}
-  .endFoot small{margin:4px 0 0;width:100%}
+  .endTop{grid-template-columns:minmax(0,1fr)}
+  .end nav{grid-template-columns:1fr 1fr}
+  .end nav a{min-height:44px}
+  .end>canvas{height:210px}
   .search{display:grid;grid-template-columns:minmax(0,1fr) auto}
   .search label:first-of-type{grid-column:1/-1;border-bottom:1px solid var(--line)}
   .search label:last-of-type{border:0;width:100%}

@@ -12,11 +12,11 @@ The founders' logo is two folded ribbons, each turned once by half a circle. Eve
 - **Type** — Red Hat Display and Red Hat Text, self-hosted under the SIL Open Font License. The rupee sign comes from Mona Sans. Anek covers Hindi and Assamese.
 - **Ribbon** — src/silk draws cloth in WebGL2 with no library. scenes.ts lists every use. Both ends of a ribbon always run off screen: never show a cut end. It pauses off screen, lowers its resolution on slow graphics, holds still for reduced motion and leaves plain ground without WebGL.
 - **Scroll** — Lenis eases wheel and trackpad with the same settings as the founder's portfolio. Touch stays native, and reduced motion turns it off.
-- **Footer** — The logo and plain links over the sunrise from the founder's portfolio. The pointer moves the sun and a click brings a shooting star. src/earth/dawn.ts runs it and public/dawn holds its pictures, fetched only near the foot of a page. Keep the sun on the right, because the mountains' shading is in the picture.
+- **Footer** — Link columns and a legal row on solid black, closed by a low horizon from the founder's portfolio. No words sit on the picture. The pointer moves the sun. src/earth/dawn.ts runs it and public/dawn holds its pictures, fetched only near the foot of a page. Keep the sun on the right, because the mountains' shading is in the picture.
 
 ## Homepage
 
-- **Opening** — Search works from the first frame. The sun comes out from behind the Earth and the view flies over night lights to India. Cities rise, and short labels ask for work in eleven languages. Scrolling brings morning and descends to Guwahati. Scrolling early speeds the film up.
+- **Opening** — Search works from the first frame. The sun comes out from behind the Earth and the view flies over night lights to India. Cities rise, and short labels ask for work in eleven languages, one at a time. Scrolling brings morning and descends to Guwahati. Scrolling early speeds the film up.
 - **Controls** — None on screen, by founder request. Drag or use arrow keys. With the globe focused, Home returns and Space pauses.
 - **Six ways to work** — One ribbon is re-cut and re-dyed for each kind. Every name is a link.
 - **Open now** — Up to six openings as rows.

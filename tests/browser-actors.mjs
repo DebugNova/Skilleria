@@ -26,6 +26,17 @@ export async function fixture(context, db) {
       path = new URL(r.url()).pathname
     const send = (json, status = 200) =>
       route.fulfill({ status, json, headers: { 'Access-Control-Allow-Origin': '*' } })
+    if (path === '/auth/v1/settings') return send({ external: { email: true, google: true } })
+    // Google is played by a redirect straight back with a one-time code.
+    if (path === '/auth/v1/authorize') {
+      const ask = new URL(r.url()).searchParams
+      assert.equal(ask.get('provider'), 'google')
+      assert.ok(ask.get('code_challenge'))
+      return route.fulfill({
+        contentType: 'text/html',
+        body: `<script>location.replace(${JSON.stringify(ask.get('redirect_to') + '?code=' + randomUUID())})</script>`,
+      })
+    }
     if (path === '/auth/v1/signup' || path === '/auth/v1/recover') {
       assert.ok(r.postDataJSON().code_challenge)
       return send(path.endsWith('signup') ? { id, email } : {})

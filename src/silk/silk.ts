@@ -13,6 +13,10 @@ export type Ribbon={
   /* 0 hangs loose, 1 lies flat as a blade of the mark. */
   fold:number,blade:number,size:number,
   from:number,to:number,alpha:number,shadow:number
+  /* Turned about the upright and the level axis, in radians. */
+  turn?:[number,number]
+  /* Cloth the others cast their shadow on. */
+  ground?:boolean
 }
 const vertex=`#version 300 es
 precision highp float;
@@ -21,7 +25,7 @@ uniform sampler2D edges;
 uniform vec4 body,wave,twist,place;   // length width coil turns | rise frequency depth phase | start turn sway roll | x y z size
 uniform vec4 mark;                    // fold, row, sign, aspect
 uniform vec2 span;
-uniform vec3 path[4];
+uniform vec3 path[4];uniform vec2 turn;
 uniform float time;
 out vec3 spot,normal,along;out vec2 uv;
 const float PI=3.14159265,CAM=5.;
@@ -56,6 +60,8 @@ vec3 shape(float u,float v){
   float c=cos(twist.w),s=sin(twist.w);
   p=vec3(p.x*c-p.y*s,p.x*s+p.y*c,p.z);
   if(m>0.)p=mix(p,blade(u,v),m)+vec3(0.,0.,sin(m*PI)*.35);
+  c=cos(turn.x);s=sin(turn.x);p=vec3(p.x*c+p.z*s,p.y,p.z*c-p.x*s);
+  c=cos(turn.y);s=sin(turn.y);p=vec3(p.x,p.y*c-p.z*s,p.z*c+p.y*s);
   return p+place.xyz;
 }
 void main(){
@@ -175,6 +181,7 @@ export function silk(canvas:HTMLCanvasElement):Silk|undefined{
     gl!.uniform4f(at('mark'),r.fold,r.blade%2,r.blade<2?1:-1,canvas.width/canvas.height)
     gl!.uniform2f(at('span'),r.from,r.to)
     gl!.uniform3fv(at('path'),r.path??plain(r.length))
+    gl!.uniform2f(at('turn'),...(r.turn??[0,0]))
     gl!.uniform4f(at('colour'),...r.colour,r.alpha)
     gl!.uniform1f(at('flat_'),shadow?1:0)
     gl!.drawElements(gl!.TRIANGLES,index.length,gl!.UNSIGNED_SHORT,0)
@@ -197,10 +204,11 @@ export function silk(canvas:HTMLCanvasElement):Silk|undefined{
   }
   return {dispose,draw(ribbons,time){
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
-    const strength=Math.max(...ribbons.map(r=>r.shadow))
-    if(strength>0)shadow(ribbons,time,strength)
-    weave(time);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND)
-    for(const r of ribbons)if(r.alpha>0)paint(r,false)
+    const lay=(list:Ribbon[])=>{weave(time);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);for(const r of list)if(r.alpha>0)paint(r,false)}
+    const under=ribbons.filter(r=>r.ground),over=ribbons.filter(r=>!r.ground),strength=Math.max(0,...over.map(r=>r.shadow))
+    if(under.length){lay(under);gl.clear(gl.DEPTH_BUFFER_BIT)}
+    if(strength>0)shadow(over,time,strength)
+    lay(over)
   }}
 }
 export const base:Ribbon={colour:[.92,.92,.94],length:5,width:.5,wave:[.3,1.2,.4],coil:[0,0],twist:[.4,3,.5],at:[0,0,0],roll:0,phase:0,

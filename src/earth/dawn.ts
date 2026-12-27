@@ -3,7 +3,7 @@ import {clamp,ease,mix,rad} from './camera'
 
 /* The end of every page, from the founder's portfolio. The sun rises over the Himalaya as you arrive. The pointer moves it, down until it sets
    and the cities light, and parts the clouds under it. A click calls down a shooting star. `v` is the time since arriving. */
-const SETTLED=1.1,FALL=[.62,.95],STARS=5600,REST=.77
+const SETTLED=1.1,FALL=[.62,.95],STARS=5600,REST=.77,LOW=.42
 // The pictures' texture units, and what stands in until each has loaded.
 const ground=[['uSoil','day',[2,6,16,255]],['uRelief','relief',[128]],['uTowns','towns',[0]],['uClouds','clouds',[0]]] as const,spare=5
 type Star={x:number,y:number,dx:number,dy:number,t:number}
@@ -15,7 +15,7 @@ export function dawn(canvas:HTMLCanvasElement,area:HTMLElement):()=>void{
   if(!gl)return ()=>{}
   const calm=matchMedia('(prefers-reduced-motion: reduce)'),events=new AbortController(),on={signal:events.signal,passive:true}
   let gone=false,visible=false,frame=0,last=0,v=0,real=0,loaded=false,W=0,H=0,phone=false,quality=1,slow=16
-  const pointer={x:-9999,y:-9999},hand={on:false,x:0,y:0,glow:0,sun:REST,high:1}
+  const pointer={x:-9999,y:-9999},hand={on:false,x:0,y:0,glow:0,sun:REST,high:LOW}
   const falls:Star[]=[],flying=new Float32Array(FALLS*8)
 
   function program(vertex:string,fragment:string){
@@ -87,7 +87,7 @@ export function dawn(canvas:HTMLCanvasElement,area:HTMLElement):()=>void{
   }
 
   function measure(){
-    W=area.clientWidth;H=area.clientHeight;if(!W||!H)return
+    W=canvas.clientWidth;H=canvas.clientHeight;if(!W||!H)return
     phone=W<=560||W<=H
     const density=Math.min(devicePixelRatio||1,1.75,Math.sqrt(3400000/(W*H)))*quality
     canvas.width=Math.round(W*density);canvas.height=Math.round(H*density)
@@ -100,7 +100,7 @@ export function dawn(canvas:HTMLCanvasElement,area:HTMLElement):()=>void{
     hand.x+=(pointer.x-hand.x)*soon;hand.y+=(pointer.y-hand.y)*soon;hand.glow+=((hand.on?1:0)-hand.glow)*late
     // The sun stays on the right: the mountains' shading is baked into their picture.
     hand.sun+=((hand.on?mix(.54,.94,pointer.x/W):phone?.72:REST)-hand.sun)*late
-    hand.high+=((hand.on?clamp(2-((pointer.y/H-.2)/.7)*2,0,2):1)-hand.high)*late
+    hand.high+=((hand.on?clamp(2-((pointer.y/H-.2)/.7)*2,0,1.1):LOW)-hand.high)*late
   }
   /* A shooting star crosses most of the window and burns up where the visitor clicked. */
   function shootingStars(dt:number){
@@ -119,7 +119,7 @@ export function dawn(canvas:HTMLCanvasElement,area:HTMLElement):()=>void{
     const t=(performance.now()/1000)%10000
     gl!.viewport(0,0,canvas.width,canvas.height);gl!.clear(gl!.COLOR_BUFFER_BIT)
     star.use({uTravel:(.4+performance.now()*3.5e-6)%1,uSpeed:0,uA:1});gl!.bindVertexArray(sky);gl!.drawArraysInstanced(gl!.TRIANGLES,0,6,STARS)
-    const R=Math.max(H*2.3,W*1.25),up=outCubic(v/.95),hy=H*(phone?.8:.76)+(1-up)*H*.5,h=hand,lx=h.x/W-.5,ly=h.y/H-.5
+    const R=Math.max(H*2.3,W*1.25),up=outCubic(v/.95),hy=H*(phone?.7:.6)+(1-up)*H*.5,h=hand,lx=h.x/W-.5,ly=h.y/H-.5
     const cx=W*(.5-lx*h.glow*.022),cy=hy+R-H*ly*h.glow*.03,rise=ease((v-.25)/1.05),sx=W*h.sun,sun=rise*h.high,limb=cy-Math.sqrt(R*R-(sx-cx)**2)
     if(loaded)real=Math.min(1,real+dt/.9)
     // It sways a few degrees and stays inside the pictures' patch. The clouds drift past on their own.
@@ -134,7 +134,7 @@ export function dawn(canvas:HTMLCanvasElement,area:HTMLElement):()=>void{
     const gap=last?now-last:16,dt=Math.min(.05,Math.max(.001,gap/1000));last=now
     slow=slow*.94+gap*.06;if(slow>27&&quality>.5){quality-=.12;slow=16;measure()}
     // Arriving always plays the sunrise. Leaving completely winds it back.
-    const box=area.getBoundingClientRect(),seen=(innerHeight-box.top)/Math.min(H,innerHeight)
+    const box=canvas.getBoundingClientRect(),seen=(innerHeight-box.top)/Math.min(H,innerHeight)
     if(seen>.42||v>0)v=Math.min(4,v+dt*.95)
     follow(dt);draw(dt);frame=requestAnimationFrame(step)
   }
@@ -143,7 +143,7 @@ export function dawn(canvas:HTMLCanvasElement,area:HTMLElement):()=>void{
     if(calm.matches){v=4;draw(0)}
     else if(!frame){last=0;frame=requestAnimationFrame(step)}
   }
-  const place=(e:MouseEvent)=>{const b=area.getBoundingClientRect();pointer.x=e.clientX-b.left;pointer.y=e.clientY-b.top}
+  const place=(e:MouseEvent)=>{const b=canvas.getBoundingClientRect();pointer.x=e.clientX-b.left;pointer.y=e.clientY-b.top}
   area.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.isPrimary){place(e);if(v>SETTLED)hand.on=true}},on)
   area.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!e.isPrimary)return;place(e)},on)
   area.addEventListener('pointerleave',()=>{hand.on=false},on)
@@ -158,7 +158,7 @@ export function dawn(canvas:HTMLCanvasElement,area:HTMLElement):()=>void{
   calm.addEventListener('change',wake,on)
   const size=new ResizeObserver(measure)
   const watch=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(!visible&&!calm.matches){v=0;hand.on=false}wake()})
-  size.observe(area);watch.observe(area)
+  size.observe(canvas);watch.observe(canvas)
   void pictures().catch(()=>{})   // without them the planet is dark sea under its air
   return ()=>{gone=true;cancelAnimationFrame(frame);events.abort();size.disconnect();watch.disconnect();dispose()}
 }

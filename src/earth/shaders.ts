@@ -157,7 +157,7 @@ float clear(vec3 p){
 }
 vec3 path(float t){
   if(kind<.5)return point(mix(ends.xy,ends.zw,t),1.0016);
-  if(kind<1.5)return point(ends.xy,1.+t*trait.y*.13*smoothstep(trait.x*.6,trait.x*.6+.4,grow));
+  if(kind<1.5)return point(ends.xy,1.+t*trait.y*.075*smoothstep(trait.x*.6,trait.x*.6+.4,grow));
   vec3 a=point(ends.xy,1.),b=point(ends.zw,1.);
   float w=acos(clamp(dot(a,b),-1.,1.));
   return (a*sin((1.-t)*w)+b*sin(t*w))/sin(w)*(1.+sin(PI_*t)*min(w*.2,.13));
@@ -188,11 +188,11 @@ void main(){
     float head=exp(-pow((look.x-grow)*26.,2.))*step(grow,.999);
     c=mix(vec3(1.,.72,.42),vec3(1.),head);a=.62+head*2.;
   }else if(kind<1.5){
-    c=mix(vec3(1.,.93,.8),vec3(1.,.42,.16),along);a=pow(1.-along,1.5)*1.25;
+    c=mix(vec3(1.,.93,.8),vec3(1.,.42,.16),along);a=pow(1.-along,1.5)*.85;
   }else{
     float run=fract(time*(.16+mark*.1)+mark*7.);
     float bead=exp(-pow((along-run)*17.,2.))+exp(-pow((along-run+1.)*17.,2.));
-    c=mix(vec3(1.,.56,.3),vec3(1.,.95,.88),bead);a=.34+bead*1.5;
+    c=mix(vec3(1.,.56,.3),vec3(1.,.95,.88),bead);a=.16+bead*1.2;
     a*=smoothstep(0.,.04,along)*smoothstep(0.,.04,1.-along)*.6+.4;
   }
   a*=(core+glow)*fade*strength;

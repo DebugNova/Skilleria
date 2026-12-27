@@ -87,3 +87,16 @@ The [restore test](../tests/recovery.mjs) uses the PostgreSQL data directory fro
 20261227135815_search was applied once to skilleria-dev after 20261226181659_commerce. Do not replay it. work_private.aliases holds search words with no client grants. work_find_v1 is the only new public function. To add a word, write a new reviewed migration and extend tests/search.mjs. To contain a problem, revoke work_find_v1 and work_private.find.
 
 scripts/sample-data.mjs refuses any project whose name does not end in -dev. Give it SUPABASE_ACCESS_TOKEN in process memory only. Sample accounts have no password and use example.invalid addresses. Rerunning add refreshes the dates. Run remove before inviting anyone outside the team.
+
+## Google sign-in
+
+The app is ready. /login and /join ask the project whether Google is switched on and enable the button by themselves. A founder has to supply the keys, because they belong to a Google account.
+
+1. In [Google Cloud](https://console.cloud.google.com/auth/clients/create), set up the consent screen as External, then create an OAuth client of type Web application.
+2. Under Authorized JavaScript origins add http://localhost:3001 and http://localhost:3000.
+3. Under Authorized redirect URIs add the callback URL shown on the project's Google provider page in Supabase. It ends in /auth/v1/callback.
+4. In Supabase, open Authentication, Sign In / Providers, Google. Paste the Client ID and Client Secret, switch it on and save. Never put the secret in this repository or in chat.
+5. In Authentication, URL Configuration, add http://localhost:3001/auth/callback and http://localhost:3000/auth/callback to the redirect URLs.
+6. Reload /login. The note under the button disappears and the button works. Google shows only added test users until the consent screen is published.
+
+Production needs its own client, domain and consent screen review. Public sign-in stays closed under the release hold.
