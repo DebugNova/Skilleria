@@ -46,7 +46,9 @@ async function exercise(engine, executablePath) {
       await page.evaluate(() => document.fonts.ready)
       assert.ok(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-        'width ' + page.viewportSize().width,
+        'width ' + page.viewportSize().width + ' ' + (await page.evaluate(() => [...document.querySelectorAll('main :not(.workTabs *)')]
+          .filter((el) => el.getBoundingClientRect().right > innerWidth + 1).slice(-3)
+          .map((el) => el.tagName + '.' + el.className).join(' '))),
       )
     }
     const click = async (page, name) => page.getByRole('button', { name, exact: true }).click()
@@ -139,7 +141,8 @@ async function exercise(engine, executablePath) {
       await saved(r)
       if (kind === 'gig') {
         await open(b, '/work')
-        await b.locator('article a.btn').first().click()
+        await b.locator('a.job').first().click()
+        await b.waitForURL(/\/work\/[a-f0-9-]{36}$/)
         const link = b.url()
         await b.locator('article a[href^="/login?next="]').click()
         await b.locator('[name=email]').fill(worker.email)
@@ -151,11 +154,11 @@ async function exercise(engine, executablePath) {
       }
       await open(b, '/work')
       await fit(b)
-      const card = b.locator('article').filter({ hasText: title })
       assert.equal(await p.locator('h1').innerText(), 'Hire Talent')
       assert.equal(await b.locator('.workTabs [href="/hire"]').innerText(), 'Hire Talent')
       if (kind === 'gig' && engine === chromium) await inspect(b)
-      await card.locator('a.btn').click()
+      await b.locator('a.job').filter({ hasText: title }).click()
+      await b.waitForURL(/\/work\/[a-f0-9-]{36}$/)
       await text(b, 'Apply free').waitFor()
       await fit(b)
       if (kind === 'gig') {

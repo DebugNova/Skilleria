@@ -39,6 +39,7 @@ export type Listing = {
   completed: number
   cancelled: number
 }
+export type Found = { items: Listing[]; total: number; next: number | null }
 export type Proof = {
   id: string
   title: string
@@ -106,23 +107,11 @@ export const localTime = (v: string) =>
   v ? new Date(Date.parse(v) + 19800000).toISOString().slice(0, 16) : ''
 export const instant = (s: string | number) => Date.parse(s + '+05:30')
 export const hours = (d: Terms) => (instant(d.end) - instant(d.start)) / 3600000
-export function matches(d: Terms, f: Search, now = Date.now()) {
-  const start = instant(d.start)
-  const weekday = new Date(now + 19800000).getUTCDay() || 7
-  const monday = new Date(now + 19800000)
-  monday.setUTCHours(0, 0, 0, 0)
-  if (f.kind === 'week' && start >= monday.getTime() - 19800000 + (8 - weekday) * 86400000) return false
-  if (f.kind && !['all', 'week', d.kind].includes(f.kind)) return false
-  if (f.q && !(d.title + ' ' + d.duties).toLowerCase().includes(f.q.trim().toLowerCase())) return false
-  if (['area', 'unit', 'remote', 'experience'].some((k) => f[k] && d[k] !== f[k])) return false
-  if (f.duration && hours(d) <= 6 !== (f.duration === 'short')) return false
-  if (f.day) {
-    const offset = (Date.parse(f.day) - Date.parse(String(d.start).slice(0, 10))) / 86400000
-    if (offset < 0 || f.day === d.skip) return false
-    if (d.kind === 'part-time')
-      return offset < Number(d.weeks) * 7 && String(d.days).includes(String(new Date(f.day).getUTCDay() || 7))
-    if (d.kind === 'contract') return f.day <= String(d.lastDay)
-    return offset === 0
-  }
-  return true
+const searchKeys = ['q', 'kind', 'area', 'day', 'remote', 'experience', 'duration', 'unit']
+// Everything the address bar may send to the search function. Unknown keys and oversized text are dropped.
+export function searchFrom(query: string): Search {
+  const found = [...new URLSearchParams(query)].filter(([k, v]) => searchKeys.includes(k) && v)
+  const f = Object.fromEntries(found.map(([k, v]) => [k, k === 'q' ? v.trim().slice(0, 80) : v]))
+  if (f.day && !/^\d{4}-\d\d-\d\d$/.test(f.day)) delete f.day
+  return f
 }

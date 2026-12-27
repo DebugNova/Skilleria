@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Discard private views */
 import { useState } from 'react'
+import { copy } from '@/i18n'
 import { useSearchParams } from 'next/navigation'
 import { CalendarDays, MapPin, Search, ClipboardList } from 'lucide-react'
 import { date, money } from '@/domain/catalog'
@@ -90,9 +91,10 @@ export function Browse({
         </section>
       )}
       {matches.length === 0 && (
-        <div className="panel">
+          <div className="panel vacant">
           <h2>{l(query || area || category ? 'noMatch' : 'emptyOther')}</h2>
-          <a href={local ? '/services' : '/freelance'}>{l('clear')}</a>
+            <p>{copy[c.lang][query || area || category || id ? 'widen' : local ? 'emptyServices' : 'emptyProjects']}</p>
+            {query || area || category || id ? <a href={local ? '/services' : '/freelance'}>{l('clear')}</a> : <a href="/help">{copy[c.lang].help} →</a>}
         </div>
       )}
       <div className="comparisons">

@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { ArrowRight, ShieldCheck, KeyRound } from 'lucide-react'
+import { ArrowRight, KeyRound } from 'lucide-react'
 import { QRCodeSVG } from 'qrcode.react'
 import { copy, languages, type Locale } from '@/i18n'
 import { returnPath } from '@/domain/identity'
 import { call, callback, checked, saveFile, type Client, type Controls, type Run } from './client'
 import { translate } from './copy'
+import { DeskHead } from './shell'
+import { Silk } from '@/components/silk'
 
 type AuthProps = { client: Client; lang: Locale; run: Run; path: string; next: string }
 export function Access({ client, lang, run, path, next }: AuthProps) {
@@ -17,9 +19,7 @@ export function Access({ client, lang, run, path, next }: AuthProps) {
   return (
     <div className="access">
       <section className="welcome">
-        <span className="badge">
-          <ShieldCheck />
-        </span>
+        <Silk scene="sign" />
         <h1>{l(mode)}</h1>
         <p>{l('intro')}</p>
         <strong>
@@ -89,7 +89,7 @@ export function Password({ client, lang, run }: Pick<AuthProps, 'client' | 'lang
   const l = translate(lang)
   return (
     <section className="panel">
-      <h1>{l('recover')}</h1>
+      <DeskHead title={l('recover')} section="legal" />
       <form
         onSubmit={(e) => {
           e.preventDefault()
@@ -122,7 +122,7 @@ export function Password({ client, lang, run }: Pick<AuthProps, 'client' | 'lang
 export function Consent({ lang, l, save }: Controls) {
   return (
     <section className="panel narrow">
-      <h1>{l('onboarding')}</h1>
+      <DeskHead title={l('onboarding')} section="legal" />
       <p>{l('intro')}</p>
       <form
         onSubmit={(e) => {

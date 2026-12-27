@@ -1,4 +1,6 @@
 import {NextRequest,NextResponse} from 'next/server'
+import {blades} from './components/brand'
+const half=blades.map(d=>`<path d="${d}"/>`).join('')
 export function proxy(request:NextRequest){
   const path=request.nextUrl.pathname
   if(process.env.MAINTENANCE==='1' && path!=='/api/health'){
@@ -8,7 +10,17 @@ export function proxy(request:NextRequest){
     const message=lang==='hi'?'रखरखाव जारी है। पाँच मिनट बाद फिर कोशिश करें।':
       lang==='as'?'ৰক্ষণাবেক্ষণ চলি আছে। পাঁচ মিনিটৰ পিছত আকৌ চেষ্টা কৰক।':
       'Maintenance in progress. Please try again in five minutes.'
-    return new NextResponse('Skilleria — '+message,{status:503,headers})
+    // Maintenance has to render even when application bundles aren't reachable.
+    const locale=lang==='hi'||lang==='as'?lang:'en'
+    return new NextResponse(`<!doctype html><html lang="${locale}"><head>
+      <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+      <title>Skilleria</title><style>
+        body{margin:0;display:grid;place-items:center;min-height:100svh;font-family:system-ui,sans-serif;color:#fff;background:#08080a}
+        main{max-width:640px;padding:7vw;text-align:center}
+        svg{width:120px;height:170px}
+        h1{font-size:clamp(24px,4vw,42px);line-height:1.3;font-weight:500;letter-spacing:-.02em;text-wrap:balance;margin-top:44px}
+      </style></head><body><main><svg role="img" aria-label="Skilleria" viewBox="0 0 268 380" fill="#fff">${half}<g transform="rotate(180 134 190)">${half}</g></svg><h1>${message}</h1></main></body></html>`,
+      {status:503,headers:{...headers,'Content-Type':'text/html; charset=utf-8'}})
   }
   if(path.startsWith('/api/')||path==='/robots.txt'||path==='/sitemap.xml')return NextResponse.next()
   if(request.nextUrl.pathname==='/'&&(request.nextUrl.searchParams.has('code')||request.nextUrl.searchParams.has('error_code'))){

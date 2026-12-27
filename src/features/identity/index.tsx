@@ -2,19 +2,20 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Full navigations discard private views. */
 import { Commerce } from '../commerce'
 import { textFor } from '../commerce/copy'
-import { ReceiptText, MessagesSquare } from 'lucide-react'
+import { FileCheck2, Search, CalendarDays, Bookmark } from 'lucide-react'
 import { Commissions } from '../commissions'
 import { labelsFor } from '../commissions/copy'
 import { commissionPath } from '@/domain/commissions'
+import { Handbook } from '../sections'
 import { Work } from '../work'
 import { words } from '../work/copy'
 import { workPath } from '@/domain/work'
 import { useEffect, useState, useRef } from 'react'
-import { UserRound, BookOpen, Building2, Bell, Settings2, ShieldCheck, LogOut } from 'lucide-react'
+import { DeskHead, Logout, Shell } from './shell'
 import { copy, type Locale } from '@/i18n'
-import { roles, returnPath, type Workspace, type Profile } from '@/domain/identity'
+import { fields, roles, returnPath, type Workspace, type Profile } from '@/domain/identity'
 import { date } from '@/domain/catalog'
-import { getClient, call, checked, type Config, type Client, type Controls, type Run } from './client'
+import { getClient, call, type Config, type Client, type Controls, type Run } from './client'
 import { translate, type Label } from './copy'
 import { Access, Password, Consent, Settings, Export } from './auth'
 import { Business, Admin } from './business'
@@ -231,8 +232,10 @@ export function Identity({ lang, config, path, next }: Props) {
     if (legal)
       return (
         <section className="panel narrow">
-          <h1>{path === 'legal/terms' ? t.terms : t.privacy} · dev-1</h1>
+          <DeskHead title={(path === 'legal/terms' ? t.terms : t.privacy) + ' · dev-1'} section="legal" />
           <p>{path === 'legal/terms' ? l('termsBody') : l('retention')}</p>
+          <p>{path === 'legal/terms' ? t.safeBody : t.shareTips}</p>
+          <div className="row"><a href="/help">{t.help} →</a><a href="/safety">{t.safety} →</a><a href="/legal/fees">{t.fees} →</a></div>
         </section>
       )
     if (!config)
@@ -240,168 +243,154 @@ export function Identity({ lang, config, path, next }: Props) {
         <section className="panel narrow">
           <h1>{t.sign}</h1>
           <p>{l('off')}</p>
+          <a href="/work">{t.browse} →</a>
         </section>
       )
     if (view === 'loading' || !client)
       return message ? (
-        <div className="row">
-          <a href="/login">{t.sign}</a>
-          <a href="/recover">{l('recover')}</a>
+        <div className="panel narrow">
+          <DeskHead title={t.account} section="legal" />
+          <p>{t.guestAccess}</p>
+          <div className="row">
+            <a href="/login">{t.sign}</a>
+            <a href="/recover">{l('recover')}</a>
+            <a href="/work">{t.work} →</a>
+          </div>
         </div>
       ) : (
         <p role="status">{l('loading')}</p>
       )
     if (view === 'share')
       return (
-        <div className="narrow">
-          <h1>{t.passport}</h1>
-          {profile ? <PassportCard profile={profile} lang={lang} /> : <p role="alert">{l('expired')}</p>}
+        <div className="narrow panel">
+          <DeskHead title={t.passport} section="legal" />
+          {profile ? <PassportCard profile={profile} lang={lang} /> : <><p className="note" role="alert">{l('expired')}</p><a href="/help">{t.help} →</a></>}
         </div>
       )
     if (view === 'guest' && /^(services|freelance|projects)(\/|$)/.test(path) && commissionPath(path))
       return <Commissions client={client} path={path} lang={lang} signed={false} />
     if (view === 'guest' && (path === 'work' || path.startsWith('work/')))
       return <Work client={client} path={path} lang={lang} />
-    if (view === 'guest' && (path === 'hire' || path === 'careers')) {
-      const hiring = path === 'hire',
-        label = words(lang)
-      const steps = hiring
-        ? ['team', 'post', 'applications', 'interview', 'hire']
-        : ['passport', 'saved', 'applications', 'schedule', 'proof']
-      return (
-        <section className="workDesk">
-          <div className="panel workIntro">
-            <span className="pill">
-              {t.city} · {t.free}
-            </span>
-            <h1>{t[path]}</h1>
-            <p>{hiring ? t.hireBody : t.passBody}</p>
-            <a href={'/login?next=/' + path} className="btn">
-              {t.sign} →
-            </a>
-          </div>
-          <ol className="journey">
-            {steps.map((item, n) => (
-              <li key={item}>
-                <span>{n + 1}</span>
-                {label(item)}
-              </li>
-            ))}
-          </ol>
-          <div className="row">
-            <a href="/work">{t.work} →</a>
-            <a href="/safety">{t.safety} →</a>
-          </div>
-        </section>
-      )
-    }
     if (view === 'guest') return <Access {...auth} client={client} />
     if (view === 'recover') return <Password {...auth} client={client} />
     if (!w) return null
     return <Account c={{ client, lang, l, run, save, w }} path={path} invite={invite} />
   }
+  if (view === 'guest' && !message && (path === 'hire' || path === 'careers')) {
+    const label = words(lang)
+    const steps =
+      path === 'hire'
+        ? ['team', 'post', 'applications', 'interview', 'hire']
+        : ['passport', 'saved', 'applications', 'schedule', 'proof']
+    return (
+      <Handbook
+        scene={path}
+        lang={lang}
+        development
+        action={
+          <>
+            <a href={'/login?next=/' + path} className="btn">
+              {t.sign} →
+            </a>
+            <ol className="steps">
+              {steps.map((item) => (
+                <li key={item}>{label(item)}</li>
+              ))}
+            </ol>
+          </>
+        }
+      />
+    )
+  }
   return (
     <div className="identity">
       <div className="wrap">
-        <p className="devNote">{l('dev')}</p>
         {alert}
         <fieldset disabled={working}>{content()}</fieldset>
+        <p className="devNote">{l('dev')}</p>
       </div>
     </div>
   )
 }
 
 function Account({ c, path, invite }: { c: Controls; path: string; invite: string }) {
-  const { w, lang, client, l, run, save } = c,
+  const { w, lang, client, l, save } = c,
     t = copy[lang],
     a = w.account
-  const section = path.startsWith('business') ? 'business' : path === 'inbox' ? 'notifications' : path
-  const tabs = [
-    ['dashboard', UserRound],
-    ['passport', BookOpen],
-    ['business', Building2],
-    ['contact', MessagesSquare],
-    ['billing', ReceiptText],
-    ['notifications', Bell],
-    ['settings', Settings2],
-    ['admin', ShieldCheck],
-  ] as const
-  const title = (k: (typeof tabs)[number][0]) =>
-    k === 'passport' ? t.passport : k === 'billing' || k === 'contact' ? textFor(lang)(k) : l(k)
-  const logout = (
-    <button
-      onClick={() =>
-        run(async () => {
-          checked(await client.auth.signOut({ scope: 'local' }))
-          location.replace('/login')
-        })
-      }
-    >
-      <LogOut size={18} />
-      {l('logout')}
-    </button>
-  )
+  const section = path.split('/')[0]
   if (a.restricted || a.closure)
     return (
-      <section className="panel">
+      <section className="panel narrow">
         <h1>{a.closure ? l('closed') : l('denied')}</h1>
         <p>{l('retention')}</p>
         <Export {...c} />
         {!a.closure && <button onClick={() => save('withdraw')}>{l('withdraw')}</button>}
-        {logout}
+        <Logout {...c} />
       </section>
     )
   if (!a.eligible)
     return (
       <>
         <Consent {...c} />
-        {logout}
+        <p className="devNote">
+          <Logout {...c} />
+        </p>
       </>
     )
   const commissions = <Commissions key={a.id} client={client} lang={lang} path={path} />
-  if (commissionPath(path)) return commissions
+  // Browsing gets the full width. Everything that belongs to the account keeps its menu alongside.
+  if (['services', 'freelance', 'projects'].includes(section)) return commissions
+  if (section === 'work') return <Work key={a.id} account={c} client={client} lang={lang} path={path} />
+  if (commissionPath(path))
+    return (
+      <Shell c={c} active={section === 'provider' ? 'provider' : 'schedule'}>
+        {commissions}
+      </Shell>
+    )
   if (workPath(path))
     return (
-      <>
+      <Shell c={c} active={section}>
         <Work key={a.id} account={c} client={client} lang={lang} path={path} />
         {['inbox', 'schedule'].includes(path) && commissions}
-      </>
+      </Shell>
     )
-  const active = tabs.find(([k]) => k === section)?.[0] ?? 'dashboard'
+  const pages = ['dashboard', 'passport', 'business', 'contact', 'billing', 'notifications', 'settings', 'admin'] as const
+  const active = pages.find((k) => k === section) ?? 'dashboard'
+  const title =
+    active === 'passport'
+      ? t.passport
+      : active === 'billing' || active === 'contact'
+        ? textFor(lang)(active)
+        : active === 'dashboard' && a.profile.name
+          ? a.profile.name
+          : l(active)
+  const filled = fields.filter((k) => a.profile[k]).length
   return (
-    <div className="desk">
-      <aside>
-        <nav aria-label={l('dashboard')}>
-          {tabs.map(([k, Icon]) =>
-            k === 'admin' && !w.authority ? null : (
-              <a key={k} aria-current={active === k ? 'page' : undefined} href={'/' + k}>
-                <Icon size={19} />
-                {title(k)}
-                {k === 'notifications' && w.messages.some((m) => !m.seen) && (
-                  <span aria-label={l('notifications')}>●</span>
-                )}
-              </a>
-            ),
-          )}
-          <a href="/services">{t.services}</a>
-          <a href="/provider">{l('provider')}</a>
-          <a href="/freelance">{t.freelance}</a>
-          <a href="/applications">{words(lang)('applications')}</a>
-          <a href="/schedule">{words(lang)('schedule')}</a>
-          <a href="/saved">{words(lang)('saved')}</a>
-          <a href="/inbox">{words(lang)('inbox')}</a>
-        </nav>
-        {logout}
-      </aside>
-      <div className="workspace">
-        <div className="row">
-          <h1>{title(active)}</h1>
-          <span className="pill">{l(a.active_role)}</span>
-        </div>
+    <Shell c={c} active={active}>
+        <DeskHead title={title} section={active} pill={l(a.active_role)} />
         {active === 'dashboard' && (
           <>
+            <nav className="shortcuts" aria-label={l('activity')}>
+              {(
+                [
+                  ['/work', Search, t.work],
+                  ['/applications', FileCheck2, words(lang)('applications')],
+                  ['/schedule', CalendarDays, words(lang)('schedule')],
+                  ['/saved', Bookmark, words(lang)('saved')],
+                ] as const
+              ).map(([href, Icon, label]) => (
+                <a key={href} href={href}>
+                  <Icon size={24} />
+                  <span>{label}</span>
+                </a>
+              ))}
+            </nav>
             <section className="panel">
-              <h2>{a.profile.name || l('onboarding')}</h2>
+              <h2>{l('onboarding')}</h2>
+              <label>
+                {t.passport} · {filled}/{fields.length}
+                <progress max={fields.length} value={filled} />
+              </label>
               <p>{l('intro')}</p>
               <form
                 className="roleForm"
@@ -446,7 +435,7 @@ function Account({ c, path, invite }: { c: Controls; path: string; invite: strin
           <section className="panel">
             <h2>{l('inbox')}</h2>
             {!w.messages.length ? (
-              <p>{l('none')}</p>
+              <div className="vacant"><p>{t.updates}</p><a href="/work">{t.browse} →</a></div>
             ) : (
               <button onClick={() => save('seen')}>{l('seen')}</button>
             )}
@@ -494,14 +483,6 @@ function Account({ c, path, invite }: { c: Controls; path: string; invite: strin
             ))}
           </section>
         )}
-      </div>
-      <nav className="quick" aria-label={l('activity')}>
-        <a href="/">{t.home}</a>
-        <a href="/work">{t.browse}</a>
-        <a href="/dashboard">{l('activity')}</a>
-        <a href="/inbox">{l('inbox')}</a>
-        <a href="/settings">{l('dashboard')}</a>
-      </nav>
-    </div>
+    </Shell>
   )
 }

@@ -226,7 +226,7 @@ export function Commerce({ c, path }: { c: Controls; path: string }) {
         <ReceiptText />
         {t('orders')}
       </h2>
-      {!orders.length && <p>{l('none')}</p>}
+      {!orders.length && <p>{copy[lang].orderHint}</p>}
       {orders.map((o) => (
         <details key={o.id} className="entry">
           <summary>
@@ -413,7 +413,7 @@ export function Commerce({ c, path }: { c: Controls; path: string }) {
         {tickets}
         <section className="panel">
           <h2>{t('approvals')}</h2>
-          {!data.approvals.length && <p>{l('none')}</p>}
+          {!data.approvals.length && <p>{copy[lang].queueClear}</p>}
           {data.approvals.map((d) => (
             <div key={d.id} className="entry">
               <strong>
@@ -495,7 +495,7 @@ export function Commerce({ c, path }: { c: Controls; path: string }) {
       </section>
       <section className="panel">
         <h2>{t('outcomes')}</h2>
-        {!outcomes.length && <p>{l('none')}</p>}
+        {!outcomes.length && <p>{copy[lang].reviewHint}</p>}
         {outcomes.map((x) => (
           <div key={x.project || x.record} className="entry">
             <strong>{x.title}</strong>

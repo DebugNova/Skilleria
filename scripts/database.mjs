@@ -1,9 +1,10 @@
 import { PGlite } from '@electric-sql/pglite'
+import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm'
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
 
 export async function freshDatabase() {
-  const db = new PGlite()
+  const db = new PGlite({extensions:{pg_trgm}})
   await db.exec('create role anon; create role authenticated;')
   await db.exec(readFileSync('supabase/tests/auth-local.sql','utf8'))
   for(const file of readdirSync('supabase/migrations').filter(f=>f.endsWith('.sql')).sort()){
@@ -35,12 +36,13 @@ async function types(db) {
   const {rows:commissions}=await db.query("select proname,oidvectortypes(proargtypes) args,prorettype::regtype::text ret from pg_proc where proname like 'commission%v1' and pronamespace='public'::regnamespace order by proname")
   assert.deepEqual(commissions,[{proname:'commission_board_v1',args:'',ret:'jsonb'},{proname:'commission_v1',args:'text, jsonb',ret:'jsonb'}])
   const {rows:work}=await db.query("select proname,oidvectortypes(proargtypes) args,prorettype::regtype::text ret from pg_proc where proname like 'work%v1' and pronamespace='public'::regnamespace order by proname")
-  assert.deepEqual(work,[{proname:'work_board_v1',args:'',ret:'jsonb'},{proname:'work_v1',args:'text, jsonb',ret:'jsonb'}])
+  assert.deepEqual(work,[{proname:'work_board_v1',args:'',ret:'jsonb'},{proname:'work_find_v1',args:'jsonb',ret:'jsonb'},{proname:'work_v1',args:'text, jsonb',ret:'jsonb'}])
   return result+`  }
   Views: Record<never,never>
   Functions: {
     commission_board_v1: { Args: Record<PropertyKey,never>, Returns: unknown }
     work_board_v1: { Args: Record<PropertyKey,never>, Returns: unknown }
+    work_find_v1: { Args: { filters: { [key: string]: unknown } }, Returns: unknown }
     search_catalog: { Args: { q: string, area: string, kind: string, after_id: number | null }, Returns: unknown }
   }
   Enums: Record<never,never>

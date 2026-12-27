@@ -46,7 +46,7 @@ export async function fixture(context, db) {
       return send({})
     }
     if (path.startsWith('/rest/v1/rpc/')) {
-      const { cmd, payload, secret } = r.postDataJSON()
+      const { cmd, payload, secret, filters } = r.postDataJSON()
       if (interrupt && ['profile', 'apply'].includes(cmd)) {
         interrupt = false
         return route.abort()
@@ -67,6 +67,8 @@ export async function fixture(context, db) {
                   ? await tx.query('select public.work_v1($1,$2) as data', [cmd, payload])
                   : path.endsWith('/work_board_v1')
                     ? await tx.query('select public.work_board_v1() as data')
+                    : path.endsWith('/work_find_v1')
+                      ? await tx.query('select public.work_find_v1($1) as data', [filters])
                     : cmd
                       ? await tx.query('select public.identity_v1($1,$2) as data', [cmd, payload])
                       : await tx.query('select public.passport_v1($1) as data', [secret])

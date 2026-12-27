@@ -1,5 +1,6 @@
 import { copy, type Locale } from '@/i18n'
 const labels: Record<string, [string, string, string]> = {
+  openings: ['openings', 'काम मिले', 'টা কাম পোৱা গ’ল'],
   applications: ['Applications', 'आवेदन', 'আবেদন'],
   saved: ['Saved work', 'सहेजे काम', 'সংৰক্ষিত কাম'],
   schedule: ['Schedule', 'समय सारणी', 'সময়সূচী'],

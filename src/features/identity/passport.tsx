@@ -66,7 +66,7 @@ export function Documents({ controls: c, team }: { controls: Controls; team?: Te
           <button className="btn">{l('upload')}</button>
         </form>
       )}
-      {list.length === 0 && <p>{l('none')}</p>}
+      {list.length === 0 && <p>{copy[lang].documentHint}</p>}
       {list.map((f) => (
         <div className="entry" key={f.id}>
           <time>{date(f.created, lang)}</time>
@@ -118,7 +118,7 @@ export function PassportCard({ profile, lang }: { profile: Profile; lang: Locale
           ) : null,
         )}
       </dl>
-      {!Object.values(profile).some(Boolean) && <p>{l('none')}</p>}
+      {!Object.values(profile).some(Boolean) && <p>{t.passInfo}</p>}
     </article>
   )
 }

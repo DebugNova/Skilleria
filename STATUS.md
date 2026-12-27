@@ -4,7 +4,7 @@
 
 Open [development instructions](docs/development.md) for desktop, phone and test commands. Use the Git checkout of [DebugNova/Skilleria](https://github.com/DebugNova/Skilleria) on main. On the founders’ Windows PC, open OneDrive/Desktop/skilleria in VS Code. The old Documents/ChatGPT/skilleria path is a junction to the same checkout. Keep one working copy.
 
-**Resume here** — Read [release hold](docs/release.md), [Phase 6 results](docs/phase-6-evidence.md), [Q5 partner exceptions](docs/phase-5-evidence.md) and [decisions](DECISIONS.md). Verify origin/main, the push workflow and the five Mumbai migrations before changing anything. Run npm run test:hosted and npm run check. The first payment dependency is a named, approved sandbox partner with credentials in a secure store and reviewed invoicing, tax, refund and settlement rules. Then implement the partner adapter and reconcile independent statements. Keep live checkout off.
+**Resume here** — Read [release hold](docs/release.md), [Phase 6 results](docs/phase-6-evidence.md), [Q5 partner exceptions](docs/phase-5-evidence.md) and [decisions](DECISIONS.md). Verify origin/main, the push workflow and the six Mumbai migrations before changing anything. Run npm run test:hosted and npm run check. The first payment dependency is a named, approved sandbox partner with credentials in a secure store and reviewed invoicing, tax, refund and settlement rules. Then implement the partner adapter and reconcile independent statements. Keep live checkout off.
 
 For Q6, confirm the legal operator, domain, restricted staging target, budget, duty owners and independent review scope. Implement approved public permissions, bounded data access, monitoring and sender settings in isolation. Repeat Q1–5 and the recovery drill on that target, including physical devices, language and accessibility review. Require explicit sign-off before any production deployment, real traffic or pilot outreach. No seventh phase. See [app handoff](docs/app-handoff.md).
 
@@ -23,12 +23,60 @@ Use Pending / Ready / In progress / Blocked / Verified. Keep a partially blocked
 
 | Environment | Target | Last applied migration | Last verified |
 |---|---|---|---|
-| Local | Disposable PGlite PostgreSQL | 20261226181659 | 27 December 2026 |
-| Hosted development | skilleria-dev, Mumbai, Free | 20261226181659 | 27 December 2026 via MCP and HTTPS |
+| Local | Disposable PGlite PostgreSQL | 20261227135815 | 27 December 2026 |
+| Hosted development | skilleria-dev, Mumbai, Free | 20261227135815 | 27 December 2026 via Management API |
 | Preview | No deployment | None | Never |
 | Production | No deployment | None | Never |
 
 ## Evidence log
+
+**27 December 2026 · Phase 6 founder corrections and push · Claude Code** — Removed the opening logo animation, the Earth/India, pause and replay buttons and the scroll prompt. Ribbons now run off screen at both ends with a blurred shadow. Added Lenis 1.3.32 (MIT, free) for smooth scrolling. The footer is now the logo and plain links over the sunrise from the founder's portfolio (src/earth/dawn.ts, public/dawn). See [D12, D13 and P24](DECISIONS.md). The founder authorized the push to origin/main. It includes the earlier uncommitted Phase 6 redesign and the search migration already applied to skilleria-dev. No new migration, deployment or spend (₹0).
+
+**Passed** — Lint, types, unit, all database suites, build, integration, release checks with and without a graphics card, Q1 in three engines, Q2–5 browser journeys and all route layouts. Local p75 LCP 784 ms at 360 px throttled and 224 ms at 1440 px.
+
+**Not checked** — Physical phones, screen readers by hand, native Hindi and Assamese review, npm run test:hosted.
+
+**Left out of the commit** — Unused files still on the founders' PC: public/atlas, public/earth/*-limb.webp, public/earth/eclipse.webp, src/fonts/anek-latin.woff2 and anek-rupee.woff2. Delete them once nobody wants them.
+
+**Resume** — Review on real phones, then continue the Q5 and Q6 gates above.
+
+**27 December 2026 · Phase 6 logo-led redesign · Claude Code** — The founder supplied the Skilleria logo, kept only the Earth opening and asked for everything else to be redone. Started on main 3678548 with the earlier uncommitted redesign, saved first at refs/backup/before-silk. Not committed or pushed. No migration, database write, dependency, deployment, outreach or spend (₹0).
+
+**Changed** — New logo paths in src/components/brand.tsx and icon.svg, ribbon renderer in src/silk with src/components/silk.tsx, home sections in src/features/home, job rows and job page in src/features/work, one account menu in src/features/identity/shell.tsx, all styles in src/app, Red Hat type in src/fonts, public/silk, the maintenance page in src/proxy.ts, and home and page copy in three languages. See [D11 and P23](DECISIONS.md) and [Website experience](docs/experience.md).
+
+**Passed** — Lint, types, unit, all database suites, production build, integration, release checks, Q1 in Chromium, WebKit and Firefox, Q2–5 browser journeys, and layouts for public, gated and account routes. tests/interiors.mjs now accepts WIDTHS so it can run in parts. Local p75 LCP 756 ms at 360 px throttled and 200 ms at 1440 px. Fixed on the way: an Assamese price that differed between server and browser, job rows overflowing at 360 px, low-contrast notices, and early scrolling during the opening film.
+
+**Not checked** — Physical phones, screen readers by hand, native Hindi and Assamese review of the new copy, and npm run test:hosted (no hosted code changed).
+
+**27 December 2026 · Phase 6 full redesign and search · Claude Code** — Founder rejected the earlier design and asked for a new site, an Earth-from-space opening and a better backend. Started on main 3678548 with uncommitted homepage work. That work is preserved at refs/backup/before-redesign, and an unused woven concept at refs/backup/woven. Not committed or pushed. No deployment, outreach or new spend (₹0).
+
+**Changed** — New src/earth renderer (WebGL2, no 3D library), public/earth imagery, src/features/home, sections, job cards, board, dashboard, navigation, footer, src/app styles and self-hosted Anek fonts in src/fonts. Removed identity.css, interior.css, home.css under features and the old globe. public/atlas is no longer referenced. See [D10, P21 and P22](DECISIONS.md).
+
+**Database** — Applied 20261227135815_search to skilleria-dev (Mumbai, Free) and confirmed its history entry. It adds pg_trgm, private word aliases, work_find_v1 with server-side filters and paging, and the missing winning_bid index. scripts/sample-data.mjs added 14 jobs, 3 services and 3 briefs, all labelled as samples. Remove them with the script's remove option before any real pilot use.
+
+**Passed** — Lint, types, 9 unit tests, all database suites including tests/search.mjs and tests/sample-data.mjs, production build, 6 integration tests, release checks, layouts for public, gated and account routes in three languages, Q1 in Chromium, WebKit and Firefox, and Q2–5 browser journeys. Local p75 LCP 696 ms at 360 px throttled and 176 ms at 1440 px. Fixed on the way: Kannada and Malayalam font shaping and an Assamese time mismatch between server and browser.
+
+**Not checked** — tests/second-client.mjs against the hosted project after the migration (scripts/verify-hosted.mjs passed, including search), physical phones, screen readers by hand, native Hindi and Assamese review, field performance. Leaked-password protection is still off in Supabase Auth.
+
+**Resume** — Founders review the site with npm run dev. Then test on a real Android phone and an iPhone, and continue the Q5 and Q6 gates above.
+
+**27 December 2026 · Phase 6 night globe revision** — The founder requested a fuller redesign in the existing uncommitted homepage changes on Windows main 3678548. Checked origin/main c2e8017 and successful GitHub push workflow 52051261770. Supabase MCP matched skilleria-dev, Mumbai Free, and all five migrations through 20261226181659. npm run test:hosted passed development catalog and board reads and limited-role denials. No migration, new dependency, paid service, production write, live listing, outreach or phase completion. Spend change ₹0.
+
+**Changed paths** — Reworked src/features/home, public/atlas, src/features/discovery.tsx, src/components/navigation.tsx, src/app/[[...path]]/page.tsx, src/app/icon.svg, src/i18n/{en,hi,as}.json and tests/release-browser.mjs. Updated docs/experience.md, DECISIONS.md, phases/06-release.md and this log. See [D09 and P20](DECISIONS.md) and [asset provenance](docs/experience.md). The earlier daylight design has been superseded.
+
+**Passed** — npm run check exited 0 with lint, type generation, nine unit tests, disposable database suites, production build, six integration tests, 33 public link targets at each of two widths, the globe and guide drill and Q1–5 browser checks. Chromium, WebKit and Firefox exercised desktop and phone widths and all three locales. After a final compact-height CSS adjustment for the in-app browser, npm run build, git diff --check and the local Chromium layout, accessibility, touch and data-saver checks passed. No unresolved local test failure.
+
+**Homepage checks** — Inspected desktop and phone layouts, corrected an overlapping location label and moved search above the horizon. Verified anonymous role and locality search, four work types, links, map drag and keyboard return, replay, pause, both guide choices, texture failure recovery and all three languages. Additional Chromium emulation verified touch rotation and skipping the map textures when saving data. npm run test:lab at 360 px throttled / 1440 px desktop measured p75 LCP 1,116 / 188 ms, layout shift 0.00076 / 0.00009 and longest interaction 72 / 80 ms. Transfer 1.15 / 2.26 MB. These are local diagnostics. A 15-second, 450-frame visual preview was rendered from the local build under ignored test-results/Skilleria.mp4.
+
+**Try and resume** — Run npm run build and npm run preview:local, open http://127.0.0.1:3000, replay the flight, use the Guwahati locality picker, browse photos and switch the guide to Hire Talent. The disposable catalog is intentionally empty. Next, test touch, keyboard, screen readers and language on physical Android and iPhone devices. Human translation review, qualified policy review, field performance, partner evidence and restricted staging remain outstanding. Continue the existing Q5/Q6 gates above. No launch or GitHub phase handoff.
+
+**27 December 2026 · Phase 6 homepage follow-up** — Started on clean local main 3678548, one documentation commit ahead of origin/main c2e8017. GitHub push run 52051261770 passed. Updated src/app/[[...path]]/page.tsx, globals.css and icon.svg, src/components/navigation.tsx, src/features/discovery.tsx and home/, src/i18n/{as,en,hi}.json, public/atlas/, tests/release-browser.mjs, docs/experience.md, phases/06-release.md, DECISIONS.md and this log. No dependency, database, account or pricing change. Supabase MCP verified all five Mumbai development migrations through 20261226181659. New spend ₹0. Phase 6 remains in progress. No GitHub handoff, deployment or category activation.
+
+**Passed** — Windows, Node 24.17.0. npm run test:hosted passed anonymous development reads and private denials. npm run check exited 0 on the redesign, including 9 unit and 6 integration tests, disposable database, build, release checks and Q1–5 browser journeys. After matching the loading still to the opening camera, a separate clean install with npm ci --offline --no-audit --no-fund passed lint, typecheck, build, test:release, node tests/browser.mjs and test:lab. Chromium, WebKit and Firefox tested all three languages at 320, 360, 390, 768, 1024 and 1440 CSS px with reduced motion. Chromium exercised the animated globe.
+
+**Correction and final checks** — An extra Chromium check timed out clicking the moving freelance portrait. Kept the link stationary and animated its artwork. Added the click to tests/release-browser.mjs. Reran npm run lint, npm run build, npm run test:release and npm run test:lab successfully. Verified 32 public link targets per width, pause, keyboard rotation, drag, replay, category navigation, discovery and missing texture fallback. Local p75 at 360 px throttled / 1440 px desktop was 1196 / 220 ms LCP, 0 / 0.00009 layout shift and 112 / 144 ms longest recorded interaction, about 1.04 MB. An additional local check verified the first frame, touch emulation, hiring and data saving without either map texture. No outstanding homepage test failure. Windows policy blocked cleanup of the isolated install under the system temp folder (skilleria-home-ab68d7f5).
+
+**Try and resume** — After npm run build, run npm run preview:local and open http://127.0.0.1:3000. Test the first 15 seconds, drag, Home key, portraits, Guwahati marker and Find Work. The disposable catalog is empty. Physical devices, manual assistive technology, native-language review and field performance are unverified. Next, review this opening on physical Android Chrome and iPhone Safari in all three languages. Continue the existing Q5 partner and Q6 staging gates above. Keep public access on hold.
 
 **27 December 2026 · Desktop review handoff** — Moved the Git checkout and ignored development configuration to the Desktop. Verified all 21 original planning documents and one local screenshot helper in a separate archive before removing superseded copies. Removed 39 ignored test logs, stale test captures, caches and temporary install files. Updated STATUS.md, DECISIONS.md, prompt.md, docs/development.md and phases/06-release.md. [Application commit c2e8017](https://github.com/DebugNova/Skilleria/commit/c2e8017c8725968b3a9a11c10958373b2a0dec34) passed [Windows CI](https://github.com/DebugNova/Skilleria/actions/runs/52051261770). After relocation, git fsck --no-dangling, npm ls --depth=0, npm test (9/9) and Chromium homepage, catalog and reflow checks at 390 and 1440 px passed on localhost:3000. No application, migration, spend or release changes. No new full deployment tests. Continue the Q5 and Q6 gates above.
 

@@ -110,7 +110,7 @@ async function exercise(engine, executablePath) {
     await go(b, '/provider', request.title)
     assert.ok(!(await b.getByText('Synthetic location', { exact: false }).count()))
     await b.getByRole('button', { name: 'Preview file' }).click()
-    await b.locator('.commissions canvas').waitFor()
+    await b.locator('.commissions canvas[role=img]').waitFor()
     await submit(b, 'bid', { ...quote, base: 400, materials: 50, visit: 55 })
     await go(p, '/services', request.title)
     await p.setViewportSize({ width: 390, height: 880 })

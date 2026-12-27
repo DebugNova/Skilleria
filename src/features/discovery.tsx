@@ -1,20 +1,18 @@
 import Link from 'next/link'
-import Image from 'next/image'
-import {ArrowRight,Search,MapPin,ChevronDown,CalendarDays,BriefcaseBusiness,Clock3,FileText,LayoutGrid,ArrowUpRight,HardHat,Monitor,BookOpen,SearchX,AlertCircle,RefreshCw} from 'lucide-react'
-import {copy,type Copy,type Locale} from '@/i18n'
+import {ArrowRight,Search,MapPin,ChevronDown,AlertCircle,RefreshCw} from 'lucide-react'
+import {copy,type Locale} from '@/i18n'
 import {areas,date,money,type Filters,type Catalog} from '@/domain/catalog'
-import {matches,instant,type Listing} from '@/domain/work'
+import type {Found} from '@/domain/work'
 import {publicClient} from '@/lib/supabase/client'
 import {readCatalog} from '@/server/catalog'
-
-export function Pathways({t}:{t:Copy}){
-  return <div className="wrap paths">
-    {([['services','book','servicesInfo',HardHat],['freelance','remote','remoteInfo',Monitor],['careers','passport','passInfo',BookOpen]] as const)
-      .map(([slug,label,desc,Icon])=><a key={slug} className={'card '+slug} href={'/'+slug}>
-        <span className="badge"><Icon/></span><ArrowUpRight/>
-        <h3>{t[label]}</h3><p>{t[desc]}</p></a>)}
-  </div>
-}
+import {Mast,Related,Tips} from './sections'
+import {Blade} from '@/components/brand'
+import {JobRow,sample} from './work/card'
+import {homeCopy} from './home/copy'
+import {Kinds} from './home/kinds'
+import {Answers} from './home/answers'
+import {Passport} from './home/passport'
+import {Never,Close} from './home/close'
 
 export type DiscoveryPage=''|'work'|'services'|'freelance'
 export async function Discovery({page,lang,query}:{page:DiscoveryPage,lang:Locale,query:Filters|null}){
@@ -22,8 +20,8 @@ export async function Discovery({page,lang,query}:{page:DiscoveryPage,lang:Local
   const target=work?'/work':'/'+page
   const filters=query??{q:'',area:'',kind:'all',after_id:null}
   const devBoard=home&&process.env.APP_ENV==='development'&&query?publicClient():null
-  const openings=devBoard?await devBoard.rpc('work_board_v1').abortSignal(AbortSignal.timeout(4500)):null
-  const jobs=(openings?.data as Listing[]|null)?.filter(j=>matches(j.terms,{q:filters.q,area:filters.area,kind:filters.kind})).slice(0,6)
+  const openings=devBoard?await devBoard.rpc('work_find_v1',{filters:{q:filters.q,area:filters.area,kind:filters.kind,limit:6}}).abortSignal(AbortSignal.timeout(4500)):null
+  const jobs=(openings?.data as Found|null)?.items
   const read=openings?.error?'unreachable':query?await readCatalog(query):'invalid'
   const result=read==='configuration'&&process.env.APP_ENV==='production'?'unreachable':read
   const choices=typeof result==='string'?areas:areas.filter(a=>result.areas.includes(a))
@@ -33,13 +31,8 @@ export async function Discovery({page,lang,query}:{page:DiscoveryPage,lang:Local
     if(cursor)params.set('cursor',String(cursor))
     return target+'?'+params
   }
-  const title=<><span className="accent">{t.city}{t.suffix}</span></>
   return <>
-    <section className={home?'hero':'hero compact'}>
-      <div className="wrap heroInner">
-        {home?<><h1>{lang==='en'?<>{t.title}<br/>{title}</>:<>{title}<br/>{t.title}</>}</h1><p>{t.intro}</p>
-          <Image src="/guwahati.webp" alt="" className="art" width={1296} height={864} unoptimized priority/></>
-          :<><h1>{t[page]}</h1><p>{work?t.intro:page==='services'?t.servicesInfo:t.remoteInfo}</p></>}
+    {home?<Kinds lang={lang}/>:<Mast scene={page} lang={lang} dye={work&&['part-time','full-time','contract'].includes(filters.kind)?filters.kind as 'contract':undefined} body={work?t.intro:page==='services'?t.servicesInfo:t.remoteInfo}>
         <form className="search" role="search" method="get" action={target}>
           <input type="hidden" name="market" value="guwahati"/>
           {work&&filters.kind!=='all'&&<input type="hidden" name="kind" value={filters.kind}/>}
@@ -51,35 +44,35 @@ export async function Discovery({page,lang,query}:{page:DiscoveryPage,lang:Local
             </select><ChevronDown size={16}/></label>
           <button className="btn" type="submit">{t.search}<ArrowRight size={18}/></button>
         </form>
-        {home&&<div className="hiring">{t.hiring} <Link prefetch={false} className="link" href="/hire">{t.employer}<ArrowRight size={16}/></Link></div>}
-      </div>
-    </section>
+    </Mast>}
     <section className="wrap discovery" aria-labelledby="results">
-      <div className="topline"><h2 id="results">{home?t.browse:t.results}</h2>
-        {(selected||!query)?<a className="link" href={target}>{t.clear}</a>:home&&<Link prefetch={false} className="link" href="/work">{t.work}<ArrowRight size={17}/></Link>}</div>
-      {work&&<div className="chips">
-        {([['all',LayoutGrid],['week',CalendarDays],['part-time',Clock3],['full-time',BriefcaseBusiness],['contract',FileText],['gig',HardHat]] as const).map(([kind,Icon])=>
-          <a key={kind} href={url(kind)} aria-current={filters.kind===kind?'true':undefined}><Icon size={17}/>{t[kind]}</a>)}
+      <div className="topline"><h2 id="results">{home?homeCopy(lang)('open'):t.results}</h2>
+        {(selected||!query)?<a className="link" href={target}>{t.clear}</a>:home&&<Link className="link" href="/work" prefetch={false}>{t.moreJobs}<ArrowRight size={18}/></Link>}</div>
+      {work&&!home&&<div className="chips">
+        {(['all','week','gig','part-time','full-time','contract'] as const).map(kind=>
+          <a key={kind} href={url(kind)} className={'kind-'+kind} aria-current={filters.kind===kind?'true':undefined}>{kind!=='all'&&kind!=='week'&&<Blade/>}{t[kind]}</a>)}
+      </div>}
+      {!work&&<div className="chips">
+        {(page==='services'?[t.cleaning,t.organising]:[t.design,t.writing,t.development,t.translation]).map(skill=>
+          <a key={skill} href={target+'?'+new URLSearchParams({q:skill,area:filters.area})} aria-current={filters.q===skill?'true':undefined}>{skill}</a>)}
       </div>}
       {typeof result==='string'?<div role="alert" className="state warn"><AlertCircle/>
         <div><h3>{result==='invalid'?t.invalid:result==='configuration'?t.config:t.error}</h3>
         {result!=='invalid'&&<p>{result==='configuration'?t.configBody:t.errorBody}</p>}</div>
         {result!=='invalid'&&<a className="link" href={home?'/':url(filters.kind,filters.after_id??undefined)}><RefreshCw size={17}/>{t.retry}</a>}</div>:
         !result.available?<div className="state" role="status">{t.unavailable}</div>:
-        jobs?.length?<div className="listings">{jobs.map(j=><Link key={j.id} className="card" prefetch={false} href={'/work/'+j.id}>
-          <strong>{t[j.terms.kind as 'gig'|'part-time'|'full-time'|'contract']} · {t[j.terms.area as typeof areas[number]]}</strong>
-          <h3>{j.terms.title}</h3><p>{j.label} · {t.verified}</p>
-          <p>{money(Number(j.terms.pay),lang)} / {t[j.terms.unit as 'shift'|'hour'|'month'|'contract']}</p>
-          <time>{date(new Date(instant(j.terms.start)).toISOString(),lang)} IST</time>
-        </Link>)}</div>:
+        jobs?.length?<><ul className="jobs">{jobs.map(j=><JobRow key={j.id} job={j} lang={lang}/>)}</ul>
+          {jobs.some(j=>sample(j.label))&&<p className="sampleNote">{homeCopy(lang)('sampleNote')}</p>}</>:
         !result.items.length?<div className="state" role="status">
-          <span className="emptyIcon"><SearchX size={32}/></span>
-          <div><h3>{selected?t.noMatch:work?t.empty:t.emptyOther}</h3>
-          <p>{selected?t.widen:work?t.emptyBody:t.alerts}</p>{selected&&<p>{t.alerts}</p>}</div>
-          {selected&&<a href={target} className="link">{t.clear}</a>}
+          <span className="emptyIcon"><Blade/></span>
+          <div><h3>{selected?t.noMatch:work?t.empty:page==='services'?t.noServices:t.noProjects}</h3>
+          <p>{selected?t.widen:work?t.emptyBody:page==='services'?t.emptyServices:t.emptyProjects}</p>{selected&&<p>{t.alerts}</p>}</div>
+          {selected&&home&&<a href={target} className="link">{t.clear}</a>}
+          {!home&&<Link href={selected?target:work?'/careers':'/help'} prefetch={false} className="link">{selected?(work?t.moreJobs:t[page]):work?t.passport:t.help}<ArrowRight size={17}/></Link>}
         </div>:<Listings result={result} lang={lang} url={result.next?url(filters.kind,result.next):null}/>}
     </section>
-    {home&&<Pathways t={t}/>}
+    {!home&&<><Tips t={t} scene={page}/><Related t={t} omit={page}/></>}
+    {home&&<><Answers lang={lang}/><Never lang={lang}/><Passport lang={lang}/><Close lang={lang}/></>}
   </>
 }
 

@@ -81,3 +81,27 @@ Append date, decision ID, owner, evidence, old choice, new choice and affected c
 ### 27 December 2026 · Desktop review
 
 - D01 · Founder requested the complete project on the Desktop for VS Code. Use OneDrive/Desktop/skilleria as the physical working tree. The previous Documents path is a compatibility junction. The original planning documents are archived separately. This location supersedes earlier path guidance.
+
+### 27 December 2026 · India homepage
+
+- D08 · Founder requested an original interactive journey from the globe to India. This replaces the opening illustration and the proposed first-screen search form in [Website experience](docs/experience.md). Keep Guwahati as the only pilot market. No change to account access, release approvals or funding.
+- P19 · Design choice. Make Find Work jump to the existing search on the same page. Retain a direct /work link and /hire. A local WebGL renderer, illustrated connections and fictional portrait shortcuts introduce the work categories. They carry no user, vacancy or availability data. Support keyboard control, pause, replay, reduced motion and a still fallback. See [browser checks](tests/release-browser.mjs).
+
+### 27 December 2026 · Homepage revision
+
+- D09 · Founder asked for a more complete homepage and a stronger first 15 seconds after reviewing the daylight version. Retain the India journey, Guwahati pilot, availability controls and existing release hold.
+- P20 · Design choice superseding P19. Use the full width for Earth at night. Search appears immediately and submits to the existing /work route. Let visitors browse four photographed work categories and switch between the worker and employer guides before entering the public route they need. Images and connection paths are illustrative. Do not infer real people, vacancies or geographic coverage from them. No new data collection, third-party runtime, fees or pilot permissions.
+
+### 27 December 2026 · Full redesign
+
+- D10 · Founder rejected the previous design across the whole site and asked for a realistic Earth from space with a stronger first 15 seconds, plus a better backend. Supersedes D09 and P20 visuals. Guwahati pilot, availability controls and the release hold are unchanged.
+- P21 · Design choice. “Every light is someone at work.” The film runs from an eclipse to India at night, and scrolling brings the sunrise from the Northeast. Columns, routes, trades and city labels are illustrative and never indicate vacancies or coverage. India's outline uses the Natural Earth India point-of-view boundary. Do not replace it with a default world map. Phones and data savers load about 0.5 MB of imagery, larger screens add sharper files. Reduced motion, missing WebGL and failed imagery show a still. Anek is self-hosted under the SIL Open Font License. Solar System Scope credit in the footer is a licence condition.
+- P22 · Search runs in the database through work_find_v1. Every meaningful word must match as typed, through a reviewed alias (English, Hindi, Assamese, romanised Hindi) or as a near miss. Saved-search alerts use the same rule. Labelled sample listings are allowed in the development database only and carry the word Sample in the interface.
+
+### 27 December 2026 · Logo-led redesign
+
+- D11 · Founder supplied the Skilleria logo, kept only the Earth opening and rejected the remaining type, copy, illustrations and pages. The supplied logo is now the identity. Guwahati pilot, availability controls and the release hold are unchanged.
+- P23 · Design choice superseding P21 except its map and licence rules. Black, white and silver, with coloured cloth standing for kinds of work, blade-shaped corners and Red Hat type. The day slider, orbit logo and city illustration are removed. See [Website experience](docs/experience.md). Home copy states only what the product enforces today.
+- D12 · Founder removed the opening logo animation, the Earth/India, pause and replay buttons and the scroll prompt, asked for ribbons without visible ends and smoother scrolling, and asked for the footer from their own portfolio, copied exactly.
+- P24 · Implementation. Space still pauses the opening from the keyboard, because moving content needs a way to stop. Added Lenis 1.3.32 (MIT, free) for scrolling. The footer keeps the Solar System Scope credit, which the opening's licence requires.
+- D13 · Founder then asked for a simpler footer that keeps only the portfolio's Earth, and authorized the push to origin/main.

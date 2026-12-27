@@ -2,15 +2,29 @@
 
 [Project](../README.md) / [Contracts](contracts.md) / [QA](qa.md)
 
-## Proposed homepage
+## Look and motion · Phase 6, led by the logo
 
-The first viewport should answer three questions. What work can I find? Where is it? What do I do if I need people?
+The founders' logo is two folded ribbons, each turned once by half a circle. Everything visual comes from it.
 
-- **Header** — Skilleria wordmark, Guwahati selector, Find Work, Services, Freelance, Careers, language, sign in and a prominent Hire Talent button. On phones use a compact bar and labelled menu.
-- **Opening** — “Find work in Guwahati” with a search field for role or skill, locality picker and search action. A visible “I need people” link starts the employer path. Let people browse without creating an account.
-- **Discovery** — “This week”, “Part-time”, “Full-time” and “Contracts” filters followed by real open opportunities. Show pay, hours, locality, time posted and what was verified before asking for a click. Empty results offer nearby areas, flexible dates and a saved alert.
-- **Other needs** — “Book a local service” and “Hire a freelancer” lead to distinct searches. Preview the Skill Passport with clear permission controls. Close with safety guidance, employer help, language and policies.
-- **Visual direction to test** — Light neutral background, deep ink headings, teal primary actions and amber for schedule changes. Use locally appropriate, licensed imagery only when it helps a decision. Avoid invented testimonials and decorative statistics. Test contrast for every state.
+- **Mark** — src/components/brand.tsx holds the traced paths. Use it in white on black or black on white. Do not recolour or redraw it.
+- **Colour** — Black, white and silver only. Colour appears as cloth, and cloth always means a kind of work: gigs red, part-time gold, full-time green, contracts blue, services pink, freelance sky. Text uses the darker tone of each pair.
+- **Corners** — Two soft, two sharp, like a blade. Controls swap corners on hover and focus.
+- **Type** — Red Hat Display and Red Hat Text, self-hosted under the SIL Open Font License. The rupee sign comes from Mona Sans. Anek covers Hindi and Assamese.
+- **Ribbon** — src/silk draws cloth in WebGL2 with no library. scenes.ts lists every use. Both ends of a ribbon always run off screen: never show a cut end. It pauses off screen, lowers its resolution on slow graphics, holds still for reduced motion and leaves plain ground without WebGL.
+- **Scroll** — Lenis eases wheel and trackpad with the same settings as the founder's portfolio. Touch stays native, and reduced motion turns it off.
+- **Footer** — The logo and plain links over the sunrise from the founder's portfolio. The pointer moves the sun and a click brings a shooting star. src/earth/dawn.ts runs it and public/dawn holds its pictures, fetched only near the foot of a page. Keep the sun on the right, because the mountains' shading is in the picture.
+
+## Homepage
+
+- **Opening** — Search works from the first frame. The sun comes out from behind the Earth and the view flies over night lights to India. Cities rise, and short labels ask for work in eleven languages. Scrolling brings morning and descends to Guwahati. Scrolling early speeds the film up.
+- **Controls** — None on screen, by founder request. Drag or use arrow keys. With the globe focused, Home returns and Space pauses.
+- **Six ways to work** — One ribbon is re-cut and re-dyed for each kind. Every name is a link.
+- **Open now** — Up to six openings as rows.
+- **Five answers** — Pay, hours, place, payday and cancelling, matched to an example listing. Job pages group their terms the same way.
+- **Never pay to get work, Skill Passport, close** — The deposit rule on red cloth, an example record that fills as shifts are confirmed, and the ribbons folding back into the mark between the worker and employer entries.
+- **Signed in** — One menu for the whole account, and a bottom bar on phones. Browsing pages keep the full width.
+
+Imagery: [NASA GIBS](https://www.earthdata.nasa.gov/) Blue Marble and Black Marble, [Solar System Scope](https://www.solarsystemscope.com/textures/) clouds and sky under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [Natural Earth](https://www.naturalearthdata.com/) boundary. Footer relief from Terrain Tiles (SRTM, GMTED2010, ETOPO1). No external image or map service runs in the browser.
 
 Example listing for development only — “Banquet server · GS Road · Saturday, 4–9 pm · ₹700 per shift · Two openings · Paid by employer after the shift”. Show the complete date, contact policy and exact payment deadline on the detail page. This example is neither an advertised vacancy nor a validated wage recommendation.
 

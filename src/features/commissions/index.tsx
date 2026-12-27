@@ -3,9 +3,10 @@ import { useState, useCallback, useEffect, useRef } from 'react'
 import { CalendarDays, MessagesSquare } from 'lucide-react'
 import { money } from '@/domain/catalog'
 import { slot, type Board, type Desk } from '@/domain/commissions'
-import type { Locale } from '@/i18n'
+import { copy, type Locale } from '@/i18n'
 import type { Client } from '../identity/client'
 import { translate } from '../identity/copy'
+import { DeskHead } from '../identity/shell'
 import { labelsFor } from './copy'
 import { rpc, format, type Context } from './forms'
 import { Browse, Provider, Review } from './search'
@@ -133,18 +134,22 @@ export function Commissions({
     <div className="workDesk commissions">
       {!embedded && (
         <>
-          <div className="row">
-            <h1>{l(section === 'provider' ? section : local ? 'services' : 'freelance')}</h1>
-            <span className="pill">{l('city')} · IST</span>
-          </div>
-          <nav aria-label={l('workHistory')} className="workTabs">
-            {['services', 'freelance', ...(signed ? ['provider', 'inbox', 'dashboard'] : [])].map((k) => (
-              <a key={k} href={'/' + k} aria-current={k === section ? 'page' : undefined}>
-                {k === 'dashboard' ? i(k) : l(k)}
-              </a>
-            ))}
-          </nav>
-          <p>{l('testOnly')}</p>
+          <DeskHead
+            title={l(section === 'provider' ? section : local ? 'services' : 'freelance')}
+            section={section === 'provider' ? section : local ? 'services' : 'freelance'}
+            pill={l('city') + ' · IST'}
+          >
+            {['services', 'freelance', 'projects'].includes(section) && (
+              <nav aria-label={l('workHistory')} className="workTabs">
+                {['services', 'freelance', ...(signed ? ['provider', 'inbox', 'dashboard'] : [])].map((k) => (
+                  <a key={k} href={'/' + k} aria-current={k === section ? 'page' : undefined}>
+                    {k === 'dashboard' ? i(k) : l(k)}
+                  </a>
+                ))}
+              </nav>
+            )}
+          </DeskHead>
+          <p className="hint">{l('testOnly')}</p>
         </>
       )}
       {error ? (
@@ -172,7 +177,10 @@ export function Commissions({
             current ? (
               <Workspace c={c} j={current} services={state.board.services} />
             ) : (
-              <p>{i('denied')}</p>
+              <div className="panel vacant">
+                <p>{i('denied')}</p>
+                <a href={local?'/services':'/freelance'}>{copy[lang][local?'services':'freelance']} →</a>
+              </div>
             )
           ) : (
             <>
@@ -188,7 +196,7 @@ export function Commissions({
                     {section === 'inbox' ? <MessagesSquare /> : <CalendarDays />}
                     {l('workHistory')}
                   </h2>
-                  {!activity.length && <p>{i('none')}</p>}
+                  {!activity.length && <p>{copy[lang].activityHint}</p>}
                   {activity.map((j) => {
                     const unread = j.bids.reduce((n, b) => n + b.unread, 0)
                     return (

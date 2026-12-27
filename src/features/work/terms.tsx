@@ -13,6 +13,9 @@ import {
 import { type Data, type Controls, type Client } from '../identity/client'
 import type { Locale } from '@/i18n'
 import { words } from './copy'
+import { homeCopy, type HomeKey } from '../home/copy'
+import { Blade } from '@/components/brand'
+import { plain, sample } from './card'
 export type Context = {
   lang: Locale
   l: ReturnType<typeof words>
@@ -98,7 +101,16 @@ export function Field({
     </label>
   )
 }
-export function TermsView({ d, c }: { d: Terms; c: Context }) {
+// The same order everywhere: what the job is, then the answers people look for first.
+const sections: [HomeKey, string[]][] = [
+  ['gWork', ['kind', 'title', 'duties', 'scope', 'seats', 'responsible', 'supervisor']],
+  ['gPay', ['pay', 'maxPay', 'unit', 'cycle', 'payDate', 'benefits']],
+  ['gTime', ['start', 'end', 'days', 'weeks', 'skip', 'break', 'lastDay']],
+  ['gPlace', ['area', 'workplace', 'remote', 'travel']],
+  ['gNeed', ['eligibility', 'experience', 'certificate', 'safety', 'probation']],
+  ['gRules', ['deadline', 'cutoff', 'cancellation', 'urgent']],
+]
+export function TermsView({ d, c, known: type = String(d.kind) }: { d: Terms; c: Context; known?: string }) {
   const { l, lang } = c
   function show(k: string) {
     const v = d[k]
@@ -106,38 +118,51 @@ export function TermsView({ d, c }: { d: Terms; c: Context }) {
     if (prices.includes(k)) return money(Number(v), lang)
     return ['area', 'kind', 'experience', 'urgent', 'unit', 'remote'].includes(k) ? l(String(v)) : String(v)
   }
+  const known = new Set(['kind', ...common, ...fields[type]])
+  const h = homeCopy(lang)
   return (
-    <dl className="jobGrid">
-      {['kind', ...common, ...fields[String(d.kind)]]
-        .filter((k) => d[k] !== undefined)
-        .map((k) => (
-          <div key={k}>
-            <dt>{l(k)}</dt>
-            <dd>{show(k)}</dd>
-          </div>
-        ))}
-      {d.kind === 'part-time' && (
-        <div>
-          <dt>{l('weekly')}</dt>
-          <dd>{Number((hours(d) * String(d.days).length).toFixed(2))}</dd>
-        </div>
-      )}
-      {d.kind === 'full-time' && (
-        <div>
-          <dt>{l('schedule')}</dt>
-          <dd>{l('weekday')}</dd>
-        </div>
-      )}
-    </dl>
+    <div className="termsView">
+      {sections.map(([name, keys]) => {
+        const rows = keys.filter((k) => known.has(k) && d[k] !== undefined && d[k] !== '')
+        return (
+          !!rows.length && (
+            <section key={name}>
+              <h3>{h(name)}</h3>
+              <dl>
+                {rows.map((k) => (
+                  <div key={k}>
+                    <dt>{l(k)}</dt>
+                    <dd>{show(k)}</dd>
+                  </div>
+                ))}
+                {name === 'gTime' && type === 'part-time' && (
+                  <div>
+                    <dt>{l('weekly')}</dt>
+                    <dd>{Number((hours(d) * String(d.days).length).toFixed(2))}</dd>
+                  </div>
+                )}
+                {name === 'gTime' && type === 'full-time' && (
+                  <div>
+                    <dt>{l('schedule')}</dt>
+                    <dd>{l('weekday')}</dd>
+                  </div>
+                )}
+              </dl>
+            </section>
+          )
+        )
+      })}
+    </div>
   )
 }
 export function Summary({ j, c }: { j: Listing; c: Context }) {
   const d = j.terms,
     { lang, l } = c
   return (
-    <div className="jobHead">
+    <div className={'jobHead kind-' + d.kind}>
       <div className="row">
-        <span className="pill">
+        <span className="jobKind">
+          <Blade />
           {l(String(d.kind))} · {l(String(d.area))}
         </span>
         <strong>
@@ -146,8 +171,9 @@ export function Summary({ j, c }: { j: Listing; c: Context }) {
         </strong>
       </div>
       <h3>{d.title}</h3>
-      <p>
-        {j.label} · {l('checked')} {date(j.valid, lang)} IST
+      <p className="jobBy">
+        {plain(j.label)}
+        {sample(j.label) && <i>{homeCopy(lang)('sample')}</i>}
       </p>
       <p>
         {date(new Date(instant(d.start)).toISOString(), lang)} IST · {l('remaining')} {j.remaining}

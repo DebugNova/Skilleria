@@ -201,6 +201,7 @@ export type Database = {
         Returns: Json
       }
       work_board_v1: { Args: Record<PropertyKey, never>; Returns: Json }
+      work_find_v1: { Args: { filters: Json }; Returns: Json }
       work_v1: { Args: { cmd: string; payload: Json }; Returns: Json }
     }
     Enums: {

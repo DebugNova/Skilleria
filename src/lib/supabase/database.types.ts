@@ -44,6 +44,7 @@ export type Database = { public: {
   Functions: {
     commission_board_v1: { Args: Record<PropertyKey,never>, Returns: unknown }
     work_board_v1: { Args: Record<PropertyKey,never>, Returns: unknown }
+    work_find_v1: { Args: { filters: { [key: string]: unknown } }, Returns: unknown }
     search_catalog: { Args: { q: string, area: string, kind: string, after_id: number | null }, Returns: unknown }
   }
   Enums: Record<never,never>

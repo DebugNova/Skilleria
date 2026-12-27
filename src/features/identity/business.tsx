@@ -97,9 +97,11 @@ export function Business({ c, id, invite }: { c: Controls; id?: string; invite: 
   const t = w.teams.find((x) => x.id === id)
   if (id && !t)
     return (
-      <p className="note" role="alert">
-        {l('denied')}
-      </p>
+      <section className="panel vacant">
+        <p role="alert">{l('denied')}</p>
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Discard private team state on navigation. */}
+        <a href="/business">{l('business')} →</a>
+      </section>
     )
   if (!t)
     return (
@@ -118,7 +120,7 @@ export function Business({ c, id, invite }: { c: Controls; id?: string; invite: 
         )}
         <section className="panel">
           <h2>{l('team')}</h2>
-          {w.teams.length === 0 && <p>{l('none')}</p>}
+          {w.teams.length === 0 && <p>{copy[lang].teamHint}</p>}
           {w.teams.map((x) => (
             <a className="entry" href={'/business/' + x.id} key={x.id}>
               {x.label} · {x.owner ? l('owner') : l('recruiter')} · {status(l, x.state)}
@@ -266,7 +268,7 @@ export function Admin(c: Controls) {
           {copy[lang].search}
           <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} />
         </label>
-        {!matches?.length && <p>{l('none')}</p>}
+        {!matches?.length && <p>{search ? copy[lang].noMatch : copy[lang].queueClear}</p>}
       </section>
       {matches?.map((t) => (
         <section className="panel" key={t.id}>
@@ -288,7 +290,7 @@ export function Admin(c: Controls) {
       ))}
       <section className="panel">
         <h2>{l('report')}</h2>
-        {!w.reports?.length && <p>{l('none')}</p>}
+        {!w.reports?.length && <p>{copy[lang].queueClear}</p>}
         {w.reports?.map((r) => (
           <div key={r.id} className="entry">
             <small>{r.team}</small>
@@ -304,7 +306,7 @@ export function Admin(c: Controls) {
       </section>
       <section className="panel">
         <h2>{l('audit')}</h2>
-        {!w.audit?.length && <p>{l('none')}</p>}
+        {!w.audit?.length && <p>{copy[lang].activityHint}</p>}
         {w.audit?.map((e, i) => (
           <div className="entry" key={i}>
             <strong>

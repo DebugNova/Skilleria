@@ -8,6 +8,21 @@ Requires Phases 1–5. Use [QA](../docs/qa.md), [release record](../docs/release
 
 ## Implementation checklist
 
+**27 December 2026 · Full redesign** — [D10, P21 and P22](../DECISIONS.md) replace the night globe revision below. The release gates are unchanged.
+
+- [x] Replace the whole visual system, the opening film, inner pages and account styling, and verify them in three browser engines and three languages locally.
+- [x] Move job search into the database with aliases, near-miss matching, paging and tests, and apply it to development.
+- [ ] Review Hindi and Assamese copy with native readers, and test the opening on physical Android and iPhone devices.
+
+**27 December 2026 · Night globe revision** — The founder requested a further redesign within Phase 6. [D09 and P20](../DECISIONS.md) replace the opening and navigation choices in the earlier follow-up.
+
+- [x] Verify search from the opening screen, the animated Earth-to-India journey, category and guide navigation, touch emulation, reduced motion and texture failure recovery locally. See the [session log](../STATUS.md) for results and remaining device checks.
+
+**27 December 2026 · Homepage follow-up.** [Homepage contract](../docs/experience.md) and [test log](../STATUS.md) cover the founder's redesign request within this candidate.
+
+- [x] Build an India-focused opening with an interactive globe, accessible motion controls and direct routes into the Guwahati pilot.
+- [x] Exercise the catalog jump, rotation, keyboard return to India, pause, replay, reduced motion, missing texture, three locales and phone and desktop layouts in local browsers. Physical device and language sign-off remain under Q6.1.
+
 Desktop handoff on 27 December 2026 verified the same application revision in OneDrive/Desktop/skilleria. See [status](../STATUS.md) for relocation checks. The release gates below are unchanged.
 
 **27 December 2026 · Candidate prepared, launch held.** [Results](../docs/phase-6-evidence.md) distinguish the work below from hosted, operator and live gates. The founders authorized starting this phase with the Phase 5 partner exceptions still open.

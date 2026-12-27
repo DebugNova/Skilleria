@@ -94,7 +94,8 @@ async function check(engine,executablePath){
   }finally{await browser.close()}
 }
 try{
-  await check(chromium,process.env.CHROME_BIN)
-  await check(webkit,process.env.WEBKIT_BIN)
-  await check(firefox, process.env.FIREFOX_BIN)
+  // Optional engine names, e.g. node tests/browser.mjs webkit
+  const chosen=process.argv.slice(2)
+  for(const [engine,path] of [[chromium,process.env.CHROME_BIN],[webkit,process.env.WEBKIT_BIN],[firefox,process.env.FIREFOX_BIN]])
+    if(!chosen.length||chosen.includes(engine.name()))await check(engine,path)
 }finally{await local.close();await preview.close()}

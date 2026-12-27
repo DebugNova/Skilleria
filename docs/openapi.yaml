@@ -151,6 +151,39 @@ paths:
                     terms: {$ref: '#/components/schemas/WorkTerms'}
                     remaining: {type: integer, minimum: 1}
                     version: {type: integer}
+  /rest/v1/rpc/work_find_v1:
+    post:
+      servers: [{url: 'https://{project}.supabase.co', variables: {project: {default: development}}}]
+      summary: Search approved Guwahati development vacancies
+      security: [{publishable: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [filters]
+              properties:
+                filters:
+                  type: object
+                  properties:
+                    q: {type: string, maxLength: 80}
+                    kind: {type: string}
+                    area: {type: string}
+                    day: {type: string, format: date}
+                    unit: {type: string}
+                    experience: {type: string}
+                    remote: {type: string}
+                    duration: {type: string, enum: [short, long]}
+                    ids: {type: array, maxItems: 200, items: {type: string, format: uuid}}
+                    sort: {type: string, enum: [new, soon], default: new}
+                    limit: {type: integer, minimum: 1, maximum: 48, default: 12}
+                    offset: {type: integer, minimum: 0, maximum: 5000, default: 0}
+      responses:
+        '200':
+          description: The same listing shape as work_board_v1 in items, with the total and the next offset or null
+        '400':
+          description: INVALID for filters outside these limits
   /rest/v1/rpc/work_v1:
     post:
       servers: [{url: 'https://{project}.supabase.co', variables: {project: {default: development}}}]

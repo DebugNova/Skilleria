@@ -1,41 +1,89 @@
 import { useState } from 'react'
-import { kinds, matches, localTime, instant, type Listing, type Search } from '@/domain/work'
+import { kinds, localTime, instant, searchFrom, type Found, type Listing, type Search } from '@/domain/work'
+import { JobRow, day, hour, pay, plain, sample } from './card'
+import { copy } from '@/i18n'
+import { Blade } from '@/components/brand'
+import { Silk } from '@/components/silk'
+import { homeCopy } from '../home/copy'
 import { date } from '@/domain/catalog'
 import { Action, Editor, Field, Summary, TermsView, keyOf, values, type Context } from './terms'
 import { RecordCard, Timeline } from './application'
 /* eslint-disable @next/next/no-html-link-for-pages -- Full navigations discard private views. */
 import { Documents } from '../identity/passport'
-import { BriefcaseBusiness, BookOpen, UsersRound, MapPin } from 'lucide-react'
+import { ArrowLeft, BriefcaseBusiness, BookOpen, UsersRound } from 'lucide-react'
 
-function Vacancy({ j, c, detail }: { j: Listing; c: Context; detail: boolean }) {
+function Vacancy({ j, c }: { j: Listing; c: Context }) {
   const { l, w, account, lang, send } = c
   const data = keyOf(j)
   const applied = w.apps.some((a) => a.job === j.id)
   const owned = w.jobs.some((a) => a.id === j.id)
   const url = '/work/' + j.id
+  const h = homeCopy(lang),
+    d = j.terms,
+    t = copy[lang]
   return (
-    <article className="panel">
-      <Summary j={j} c={c} />
-      <p>
-        {l('posted')} · {date(j.posted, lang)} IST
-      </p>
-      <p>
-        <MapPin size={16} /> {l('match')} · {l(String(j.terms.area))} · {l(String(j.terms.experience))} ·{' '}
-        {l(String(j.terms.kind))}
-      </p>
-      {account && <Action c={c} cmd={w.saved.includes(j.id) ? 'unfavourite' : 'favourite'} data={data} />}
-      {!detail ? (
-        <a className="btn" href={url}>
-          {l('terms')} →
+    <article className={'vacancy kind-' + d.kind}>
+      <header>
+        <Silk scene="strip" dye={d.kind as 'gig'} />
+        <a href="/work">
+          <ArrowLeft size={18} /> {t.moreJobs}
         </a>
-      ) : (
-        <>
-          <TermsView d={j.terms} c={c} />
-          <p>{l('reserveInfo')}</p>
-          <p>{l('safeBody')}</p>
+        <p className="jobKind">
+          <Blade />
+          {l(String(d.kind))}
+          {d.urgent === 'yes' && <em>{h('urgent')}</em>}
+        </p>
+        <h1>{d.title}</h1>
+        <p className="jobBy">
+          {plain(j.label)}
+          {sample(j.label) && <i>{h('sample')}</i>}
+        </p>
+      </header>
+      <div className="vacancyBody">
+        <div>
+          <TermsView d={{ ...d, title: '', kind: '', urgent: '' }} known={String(d.kind)} c={c} />
+          <p className="hint">
+            {l('posted')} {date(j.posted, lang)} IST · {l('checked')} {date(j.valid, lang)}
+          </p>
+          <p className="hint">{l('reserveInfo')}</p>
+          {account && (
+            <details>
+              <summary>{l('reportWork')}</summary>
+              <Action c={c} cmd="reportWork" data={data} reason />
+            </details>
+          )}
+        </div>
+        <div className="offer">
+          <p className="jobPay">
+            <b>{pay(d, lang)}</b>/ {l(String(d.unit))}
+          </p>
+          <dl>
+            <div>
+              <dt>{h('starts')}</dt>
+              <dd>
+                {day(d.start, lang)}, {hour(d.start, lang)}
+              </dd>
+            </div>
+            <div>
+              <dt>{t.locality}</dt>
+              <dd>{l(String(d.area))}</dd>
+            </div>
+            <div>
+              <dt>{h('by')}</dt>
+              <dd>
+                {day(d.deadline, lang)}, {hour(d.deadline, lang)}
+              </dd>
+            </div>
+            <div>
+              <dt>{l('seats')}</dt>
+              <dd>
+                {j.remaining} {h(j.remaining === 1 ? 'one' : 'left')}
+              </dd>
+            </div>
+          </dl>
           {!account ? (
             <a className="btn" href={'/login?next=' + url}>
-              {l('sign')} · {l('apply')}
+              {l('apply')}
             </a>
           ) : (
             <>
@@ -94,29 +142,37 @@ function Vacancy({ j, c, detail }: { j: Listing; c: Context; detail: boolean }) 
                   <button className="btn">{l('apply')}</button>
                 </form>
               )}
-              <details>
-                <summary>{l('reportWork')}</summary>
-                <Action c={c} cmd="reportWork" data={data} reason />
-              </details>
             </>
           )}
-        </>
-      )}
+          {account && <Action c={c} cmd={w.saved.includes(j.id) ? 'unfavourite' : 'favourite'} data={data} />}
+          <p className="hint">{l('safeBody')}</p>
+          {sample(j.label) && <p className="hint">{h('sampleNote')}</p>}
+        </div>
+      </div>
     </article>
   )
 }
-export function Board({ c, board, path }: { c: Context; board: Listing[]; path: string }) {
-  const { l, w, account } = c
-  const [f] = useState<Search>(() =>
-    Object.fromEntries(
-      [...new URLSearchParams(location.search)].filter(
-        ([k, v]) => ['q', 'kind', 'area', 'day', 'remote', 'experience', 'duration', 'unit'].includes(k) && v,
-      ),
-    ),
-  )
+export function Board({
+  c,
+  board,
+  path,
+  more,
+}: {
+  c: Context
+  board: Found
+  path: string
+  more: () => void
+}) {
+  const { l, w, account, lang } = c
+  const [f] = useState<Search>(() => searchFrom(location.search))
   const id = path.split('/')[1],
     saved = path === 'saved'
-  const jobs = board.filter((j) => (id ? j.id === id : saved ? w.saved.includes(j.id) : matches(j.terms, f)))
+  const jobs = board.items
+  const link = (kind: string) => {
+    const q: Search = { ...f, kind }
+    if (kind === 'all') delete q.kind
+    return '/work' + (Object.keys(q).length ? '?' + new URLSearchParams(q) : '')
+  }
   return (
     <>
       {saved ? (
@@ -134,57 +190,97 @@ export function Board({ c, board, path }: { c: Context; board: Listing[]; path: 
             </div>
           ))}
         </section>
-      ) : id ? (
-        <a href="/work">← {l('work')}</a>
-      ) : (
-        <section className="panel">
-          <form action="/work">
-            <div className="jobGrid">
-              {['q', 'area'].map((k) => (
-                <Field k={k} c={c} key={k} v={f[k]} filter />
-              ))}
-              <label>
-                {l('kind')}
-                <select name="kind" defaultValue={f.kind ?? 'all'}>
-                  {['all', 'week', ...kinds].map((k) => (
-                    <option key={k} value={k}>
-                      {l(k)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-            <details open={!!(f.unit || f.experience || f.day || f.duration || f.remote)}>
-              <summary>{l('filter')}</summary>
-              <div className="jobGrid">
-                {['unit', 'experience', 'day', 'duration', 'remote'].map((k) => (
+      ) : id ? null : (
+        <>
+          <section className="panel finder">
+            <form action="/work">
+              <div className="filterRow">
+                {['q', 'area'].map((k) => (
                   <Field k={k} c={c} key={k} v={f[k]} filter />
                 ))}
+                <label>
+                  {l('kind')}
+                  <select name="kind" defaultValue={f.kind ?? 'all'}>
+                    {['all', 'week', ...kinds].map((k) => (
+                      <option key={k} value={k}>
+                        {l(k)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button className="btn">{l('search')}</button>
               </div>
-            </details>
+              <details open={!!(f.unit || f.experience || f.day || f.duration || f.remote)}>
+                <summary>{l('filter')}</summary>
+                <div className="jobGrid">
+                  {['unit', 'experience', 'day', 'duration', 'remote'].map((k) => (
+                    <Field k={k} c={c} key={k} v={f[k]} filter />
+                  ))}
+                </div>
+              </details>
+            </form>
+          </section>
+          <nav className="kindTabs" aria-label={l('kind')}>
+            {['all', 'week', ...kinds].map((k) => (
+              <a
+                key={k}
+                className={'kind-' + k}
+                href={link(k)}
+                aria-current={(f.kind ?? 'all') === k ? 'page' : undefined}
+              >
+                {k !== 'all' && k !== 'week' && <Blade />}
+                {l(k)}
+              </a>
+            ))}
+          </nav>
+          <div className="found">
+            <h2 aria-live="polite">
+              {board.total} {l('openings')}
+            </h2>
             <div className="row">
-              <button className="btn">{l('search')}</button>
-              <a href="/work">{l('clear')}</a>
+              {Object.keys(f).length > 0 && <a href="/work">{l('clear')}</a>}
+              {account ? (
+                <Action data={{ filter: f }} cmd="saveSearch" c={c} />
+              ) : (
+                <a href={'/login?next=' + encodeURIComponent('/work?' + new URLSearchParams(f))}>
+                  {l('sign')} · {l('saveSearch')}
+                </a>
+              )}
             </div>
-          </form>
-          {account ? (
-            <Action data={{ filter: f }} cmd="saveSearch" c={c} />
-          ) : (
-            <a href={'/login?next=' + encodeURIComponent('/work?' + new URLSearchParams(f))}>
-              {l('sign')} · {l('saveSearch')}
-            </a>
-          )}
-        </section>
+          </div>
+        </>
       )}
       {!jobs.length && (
-        <div className="panel" role="status">
-          <h2>{l(id ? 'unavailable' : saved || Object.keys(f).length ? 'noMatch' : 'empty')}</h2>
-          <p>{l(!id && !saved && !Object.keys(f).length ? 'emptyBody' : 'widen')}</p>
+        <div className="panel vacant" role="status">
+          {id && <h1>{l('unavailable')}</h1>}
+          <h2 hidden={!!id}>
+            {l(saved ? 'savedTitle' : Object.keys(f).length ? 'noMatch' : 'empty')}
+          </h2>
+          <p>{l(saved ? 'saveHint' : !id && !Object.keys(f).length ? 'emptyBody' : 'widen')}</p>
+          {saved || id ? <a href="/work">{l('work')} →</a> : <a href="/careers">{l('passport')} →</a>}
         </div>
       )}
-      {jobs.map((j) => (
-        <Vacancy c={c} key={j.id} j={j} detail={!!id} />
-      ))}
+      {id ? (
+        jobs.map((j) => <Vacancy c={c} key={j.id} j={j} />)
+      ) : (
+        <>
+          {!!jobs.length && (
+            <ul className="jobs">
+              {jobs.map((j) => (
+                <JobRow key={j.id} job={j} lang={lang} />
+              ))}
+            </ul>
+          )}
+          {board.next !== null && !saved && jobs.length < 48 && (
+            <button className="btn more" onClick={more}>
+              {l('more')}
+            </button>
+          )}
+          {jobs.some((j) => sample(j.label)) && (
+            <p className="sampleNote">{homeCopy(lang)('sampleNote')}</p>
+          )}
+        </>
+      )}
     </>
   )
 }
@@ -230,7 +326,7 @@ export function Careers({ c }: { c: Context }) {
       </section>
       <section className="panel">
         <h2>{l('proof')}</h2>
-        {!w.records.length && <p>{account.l('none')}</p>}
+        {!w.records.length && <p>{l('proofBody')}</p>}
         {w.records.map((r) => (
           <div key={r.id}>
             <RecordCard r={r} c={c} />
@@ -329,7 +425,7 @@ export function Hiring({ c, admin }: { c: Context; admin: boolean }) {
               <BriefcaseBusiness />
               {account.l('business')}
             </h2>
-            <p>{l('reserveInfo')}</p>
+            <p>{l(ready ? 'hireBody' : 'hireIntro')}</p>
             <a href="/business">{account.l('business')} →</a>
             {ready && <Editor c={c} />}
           </section>

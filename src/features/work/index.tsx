@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { type Client, type Controls, type Data } from '../identity/client'
 import { translate } from '../identity/copy'
+import { DeskHead } from '../identity/shell'
 import { copy, type Locale } from '@/i18n'
-import { routes, type Listing, type Workspace } from '@/domain/work'
+import { routes, searchFrom, type Found, type Workspace } from '@/domain/work'
 import { words } from './copy'
 import { type Context } from './terms'
 import { Application } from './application'
@@ -32,7 +33,8 @@ export function Work({
     i = translate(lang),
     section = path.split('/')[0],
     admin = section === 'admin'
-  const [state, setState] = useState<{ w: Workspace; board: Listing[]; now: number }>()
+  const [state, setState] = useState<{ w: Workspace; board: Found; now: number }>()
+  const [limit, setLimit] = useState(12)
   const [notice, setNotice] = useState(''),
     [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -43,17 +45,26 @@ export function Work({
   const refresh = useCallback(async () => {
     const n = ++seq.current
     const w = user ? await rpc(client, 'load') : empty
-    let board: Listing[] = []
+    let board: Found = { items: [], total: 0, next: null }
     if (['work', 'saved'].includes(section)) {
-      const r = await client.rpc('work_board_v1').abortSignal(AbortSignal.timeout(10000))
+      const r = await client
+        .rpc('work_find_v1', {
+          filters:
+            section === 'saved'
+              ? { ids: w.saved.slice(0, 200), limit: 48 }
+              : path.includes('/')
+                ? { ids: [path.split('/')[1]] }
+                : { ...searchFrom(location.search), limit },
+        })
+        .abortSignal(AbortSignal.timeout(10000))
       if (r.error) throw Error('NETWORK')
-      board = r.data as unknown as Listing[]
+      board = r.data as unknown as Found
     }
     if (n === seq.current) {
       setState({ w, board, now: Date.now() })
       if (!writing.current) setError((current) => (current === 'NETWORK' ? '' : current))
     }
-  }, [client, section, user])
+  }, [client, section, user, path, limit])
   useEffect(() => {
     let active = true
     function sync() {
@@ -126,19 +137,23 @@ export function Work({
     <div className="workDesk">
       {!admin && (
         <>
-          <div className="row">
-            <h1>{destination(section)}</h1>
-            {account && <span className="pill">{i(account.w.account.active_role)}</span>}
-          </div>
-          {account && (
-            <nav className="workTabs" aria-label={l('applications')}>
-              {routes.map((k) => (
-                <a key={k} href={'/' + k} aria-current={k === section ? 'page' : undefined}>
-                  {destination(k)}
-                </a>
-              ))}
-              <a href="/dashboard">{i('dashboard')}</a>
-            </nav>
+          {!path.includes('/') && (
+            <DeskHead
+              title={section === 'work' ? copy[lang].work : destination(section)}
+              section={section}
+              pill={account && i(account.w.account.active_role)}
+            >
+              {account && section === 'work' && (
+                <nav className="workTabs" aria-label={l('applications')}>
+                  {routes.filter((k) => k !== 'work').map((k) => (
+                    <a key={k} href={'/' + k}>
+                      {destination(k)}
+                    </a>
+                  ))}
+                  <a href="/dashboard">{i('dashboard')}</a>
+                </nav>
+              )}
+            </DeskHead>
           )}
         </>
       )}
@@ -154,12 +169,16 @@ export function Work({
       ) : null}
       {state && (
         <fieldset disabled={busy}>
-          {['work', 'saved'].includes(section) && <Board c={c} board={state.board} path={path} />}
+          {['work', 'saved'].includes(section) && <Board c={c} board={state.board} path={path} more={() => setLimit(48)} />}
           {section === 'careers' && <Careers c={c} />}
           {(section === 'hire' || admin) && <Hiring c={c} admin={admin} />}
           {showApps &&
             (!apps.length ? (
-              <div className="panel">{i('none')}</div>
+              <div className="panel vacant">
+                <h2>{copy[lang].nothing}</h2>
+                <p>{copy[lang][section==='hire'?'hireHint':section==='schedule'?'scheduleHint':section==='inbox'?'inboxHint':'applyHint']}</p>
+                {section==='hire'?<a href="/business">{i('business')} →</a>:<a href="/work">{copy[lang].browse} →</a>}
+              </div>
             ) : (
               apps.map((a) => <Application key={a.id} a={a} c={c} />)
             ))}
