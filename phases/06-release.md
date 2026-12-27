@@ -8,6 +8,13 @@ Requires Phases 1–5. Use [QA](../docs/qa.md), [release record](../docs/release
 
 ## Implementation checklist
 
+**27 December 2026 · Candidate prepared, launch held.** [Results](../docs/phase-6-evidence.md) distinguish the work below from hosted, operator and live gates. The founders authorized starting this phase with the Phase 5 partner exceptions still open.
+
+- [x] Reconcile the [blueprint register](../docs/product.md) with development routes, tests and gaps.
+- [x] Check development journeys, localized public notices, navigation, preview exclusions, metadata, lab performance, limited roles and concurrent requests.
+- [x] Restore a disposable snapshot, verify a protected document and ledger, contain commerce, rehearse maintenance and deliver an in-app urgent alert.
+- [x] Prepare [release controls](../docs/release.md), per-category readiness, operating thresholds, private cohort calculations and follow-up responsibilities. Named owners and review dates await founder decisions.
+
 ### 1. Finish the whole website
 
 - [ ] Reconcile every row of [product coverage](../docs/product.md) against routes and tests. Remove dead controls, sample counts, development fixtures and unfinished copy. Confirm all six journeys in a production-like environment.
@@ -25,7 +32,7 @@ Requires Phases 1–5. Use [QA](../docs/qa.md), [release record](../docs/release
 
 ### 3. Prepare the app decision
 
-- [ ] Deliver versioned contracts, mobile-safe session requirements, deep-link map, event definitions, upload rules and supported error states. Exercise them from a second test client.
+- [x] Deliver versioned contracts, mobile-safe session requirements, deep-link map, event definitions, upload rules and supported error states. Exercise them from a [second test client](../docs/app-handoff.md).
 - [ ] Collect mobile abandonment, repeat usage, slow-network and notification evidence. Produce a decision note around month six covering demand, device priorities, budget and migration risks.
 
 ### 4. Demonstrate it
@@ -35,7 +42,7 @@ Follow a new worker from a public job link to a genuine outcome without revealin
 ## Exit gate
 
 - [ ] Pass group **Q6** and the shared checks in the [acceptance suite](../docs/qa.md). Rerun earlier tests affected by these changes.
-- [ ] Finish the release record. Report engineering readiness, authorized production deployment and open categories separately. Do not mark the phase fully live if a required capability, domain, approval or real environment check is missing. Subsequent review dates and the native app decision remain owned follow-ups.
-- [ ] Update [STATUS.md](../STATUS.md) with evidence and [DECISIONS.md](../DECISIONS.md) with any change. Report remaining risks.
+- [x] Finish the release record. Report engineering readiness, authorized production deployment and open categories separately. Decision recorded as hold. Subsequent review dates and the native app decision remain owned follow-ups.
+- [x] Update [STATUS.md](../STATUS.md) with evidence and [DECISIONS.md](../DECISIONS.md) with any change. Report remaining risks.
 
 Then follow [the operating review](../docs/pilot.md). No seventh website phase is needed.

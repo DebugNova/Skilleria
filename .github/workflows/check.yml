@@ -1,4 +1,4 @@
-name: Foundation, identity, work, services, commerce and trust
+name: Website and release checks
 on: [push, pull_request]
 permissions:
   contents: read
@@ -15,5 +15,5 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: node node_modules/playwright-core/cli.js install chromium webkit
+      - run: node node_modules/playwright-core/cli.js install chromium webkit firefox
       - run: npm run check

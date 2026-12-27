@@ -1,4 +1,4 @@
-import { chromium, webkit } from 'playwright-core'
+import { chromium, firefox, webkit } from 'playwright-core'
 import { randomUUID } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { fixture, inspect } from './browser-actors.mjs'
@@ -160,6 +160,7 @@ async function exercise(engine, executablePath) {
 try {
   await exercise(chromium, process.env.CHROME_BIN)
   await exercise(webkit, process.env.WEBKIT_BIN)
+  await exercise(firefox, process.env.FIREFOX_BIN)
 } finally {
   await db.close()
   await local.close()

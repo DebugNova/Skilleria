@@ -4,6 +4,9 @@ export async function serve(mode='local'){
   const env={...process.env,APP_ENV:mode,NEXT_PUBLIC_SUPABASE_URL:'',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'',SITE_ORIGIN:'https://example.org',NEXT_TELEMETRY_DISABLED:'1'}
   delete env.SUPABASE_ACCESS_TOKEN
   delete env.Q2_TEMP
+  delete env.Q3_TEMP
+  delete env.SUPABASE_SECRET_KEY
+  env.MAINTENANCE=mode==='maintenance'?'1':'0'
   delete env.Q4_TEMP
   delete env.Q5_TEMP
   if(mode==='identity'){

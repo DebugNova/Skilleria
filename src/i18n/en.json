@@ -57,13 +57,13 @@
   "book": "Book a local service",
   "remote": "Hire a freelancer",
   "passport": "Skill Passport",
-  "servicesInfo": "Search for nearby help with repairs, installations and more.",
+  "servicesInfo": "Explore local cleaning and home organising services.",
   "remoteInfo": "Explore remote projects by skill and scope.",
   "passInfo": "Build a private profile and choose what to share.",
   "passBody": "Add your skills, experience and availability. Preview what others will see and revoke links at any time.",
   "preview": "Preview only",
-  "hireBody": "Verify a test business, post shifts or long-term roles, and manage applicants with your team.",
-  "helpBody": "Choose a role and area. In development, open a listing to apply free. Never send a deposit.",
+  "hireBody": "Plan your vacancy with clear pay, hours, location and a payment date.",
+  "helpBody": "Choose a type of work and an area. If there are no matches, clear the filters or try a nearby area.",
   "safeBody": "Searching and applying for work are free. Never pay a deposit to get a job. Check the hours, pay and payment date before accepting work.",
   "free": "Free to search and apply",
   "terms": "Terms",
@@ -81,5 +81,8 @@
   "ganeshguri": "Ganeshguri",
   "gs-road": "GS Road",
   "paltan-bazar": "Paltan Bazar",
-  "account": "My account"
+  "account": "My account",
+  "closed": "Public registration, hiring, bookings, payments and support requests are closed. Never send a deposit to get work.",
+  "privacyNote": "Your language choice is saved in this browser. Search terms appear in the web address. Keep contact and identity details out of searches. The full privacy policy is pending review.",
+  "termsNote": "You can browse without an account. Work is never guaranteed. Terms for participation are under review."
 }

@@ -1,7 +1,8 @@
 openapi: 3.1.0
 info:
   title: Skilleria catalog, identity, hiring, services, freelance, commerce and trust
-  version: 1.4.0
+  version: 1.5.0
+  description: See app-handoff.md for session, retry, link and upload rules. The website can return maintenance 503 while independent development RPCs remain reachable.
 paths:
   /api/health:
     get:
@@ -59,7 +60,11 @@ paths:
             application/json:
               example: {code: INVALID_FILTERS}
         '503':
-          description: Catalog not configured or temporarily unreachable
+          description: Catalog not configured, temporarily unreachable or in maintenance
+          headers:
+            Retry-After:
+              description: During maintenance wait this many seconds before retrying
+              schema: {type: integer, minimum: 1}
           content:
             application/json:
               examples:

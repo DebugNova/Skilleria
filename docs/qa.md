@@ -51,8 +51,10 @@ The local fixture equivalents for Q5.1 and Q5.3 passed. Only an approved partner
 
 ## Q6 · Production
 
+See [candidate evidence](phase-6-evidence.md) for the local and hosted development portions of each check. Full release remains blocked. Browser emulation and local backup restoration cannot clear the device or live environment gates.
+
 - [ ] Q6.1 Run Q1–Q5 together on a clean preview with synthetic data. Verify translated content, real devices and every navigation path. Check public metadata and private page exclusions.
-- [ ] Q6.2 Run a controlled load test in development at expected pilot concurrency and higher bursts. Confirm no overselling or lost confirmations. Record latency and error thresholds before the run.
+- [x] Q6.2 Run a controlled load test in development at expected pilot concurrency and higher bursts. Confirm no overselling or lost confirmations. Record latency and error thresholds before the run. Local test envelope of 8 and 24 clients, pending actual field sizing.
 - [ ] Q6.3 Rehearse fresh restore including protected files, migration recovery, app rollback, alert delivery and disabling a faulty payment path. Record measured recovery.
 - [ ] Q6.4 Execute approved live smoke checks and validate domain, auth, redaction, data isolation and provider configuration. Keep reference IDs private. Verify reporting against a known cohort.
 - [ ] Q6.5 Demonstrate a second client using the same versioned contracts. Deliver release sign-off, unresolved risks, operator roster and the app decision date.

@@ -1,4 +1,4 @@
-import { chromium, webkit } from 'playwright-core'
+import { chromium, firefox, webkit } from 'playwright-core'
 import { randomUUID } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { freshDatabase } from '../scripts/database.mjs'
@@ -9,7 +9,7 @@ async function exercise(engine, executablePath) {
   const db = await freshDatabase()
   const browser = await engine.launch({ executablePath })
   const errors = []
-  async function actor() {
+  async function actor(guest = false) {
     const ctx = await browser.newContext({ reducedMotion: 'reduce' })
     const a = await fixture(ctx, db)
     const p = await ctx.newPage()
@@ -19,6 +19,7 @@ async function exercise(engine, executablePath) {
       `insert into identity_private.accounts(id,eligible,profile) values ($1,true,'{"certifications":"Fitting"}')`,
       [a.id],
     )
+    if (guest) return { ...a, p }
     await p.goto(local.url + '/login')
     await p.locator('[name=email]').fill(a.email)
     await p.locator('[name=password]').fill(randomUUID())
@@ -28,7 +29,7 @@ async function exercise(engine, executablePath) {
   }
   try {
     const owner = await actor(),
-      worker = await actor(),
+      worker = await actor(true),
       staff = await actor(),
       p = owner.p,
       b = worker.p,
@@ -125,10 +126,29 @@ async function exercise(engine, executablePath) {
       await click(p, 'Submit for review')
       await text(p, 'Under review').waitFor()
       await open(r, '/admin')
-      const decision = r.locator('.workDesk:not(.commissions) form').first()
+      // Other admin panels can finish loading above the queue while the reviewer types.
+      const decision = r.locator('.workDesk:not(.commissions) section.panel')
+        .filter({ hasText: title }).locator('form').filter({ hasText: 'Approve and open' })
       await decision.locator('[name=note]').fill('Test terms checked')
-      await click(decision, 'Approve and open')
+      const [approval] = await Promise.all([
+        r.waitForResponse(response => response.url().endsWith('/rpc/work_v1') &&
+          response.request().method() === 'POST' && response.request().postDataJSON().cmd === 'approve'),
+        decision.getByRole('button', { name: 'Approve and open', exact: true }).press('Enter'),
+      ])
+      assert.equal(approval.status(), 200)
       await saved(r)
+      if (kind === 'gig') {
+        await open(b, '/work')
+        await b.locator('article a.btn').first().click()
+        const link = b.url()
+        await b.locator('article a[href^="/login?next="]').click()
+        await b.locator('[name=email]').fill(worker.email)
+        assert.equal(new URL(b.url()).searchParams.get('next'), new URL(link).pathname)
+        await b.locator('[name=password]').fill(randomUUID())
+        await click(b, 'Sign in')
+        await b.waitForURL(link)
+        await text(b, 'Apply free').waitFor()
+      }
       await open(b, '/work')
       await fit(b)
       const card = b.locator('article').filter({ hasText: title })
@@ -190,6 +210,7 @@ async function exercise(engine, executablePath) {
 try {
   await exercise(chromium, process.env.CHROME_BIN)
   await exercise(webkit, process.env.WEBKIT_BIN)
+  await exercise(firefox, process.env.FIREFOX_BIN)
 } finally {
   await local.close()
 }

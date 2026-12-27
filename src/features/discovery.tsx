@@ -24,7 +24,8 @@ export async function Discovery({page,lang,query}:{page:DiscoveryPage,lang:Local
   const devBoard=home&&process.env.APP_ENV==='development'&&query?publicClient():null
   const openings=devBoard?await devBoard.rpc('work_board_v1').abortSignal(AbortSignal.timeout(4500)):null
   const jobs=(openings?.data as Listing[]|null)?.filter(j=>matches(j.terms,{q:filters.q,area:filters.area,kind:filters.kind})).slice(0,6)
-  const result=openings?.error?'unreachable':query?await readCatalog(query):'invalid'
+  const read=openings?.error?'unreachable':query?await readCatalog(query):'invalid'
+  const result=read==='configuration'&&process.env.APP_ENV==='production'?'unreachable':read
   const choices=typeof result==='string'?areas:areas.filter(a=>result.areas.includes(a))
   const selected=!!(filters.q||filters.area||filters.after_id||(work&&filters.kind!=='all'))
   const url=(kind:string,cursor?:number)=>{

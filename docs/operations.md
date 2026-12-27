@@ -73,3 +73,19 @@ Start on /admin. Check urgent, overdue and unassigned cases, pending approvals, 
 - Delivery is in-app only. The transactional outbox stores message kinds, with one entry per event and recipient. A failed read can retry on the next verified load. Users control optional notices in Settings. No email or SMS is sent.
 
 Partner onboarding, accepted commercial terms, response coverage, retention, support ownership, external messaging and India-specific policy review remain open.
+
+## Phase 6 watch plan
+
+These are proposed thresholds for a restricted pilot. Before deployment assign a primary, an independent backup, an approved alert route and response coverage. Exercise delivery and acknowledgement with synthetic data. The current in-app alert test cannot verify an unattended or external route.
+
+| Signal | Proposed trigger | First action |
+|---|---|---|
+| Privacy or safety | Any suspected cross-account access or urgent report | Incident or safety lead contains affected actions immediately. Preserve minimal evidence. Escalate to backup if unacknowledged in five minutes. |
+| Money | Any unmatched event, duplicate effect, missing settlement or one-paise difference | Finance lead holds the affected flow and checks statements before retry. |
+| Availability | Two consecutive failed readiness probes, or over 1% unexpected errors in five minutes with at least 100 requests | Engineering checks the last release and dependencies. Use maintenance for unsafe writes. |
+| Auth and notifications | Two failed test deliveries or oldest pending notice over five minutes | Check the sender and queue. Pause new intake if participants miss critical updates. |
+| Inventory | Confirmed seats below demand two hours before start | Field lead checks terms and approved reserves. Never auto-confirm a replacement. |
+| Cases | Urgent unassigned at once, ordinary unassigned after one hour or open beyond 24 hours | Notify duty lead, then backup. Restrict intake if coverage lapses. |
+| Cost | 75% and 90% of any approved cap, or any unapproved recurring charge | Both founders review usage and stop optional spend. Never transfer between envelopes. |
+
+Log only time, environment, service, route template, status family, latency and opaque correlation ID. Exclude payloads, raw paths, queries, fragments, cookies, authorization, actor IDs, files and provider references. Disable or redact upstream request logs before registration. Test log access and retention with an independent reviewer. Daily, compare the staffed case queue, unfilled work, cancellations, late wages, delivery failures and ledger exceptions with [pilot reports](pilot.md). Keep expected capacity conflicts separate from infrastructure failures. No scheduled monitoring, external pager or production metrics store was activated.

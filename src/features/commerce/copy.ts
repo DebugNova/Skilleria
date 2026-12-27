@@ -3,6 +3,11 @@ const copy: Record<string, [string, string, string]> = {
   billing: ['Billing', 'बिलिंग', 'বিল'],
   contact: ['Support & reviews', 'सहायता और समीक्षाएँ', 'সহায় আৰু পৰ্যালোচনা'],
   urgent: ['Urgent', 'तत्काल', 'জৰুৰী'],
+  emergency: [
+    'In immediate danger? Move to safety if you can and call 112 in India.',
+    'तत्काल खतरा है? हो सके तो सुरक्षित जगह जाएँ और भारत में 112 पर कॉल करें।',
+    'বিপদত পৰিছে নেকি? পাৰিলে নিৰাপদ ঠাইলৈ যাওক আৰু ভাৰতত ১১২ লৈ ফোন কৰক।',
+  ],
   danger: [
     'In immediate danger? Move to safety if you can and call 112 in India. This test inbox is unstaffed.',
     'तत्काल खतरा है? हो सके तो सुरक्षित जगह जाएँ और भारत में 112 पर कॉल करें। इस परीक्षण इनबॉक्स की निगरानी नहीं होती।',

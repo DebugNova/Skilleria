@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {chromium,webkit} from 'playwright-core'
+import {chromium, firefox, webkit} from 'playwright-core'
 import {serve} from './server.mjs'
 import {createRequire} from 'node:module'
 const axePath=createRequire(import.meta.url).resolve('axe-core/axe.min.js')
@@ -96,4 +96,5 @@ async function check(engine,executablePath){
 try{
   await check(chromium,process.env.CHROME_BIN)
   await check(webkit,process.env.WEBKIT_BIN)
+  await check(firefox, process.env.FIREFOX_BIN)
 }finally{await local.close();await preview.close()}

@@ -51,3 +51,35 @@ All categories support cancellations, issues and appropriate evidence. A success
 ## Scope boundary
 
 Skilleria Work covers employment. Skilleria Services covers local bookings. Skilleria Careers holds the professional record. Freelance has its own workflow. These share identity and support. Native apps, proprietary wallets, an AI ranking engine, nationwide operations and a social feed are outside this website release. A new requested feature gets a phase, owner, measurable outcome, cost check and test before implementation.
+
+## Phase 6 route and evidence audit · 27 December 2026
+
+The traceability table above is the project source for this audit. The original PDF is absent from the checkout. [Q6 results](phase-6-evidence.md) describe development exercises. All six categories are closed in the [release record](release.md). Test filenames below are under tests/.
+
+| Journey and actor | Development route and test | Remaining launch boundary |
+|---|---|---|
+| Guest | /, /work, /services, /freelance and /login with return to job. browser.mjs, work-browser.mjs, integration.test.mjs | Empty public catalog. No publication or public sign-in. |
+| Worker, gig | /work/{uuid}, /applications, /schedule, /passport and /contact. work-browser.mjs, work.mjs and identity.mjs | Evidence follows confirmation. Direct wage disputes need staff. |
+| Part-time worker | /work, /hire, /schedule. work.mjs and work-browser.mjs verify recurring hours and an exception | Review real schedules and wage cycle. |
+| Professional, full-time | /careers, /passport, /applications. work.mjs and work-browser.mjs verify interview, offer and hire | No shift credit for hiring. Confirm offer policy. |
+| Skilled contractor | /work, /schedule, /careers. work.mjs covers certificate matching, daily terms and completion | Self-declared credential. No automatic renewal. |
+| Business owner and recruiter | /business, /hire, /billing. identity-browser.mjs, work-browser.mjs, commerce.mjs | Test team approval, opt-in candidates, offers, listing and seat limits. No paid plan. |
+| Customer and service provider | /services, /provider, /bookings/{uuid}, /inbox. commission-browser.mjs, commissions.mjs | Controlled address, quotes, calendar and repeat request. Sandbox settlement open. |
+| Client and freelancer | /freelance, /projects/{uuid}, /contracts/{uuid}, /billing. commission-browser.mjs, commissions.mjs, commerce.mjs | Versions and disputes verified. No escrow, live milestone settlement or staffed resolution. |
+| Reviewer, support, finance, administrator | /admin, /contact and /notifications. identity.mjs, work.mjs, commissions.mjs, commerce-browser.mjs, commerce.mjs | Independent staff and MFA in tests. No live roster. |
+| All account roles | /dashboard, /settings, /passport, /p/view. identity-browser.mjs, identity.mjs, second-client.mjs | Consent, sharing, upload, export and revocation tested. Policy and retention review pending. |
+
+| Blueprint pages | Evidence and exception |
+|---|---|
+| 1–3 | Public guidance, role switching and a free application without a CV. No work guarantee. Q1–3. |
+| 4 | Six journeys above. Terms and state checks in work.mjs and commissions.mjs. |
+| 5–6 | Work, Hire, Services, Freelance and Careers destinations. Q2 consent and revocable Skill Passport. |
+| 7 | Private work record and selected proof tested. No competitor field study or interview result claimed. |
+| 8 | Q5 employer tools, billing and consented test amounts. Promotion, success fees, real subscriptions and provider charges disabled. |
+| 9 | Q2–5 staff factor, verification, report, appeal, protected files and two-person approvals. Policy reviews and staffing open. |
+| 10 | Three engines, production build, v1 contracts, role denial and /admin. See [application handoff](app-handoff.md). |
+| 11 | Catalog RLS and publication switches in scripts/database.mjs. Guwahati only, no expansion. |
+| 12 | /admin workload, /hire outcomes and scripts/pilot.mjs private report. pilot.test.mjs covers known cohorts. No live feed. |
+| 13 | Case, payment, recovery and cost controls. See release.md and operations.md. Independent sign-offs open. |
+| 14 | Phases and synthetic drills documented. Field recruitment and rollout await approval. |
+| 15 | Both founders review observed demand, economics and support before expansion or app investment. No live evidence yet. |

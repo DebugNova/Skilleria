@@ -94,7 +94,7 @@ h3{font-size:21px;letter-spacing:-.024em}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 .foot{padding-block:22px}
 .trust{gap:8px;color:var(--teal);font-weight:600}
-.skeleton{margin-block:44px;min-height:50vh;background:linear-gradient(110deg,#f0f8f6 30%,#fbfdfc 45%,#f0f8f6 60%);background-size:300% 100%;border-radius:16px;animation:pulse 1.4s infinite}
+.skeleton{margin-block:44px;min-height:100svh;background:linear-gradient(110deg,#f0f8f6 30%,#fbfdfc 45%,#f0f8f6 60%);background-size:300% 100%;border-radius:16px;animation:pulse 1.4s infinite}
 @keyframes pulse{to{background-position:100% 0}}
 html:not([lang=en]) :is(h1,h2,h3){letter-spacing:0;line-height:1.35}
 html:not([lang=en]) h1{font-size:clamp(38px,4.6vw,64px)}

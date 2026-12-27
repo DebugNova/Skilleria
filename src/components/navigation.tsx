@@ -18,7 +18,7 @@ function Dialog({label,trigger,children,close,style=''}:{label:string,trigger:Re
     </dialog>
   </>
 }
-export function Navigation({lang}:{lang:Locale}){
+export function Navigation({lang,accounts}:{lang:Locale,accounts:boolean}){
   const t=copy[lang],path=usePathname()
   const [signed,setSigned]=useState(false)
   const [offline,setOffline]=useState(false)
@@ -33,7 +33,7 @@ export function Navigation({lang}:{lang:Locale}){
     window.addEventListener('online',sync)
     return ()=>{window.removeEventListener('storage',session);window.removeEventListener('skilleria-session',session);window.removeEventListener('offline',sync);window.removeEventListener('online',sync)}
   },[])
-  const sign=signed?<a href="/dashboard">{t.account}</a>:<a href={'/login?next='+encodeURIComponent(path)} onClick={e=>{
+  const sign=!accounts?null:signed?<a href="/dashboard">{t.account}</a>:<a href={'/login?next='+encodeURIComponent(path)} onClick={e=>{
     e.currentTarget.href='/login?next='+encodeURIComponent(location.pathname+location.search)
   }}>{t.sign}</a>
   const links=(['work','services','freelance','careers'] as const).map(key=>

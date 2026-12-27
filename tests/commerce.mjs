@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { freshDatabase } from '../scripts/database.mjs'
+import { recover } from './recovery.mjs'
 const db = await freshDatabase().catch((e) => {
   console.error(e.message, e.position)
   process.exit(1)
@@ -141,6 +142,7 @@ try {
   assert.equal((await reviewer()).orders.length, 0)
   assert.equal((await lead()).exceptions.length, 5)
   assert.equal(Number((await q('select count(*) n from commerce_private.journal')).n), 1)
+  await recover(db, buyer, other, id)
   await denied(buyer('order', { team, ...terms }))
   console.log(
     'Q5.1 private grants, signed fixtures, mismatch quarantine, duplicate event and delayed failure passed',
@@ -248,6 +250,14 @@ try {
   assert.equal((await seller()).ratings[0].stars, 4)
   await buyer('report', { kind: 'unsafe', note: 'Unsafe location' })
   const urgent = (await buyer()).cases.find((c) => c.urgent)
+  const urgentDelivery = async () => (await q(
+    "select count(delivered)::int n from identity_private.outbox where kind='desk.urgent' and recipient=$1",
+    [lead.id],
+  )).n
+  const previous = await urgentDelivery()
+  assert.ok((await lead()).cases.some((c) => c.id === urgent.id && c.urgent))
+  assert.equal(await urgentDelivery(), previous + 1)
+  console.log('Q6.3 urgent alert delivered once to the independent lead inbox')
   await denied(step(reviewer, 'claim', 1, urgent.id))
   await denied(lead('claim', { id: urgent.id, version: 1, note }, 'aal1'))
   await step(lead, 'claim', 1, urgent.id)

@@ -27,7 +27,7 @@ Run `npm.cmd run test:hosted` for an anonymous read-only smoke test, then `npm.c
 ## Reproduce checks
 
 ```powershell
-node node_modules/playwright-core/cli.js install chromium webkit
+node node_modules/playwright-core/cli.js install chromium webkit firefox
 npm.cmd run check
 ```
 
@@ -84,3 +84,35 @@ Start connected development with `npm.cmd run dev -- --hostname localhost`. Use 
 3. A designated MFA reviewer or lead can open [Admin](http://localhost:3000/admin), claim a case, record a decision and close it. Unsafe work and harassment go directly to leads. Use a second independent reviewer for an appeal. Approval of a refund requires two authorized finance staff. No action issues a real payment.
 
 For repeatable drills without hosted accounts run `node tests/commerce.mjs` for the synthetic payment and appeal trace and `node tests/work.mjs` for a wage dispute. After `npm.cmd run build`, run `node tests/commerce-browser.mjs` for the Chromium and WebKit demonstrations. [Test evidence](phase-5-evidence.md) distinguishes these drills from partner verification.
+
+## Try Phase 6
+
+Use a fresh checkout and the three Playwright engines above. Stop your own development server before replacing its dependencies. The clean check can run independently in a new checkout.
+
+```powershell
+npm.cmd ci --no-audit --no-fund
+npm.cmd run check
+npm.cmd run test:lab
+npm.cmd run preview:local
+```
+
+Inspect the homepage, Help, Safety and the three footer notices on a phone and desktop. Preview disallows crawling and returns 404 for /sitemap.xml. The integration suite uses a reserved example origin to test the production-only sitemap and public link cards. To try containment locally, stop preview, set `$env:MAINTENANCE='1'` and restart preview. Expect 503 except on /api/health and static assets. Stop it, set `$env:MAINTENANCE='0'` and restart to recover.
+
+After a build, `npm.cmd run test:release` checks links, screenshots and catalog bursts. `node tests/work-browser.mjs` starts with a public gig, returns from sign-in and exercises all hiring categories. Run `node tests/work.mjs` for attendance and wage evidence. Use `node tests/commission-browser.mjs` for booking and freelance journeys. `node tests/commerce.mjs` covers restore, mismatch containment and urgent alerts. The harnesses close their local servers and disposable databases. Keep test-results private.
+
+### Independent PostgreSQL connections
+
+This optional Windows drill runs entirely on loopback using temporary tools outside the application. The drill creates its own short-lived cluster and selects an unused port. No existing database, connection string, hosted setup or application credentials are needed. Use a fresh shell without inherited PG settings.
+
+```powershell
+$tools = Join-Path $env:TEMP ('skilleria-tools-' + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $tools
+npm.cmd install --prefix $tools --ignore-scripts --no-fund --save-exact @embedded-postgres/windows-x64@18.7.0-beta.19 pg@8.23.1
+node tests/postgres-load.mjs $tools
+```
+
+The test removes the ephemeral cluster after stopping it. The tool directory can be reused. The two development thresholds are zero unexpected errors and p95 below two seconds, with exactly three seats, distinct shifts and confirmations at both 8 and 24 requests. Run the lab on an otherwise idle machine separately from the CI checks.
+
+### Hosted smoke checks
+
+`npm.cmd run test:hosted` calls the SDK and an independent raw HTTP client with the existing Mumbai development configuration. Both checks are anonymous. The optional `tests/second-client.mjs --sessions` drill needs two isolated, freshly confirmed development-only test identities without accounts, supplied as an array of email and password objects through protected standard input. Do not put inputs in commands, files or logs. Follow [development operations](supabase.md) for provisioning, sign-out verification and cleanup. Use no real inboxes.

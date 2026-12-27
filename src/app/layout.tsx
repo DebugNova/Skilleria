@@ -12,7 +12,7 @@ export default async function Layout({children}:{children:React.ReactNode}){
   const lang=language((await headers()).get('x-skilleria-language'))
   const t=copy[lang]
   return <html lang={lang}><body className={geist.className}>
-    <Navigation lang={lang}/>
+    <Navigation lang={lang} accounts={process.env.APP_ENV==='development'}/>
     <main id="main" tabIndex={-1}>{children}</main>
     <footer><div className="wrap foot">
       <Link prefetch={false} href="/safety" className="trust"><ShieldCheck size={20}/>{t.free}</Link>

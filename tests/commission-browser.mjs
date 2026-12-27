@@ -1,5 +1,5 @@
 import { brief, request, quote, service, proposal } from './commission-scenarios.mjs'
-import { chromium, webkit } from 'playwright-core'
+import { chromium, firefox, webkit } from 'playwright-core'
 import { randomUUID } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { freshDatabase } from '../scripts/database.mjs'
@@ -210,6 +210,7 @@ async function exercise(engine, executablePath) {
 try {
   await exercise(chromium, process.env.CHROME_BIN)
   await exercise(webkit, process.env.WEBKIT_BIN)
+  await exercise(firefox, process.env.FIREFOX_BIN)
 } finally {
   await local.close()
 }

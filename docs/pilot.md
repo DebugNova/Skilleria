@@ -66,3 +66,22 @@ Review at least 150 completed assignments and two mature 30-day cohorts. Initial
 ## Development counters
 
 Phase 3 shows completed applications, cancellations including withdrawals, and minutes from publication to first full capacity per vacancy. A replacement does not reset the original fill time. Permanent hires are separate from completed shifts. All current exercises are synthetic and excluded from pilot metrics. The development counters do not establish demand or any expansion threshold.
+
+## Weekly report input
+
+The [report compiler](../src/domain/pilot.ts) produces a private terminal dashboard from one authorized aggregate export per market, area, category, acquisition channel and week. Use `node scripts/pilot.mjs` with JSON on standard input, or add `--drill` for a separate test-only run. See [the known cohort](../tests/pilot.test.mjs). No browser tracker, third-party analytics, real export or live reporting job has been enabled.
+
+Supply week as the Monday date YYYY-MM-DD in IST, market guwahati, area and category from the catalog, channel direct, referral, field or paid, and observations. Each observation has four fields. Use a stable, opaque 32-character lowercase hex key scoped to the measurement unit, metric, test boolean and value. Never derive a key from a contact. Duplicate values collapse. Conflicting retries fail. The source must derive cohort membership and eligibility, project only authorized observations and remove identifiers, free text and sensitive fields. Keep keys and small groups private. Never send a raw audit trail.
+
+| Metrics | One key per | Value |
+|---|---|---|
+| supply, demand, unfilled, employerCancellations | Eligible person per window, qualified seat or request, unfilled seat, employer cancellation | 1 |
+| responseMinutes, fillMinutes, resolutionMinutes | Responded request, filled request or resolved case | Nonnegative integer minutes. Show median and nearest-rank p90. |
+| filled, hired, completed, buyerCancelled, sellerCancelled, absent | Eligible due seat, mature application, due booking or expected worker under the definitions above | 1 for yes, 0 for no |
+| paidOnTime, disputed, refunded | Payment due, completed outcome or paid order | 1 or 0. Report unknowns separately. |
+| repeatEmployer, repeatWorker | First eligible person in a cohort with 30 days of follow-up | 1 for a second qualifying event in that window, 0 otherwise |
+| mobileAbandoned, slowRetrySucceeded, noticeDelivered | Consented mobile journey without completion in 24h, retry on a slow connection, enabled notice due for delivery | Binary final outcome, with 1 indicating abandonment, retry success or delivery respectively |
+| outcomes, newPayingEmployers, firstWorkerOutcomes | Completed outcome, first payer, first worker completion | 1 |
+| revenue, costs, acquisitionSpend | Net revenue posting, actual variable cost or attributable spend | Integer paise, including explicit zeros. No estimated plan allocation. Record method before including subscription revenue. |
+
+Pass null for pending or unknown observations. Results show the valid sample n and pending separately. Missing denominators produce null. Averages round to whole paise. Drill and pilot results cannot mix. The operator must verify coverage, data consent, cancellations, allocation, severity and observation window against source records before using results. Never interpret a missing export as zero demand.
