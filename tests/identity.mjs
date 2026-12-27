@@ -240,7 +240,15 @@ try {
   assert.ok((await load()).messages.every((m) => m.seen))
   await as(lead, 'aal2')
   await assert.rejects(run('restrict', { id: lead.id, restricted: true, reason: 'Self test' }), /DENIED/)
-  await run('restrict', { id: peer.id, restricted: true, reason: 'Q2 test' })
+  await assert.rejects(run('restrict', { id: peer.id, restricted: true, reason: 'Q2 test' }), /DENIED/)
+  const desk = async (cmd, data = {}) =>
+    (await query('select public.commerce_v1($1,$2) as data', [cmd, { request: randomUUID(), ...data }])).data
+  await as(reviewer, 'aal2')
+  await desk('suspend', { id: peer.id, note: 'Example restriction' })
+  await as(peer)
+  assert.equal((await load()).account.restricted, false)
+  await as(lead, 'aal2')
+  await desk('approve', { id: (await desk('load')).approvals[0].id, note: 'Independent check' })
   await as(peer)
   await assert.rejects(run('role', { role: 'worker' }), /DENIED/)
   await as(outsider)

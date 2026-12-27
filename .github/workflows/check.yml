@@ -1,4 +1,4 @@
-name: Foundation, identity, hiring, services and freelance
+name: Foundation, identity, work, services, commerce and trust
 on: [push, pull_request]
 permissions:
   contents: read

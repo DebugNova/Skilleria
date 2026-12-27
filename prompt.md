@@ -67,7 +67,9 @@ Complete the phase checklist and docs/qa.md group Q4 plus affected regressions. 
 [Read the phase plan](phases/05-payments-trust.md)
 
 ```text
-Wait for explicit Phase 5 founder instruction. Use the main checkout under OneDrive/Documents/ChatGPT/skilleria. Confirm origin/main, inspect the latest push workflow and read docs/phase-4-evidence.md. Check skilleria-dev in Mumbai on Free and preserve 20261226064920, 20261226103909, 20261226115602 and 20261226173326. Do not replay or reset hosted history. Rerun npm run test:hosted and npm run check. Preserve separate approval, dispute and payment states. Use synthetic inputs only and no unapproved partner activation. After completing the phase, verify the GitHub push, commit, tree and workflow under D07.
+The founders authorized Phase 5, the push to main and synthetic pricing. They explicitly left partner checks open. Read docs/phase-5-evidence.md and STATUS.md first. The development work below is implemented. Preserve migration 20261226181659 alongside the previous four. Never replay it. Resume only the open Q5.1 and Q5.3 partner work when a provider and terms are approved. No live keys or money.
+
+Original implementation brief follows. Use the main checkout under OneDrive/Documents/ChatGPT/skilleria. Confirm origin/main, inspect the latest push workflow and read docs/phase-4-evidence.md. Check skilleria-dev in Mumbai on Free and preserve 20261226064920, 20261226103909, 20261226115602 and 20261226173326. Do not replay or reset hosted history. Rerun npm run test:hosted and npm run check. Preserve separate approval, dispute and payment states. Use synthetic inputs only and no unapproved partner activation. After completing the phase, verify the GitHub push, commit, tree and workflow under D07.
 
 Implement Phase 5 of Skilleria in the existing skilleria folder. Read AGENTS.md, STATUS.md, DECISIONS.md, phases/05-payments-trust.md and its linked references. Inspect the working tree and verify prerequisites before editing. Preserve existing work.
 
@@ -81,6 +83,8 @@ Complete the phase checklist and docs/qa.md group Q5 plus affected regressions. 
 [Read the phase plan](phases/06-release.md)
 
 ```text
+Wait for explicit founder authorization. Check STATUS.md and docs/phase-5-evidence.md, verify origin/main, the push workflow and all five development migrations ending with 20261226181659. Preserve hosted history. Confirm whether Q5.1 and Q5.3 have partner evidence. Keep unverified checkout disabled and never report a completed launch without the release gates.
+
 Implement Phase 6 of Skilleria in the existing skilleria folder. Read AGENTS.md, STATUS.md, DECISIONS.md, phases/06-release.md and its linked references. Inspect the working tree and verify prerequisites before editing. Preserve existing work.
 
 Audit the entire website against the 15-page blueprint coverage, run all acceptance groups, fix defects, verify mobile layouts, language, accessibility, privacy, performance, SEO, analytics, support, backup restoration and rollback. Complete the release record. Within approved scope, deploy to the verified production target and perform live smoke checks. If access or approval is missing, prepare a release candidate and report the precise blockers. Distinguish code readiness, public rollout, open categories and real payments. Deliver operating instructions and the app handoff without starting a native app.

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
-  title: Skilleria catalog, identity, hiring, services and freelance
-  version: 1.3.0
+  title: Skilleria catalog, identity, hiring, services, freelance, commerce and trust
+  version: 1.4.0
 paths:
   /api/health:
     get:
@@ -83,7 +83,7 @@ paths:
               properties:
                 cmd:
                   type: string
-                  enum: [load, export, consent, preferences, profile, role, share, revoke, create, invite, cancelInvite, accept, leave, remove, transfer, resume, evidence, read, discard, submit, claim, review, report, escalate, restrict, seen, withdraw, close]
+                  enum: [load, export, consent, preferences, profile, role, share, revoke, create, invite, cancelInvite, accept, leave, remove, transfer, resume, evidence, read, discard, submit, claim, review, report, escalate, seen, withdraw, close]
                 payload:
                   type: object
                   properties:
@@ -241,6 +241,43 @@ paths:
             application/json:
               example: {services: [], projects: [], review: [], issues: []}
         '400': {description: Invalid, expired, stale, overlapping, denied or throttled action. Recheck terms before retry.}
+        '401': {description: Authentication required}
+        '403': {description: Missing execution grant}
+  /rest/v1/rpc/commerce_v1:
+    post:
+      summary: Synthetic billing, reviews, support and staff approvals
+      description: See contracts.md for per-command fields and permissions. No browser command can settle an order.
+      security: [{publishable: [], session: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cmd, payload]
+              properties:
+                cmd:
+                  enum: [load, order, cancelOrder, cancelPlan, rate, reply, challenge, report, attach, claim, escalate, decide, remove, retain, closeCase, appeal, suspend, restore, refund, approve, decline]
+                payload:
+                  type: object
+                  properties:
+                    view: {enum: [contact, billing, admin]}
+                    request: {type: string, format: uuid}
+                    id: {type: string, format: uuid}
+                    team: {type: string, format: uuid}
+                    project: {type: string, format: uuid}
+                    price: {enum: [test-1]}
+                    expected: {type: integer, minimum: 1}
+                    amount: {type: integer, minimum: 1}
+                    version: {type: integer, minimum: 1}
+                    consent: {type: boolean}
+                    stars: {type: integer, minimum: 1, maximum: 5}
+                    note: {type: string, maxLength: 500}
+                    kind: {enum: [wage, unsafe, harassment, abuse, refund, support]}
+            example: {cmd: load, payload: {view: contact}}
+      responses:
+        '200': {description: Authorized workspace or empty write acknowledgement}
+        '400': {description: Invalid, denied, stale, conflict or limit}
         '401': {description: Authentication required}
         '403': {description: Missing execution grant}
 components:

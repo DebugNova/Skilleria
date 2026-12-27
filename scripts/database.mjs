@@ -30,6 +30,8 @@ async function types(db) {
   assert.deepEqual(fn.proargnames,['q','area','kind','after_id'])
   assert.equal(fn.args,'text, text, text, integer')
   assert.equal(fn.ret,'jsonb')
+  const {rows:commerce}=await db.query("select oidvectortypes(proargtypes) args,prorettype::regtype::text ret from pg_proc where proname='commerce_v1' and pronamespace='public'::regnamespace")
+  assert.deepEqual(commerce,[{args:'text, jsonb',ret:'jsonb'}])
   const {rows:commissions}=await db.query("select proname,oidvectortypes(proargtypes) args,prorettype::regtype::text ret from pg_proc where proname like 'commission%v1' and pronamespace='public'::regnamespace order by proname")
   assert.deepEqual(commissions,[{proname:'commission_board_v1',args:'',ret:'jsonb'},{proname:'commission_v1',args:'text, jsonb',ret:'jsonb'}])
   const {rows:work}=await db.query("select proname,oidvectortypes(proargtypes) args,prorettype::regtype::text ret from pg_proc where proname like 'work%v1' and pronamespace='public'::regnamespace order by proname")

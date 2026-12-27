@@ -34,16 +34,13 @@ function Reason({
   cmd,
   team,
   id,
-  restricted,
 }: {
   c: Controls
-  cmd: 'report' | 'review' | 'restrict' | 'escalate'
+  cmd: 'report' | 'review' | 'escalate'
   team?: Team
   id?: string
-  restricted?: boolean
 }) {
   const { save, l } = c
-  const action = cmd === 'restrict' && !restricted ? 'restore' : cmd
   return (
     <form
       onSubmit={(e) => {
@@ -55,7 +52,6 @@ function Reason({
             reason: String(f.get('reason')),
             state: String(f.get('state') ?? ''),
             id: id ?? null,
-            restricted: !!restricted,
             team: team?.id ?? String(f.get('team')),
           },
           team,
@@ -91,7 +87,7 @@ function Reason({
         {l('reason')}
         <textarea required name="reason" minLength={5} maxLength={500} />
       </label>
-      <button className="btn">{l(action)}</button>
+      <button className="btn">{l(cmd)}</button>
     </form>
   )
 }
@@ -288,7 +284,6 @@ export function Admin(c: Controls) {
             </>
           )}
           {(t.assigned || t.canRevoke) && <Reason cmd="review" c={c} team={t} />}
-          {t.subject && <Restrictions c={c} id={t.subject} />}
         </section>
       ))}
       <section className="panel">
@@ -299,9 +294,7 @@ export function Admin(c: Controls) {
             <small>{r.team}</small>
             <p>{r.reason}</p>
             {r.escalated && <strong>{l('escalate')}</strong>}
-            {r.subject ? (
-              <Restrictions c={c} id={r.subject} />
-            ) : (
+            {!r.subject && (
               !r.escalated && (
                 <Reason cmd="escalate" c={c} team={w.queue?.find((t) => t.id === r.team)} id={r.id} />
               )
@@ -327,17 +320,5 @@ export function Admin(c: Controls) {
         ))}
       </section>
     </>
-  )
-}
-function Restrictions({ c, id }: { c: Controls; id: string }) {
-  return (
-    <details>
-      <summary>
-        {c.l('restrict')} / {c.l('restore')}
-      </summary>
-      <small>{id}</small>
-      <Reason c={c} cmd="restrict" id={id} restricted />
-      <Reason c={c} cmd="restrict" id={id} restricted={false} />
-    </details>
   )
 }

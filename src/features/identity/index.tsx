@@ -1,5 +1,8 @@
 'use client'
 /* eslint-disable @next/next/no-html-link-for-pages -- Full navigations discard private views. */
+import { Commerce } from '../commerce'
+import { textFor } from '../commerce/copy'
+import { ReceiptText, MessagesSquare } from 'lucide-react'
 import { Commissions } from '../commissions'
 import { labelsFor } from '../commissions/copy'
 import { commissionPath } from '@/domain/commissions'
@@ -317,11 +320,14 @@ function Account({ c, path, invite }: { c: Controls; path: string; invite: strin
     ['dashboard', UserRound],
     ['passport', BookOpen],
     ['business', Building2],
+    ['contact', MessagesSquare],
+    ['billing', ReceiptText],
     ['notifications', Bell],
     ['settings', Settings2],
     ['admin', ShieldCheck],
   ] as const
-  const title = (k: (typeof tabs)[number][0]) => (k === 'passport' ? t.passport : l(k))
+  const title = (k: (typeof tabs)[number][0]) =>
+    k === 'passport' ? t.passport : k === 'billing' || k === 'contact' ? textFor(lang)(k) : l(k)
   const logout = (
     <button
       onClick={() =>
@@ -425,6 +431,9 @@ function Account({ c, path, invite }: { c: Controls; path: string; invite: strin
         )}
         {active === 'passport' && <Passport {...c} />}
         {active === 'business' && <Business c={c} invite={invite} id={path.split('/')[1]} />}
+        {(active === 'contact' || active === 'billing' || (active === 'admin' && w.authority)) && (
+          <Commerce key={a.id + w.authority} c={c} path={active} />
+        )}
         {active === 'settings' && <Settings {...c} />}
         {active === 'admin' && (
           <>
@@ -446,25 +455,39 @@ function Account({ c, path, invite }: { c: Controls; path: string; invite: strin
                 <strong>
                   {!m.seen && '● '}
                   {l('event')} ·{' '}
-                  {m.kind.startsWith('commission.')
-                    ? labelsFor(lang)(m.kind.slice(11))
-                    : words(lang)(m.kind) !== m.kind
-                      ? words(lang)(m.kind)
-                      : l(
-                          (
-                            {
-                              consent: 'onboarding',
-                              create: 'create',
-                              review: 'review',
-                              submit: 'submit',
-                              accept: 'accept',
-                              remove: 'remove',
-                              leave: 'leave',
-                              transfer: 'transfer',
-                              report: 'report',
-                            } as Record<string, Label>
-                          )[m.kind] ?? 'event',
-                        )}
+                  {m.kind.startsWith('desk.') ? (
+                    <a
+                      href={
+                        m.kind === 'desk.invoice'
+                          ? '/billing'
+                          : m.kind === 'desk.urgent' && w.authority
+                            ? '/admin'
+                            : '/contact'
+                      }
+                    >
+                      {textFor(lang)(m.kind.slice(5) + 'Notice')}
+                    </a>
+                  ) : m.kind.startsWith('commission.') ? (
+                    labelsFor(lang)(m.kind.slice(11))
+                  ) : words(lang)(m.kind) !== m.kind ? (
+                    words(lang)(m.kind)
+                  ) : (
+                    l(
+                      (
+                        {
+                          consent: 'onboarding',
+                          create: 'create',
+                          review: 'review',
+                          submit: 'submit',
+                          accept: 'accept',
+                          remove: 'remove',
+                          leave: 'leave',
+                          transfer: 'transfer',
+                          report: 'report',
+                        } as Record<string, Label>
+                      )[m.kind] ?? 'event',
+                    )
+                  )}
                 </strong>
                 <time>{date(m.created, lang)} IST</time>
               </div>

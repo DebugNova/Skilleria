@@ -74,3 +74,13 @@ Use connected development with separate authorized synthetic sessions. The anony
 5. Shortlist, discuss and accept one proposal. From My activity the freelancer starts the first milestone and submits a test text file. Ask for a revision, submit again and compare both private versions before approval. Dispute the second delivery with a reason. Try the conversation, attachment preview, unread marker and block controls. Blocking stops future contact and access to shared files. Preserve the agreement for review.
 
 Use rupees in forms and IST for all dates. No payment, refund or real service is available. See [development evidence](phase-4-evidence.md).
+
+## Try Phase 5
+
+Start connected development with `npm.cmd run dev -- --hostname localhost`. Use only approved synthetic accounts in separate browser profiles. There are no permanent test users or staff.
+
+1. Open [Billing](http://localhost:3000/billing) as a verified team owner. Review the ₹499 test price, limits and terms. Consent, create an order, reload and cancel it. A pending order grants nothing. A buyer can also inspect the total for a completed service or freelance project. Real checkout and funded milestones are unavailable.
+2. Go to [Support & reviews](http://localhost:3000/contact). Open a test case and add a plain-text note. Try the shift dispute action for a wage issue. Review completed work, reply to a review or challenge it. Use [Settings](http://localhost:3000/settings) to disable in-app updates.
+3. A designated MFA reviewer or lead can open [Admin](http://localhost:3000/admin), claim a case, record a decision and close it. Unsafe work and harassment go directly to leads. Use a second independent reviewer for an appeal. Approval of a refund requires two authorized finance staff. No action issues a real payment.
+
+For repeatable drills without hosted accounts run `node tests/commerce.mjs` for the synthetic payment and appeal trace and `node tests/work.mjs` for a wage dispute. After `npm.cmd run build`, run `node tests/commerce-browser.mjs` for the Chromium and WebKit demonstrations. [Test evidence](phase-5-evidence.md) distinguishes these drills from partner verification.

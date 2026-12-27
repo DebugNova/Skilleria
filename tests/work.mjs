@@ -17,17 +17,20 @@ async function actor(staff = false) {
     await q("insert into auth.mfa_factors values($1,$2,'verified')", [factor, id])
     await q("insert into identity_private.staff values($1,'reviewer',$2)", [id, factor])
   }
-  const call = async (cmd = 'load', data = {}, aal = 'aal2') =>
+  const call = async (cmd = 'load', data = {}, aal = 'aal2', desk = false) =>
     db.transaction(async (tx) => {
       await tx.query("select set_config('request.jwt.claims',$1,true)", [
         JSON.stringify({ sub: id, session_id: session, aal }),
       ])
       await tx.exec('set local role authenticated')
       return (
-        await tx.query('select public.work_v1($1,$2) as data', [cmd, { request: randomUUID(), ...data }])
+        await tx.query(
+          desk ? 'select public.commerce_v1($1,$2) as data' : 'select public.work_v1($1,$2) as data',
+          [cmd, { request: randomUUID(), ...data }],
+        )
       ).rows[0].data
     })
-  return Object.assign(call, { id, session })
+  return Object.assign(call, { id, session, desk: (cmd, data) => call(cmd, data, 'aal2', true) })
 }
 const stamp = (hours) =>
   new Date(Math.floor(Date.now() / 60000) * 60000 + (hours + 5.5) * 3600000).toISOString().slice(0, 16)
@@ -175,7 +178,25 @@ try {
     assert.ok((await reviewer()).issues.find((x) => x.id === issue.id).evidence)
     await reviewer('resolve', { issue: issue.id, version: 2, note: 'Reviewed evidence', decision })
   }
+  const ticket = (await worker.desk()).cases.find((c) => c.kind === 'wage')
+  assert.equal(ticket.state, 'open')
+  await worker.desk('attach', { id: ticket.id, version: ticket.version, note: 'Shift log attached' })
+  assert.ok(!(await owner.desk()).cases.some((c) => c.id === ticket.id))
   await review('dispute')
+  const resolved = (await worker.desk()).cases.find((c) => c.id === ticket.id)
+  assert.equal(resolved.state, 'decided')
+  assert.equal(resolved.history.at(-1).note, 'Reviewed evidence')
+  await reviewer.desk('closeCase', {
+    id: ticket.id,
+    version: resolved.version,
+    note: 'Request direct settlement',
+  })
+  assert.equal((await worker.desk()).orders.length, 0)
+  const outcomeId = (await worker.desk()).outcomes[0].record
+  await worker.desk('rate', { id: outcomeId, stars: 3, note: 'Late payment' })
+  await owner.desk('rate', { id: outcomeId, stars: 5, note: 'Good work' })
+  assert.equal((await worker.desk()).ratings[0].stars, 5)
+  console.log('Q5 worker wage dispute, case evidence, decision, closure, no order and mutual reviews passed')
   await act(owner, 'paid', { shift: id })
   await act(worker, 'acknowledge', { shift: id })
   assert.equal((await find(worker)).shifts[0].wage, 'acknowledged')

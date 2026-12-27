@@ -4,7 +4,7 @@
 
 A person should be able to take a shift, prove what they did and use that experience to get their next job. A business should know who has actually accepted. A customer should know what a service will cost before agreeing. Use those three outcomes to judge every release.
 
-**Phase 4 passed Q1–Q4 in development.** Open [STATUS](STATUS.md) and [test evidence](docs/phase-4-evidence.md) for hosted results and release limits. [Try Services and Freelance](docs/development.md#try-phase-4) or see the [API contract](docs/openapi.yaml) and [prompts](prompt.md). The public brand is Skilleria. Use the skilleria checkout on main.
+**Phase 5 uses synthetic pricing.** [Try billing, reviews and support](docs/development.md#try-phase-5). [STATUS](STATUS.md) and [Q5 evidence](docs/phase-5-evidence.md) record verified results and the remaining partner checks. See the [API contract](docs/openapi.yaml) and [prompts](prompt.md). The public brand is Skilleria. Use the skilleria checkout on main.
 
 Run `npm ci`, `npm run build` and `npm run preview:local` for the disposable catalog demo. For Find Work, Hire Talent and Careers follow [the connected development walkthrough](docs/development.md#try-phase-3). Read [AGENTS.md](AGENTS.md) before changes.
 

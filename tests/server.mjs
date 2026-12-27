@@ -5,6 +5,7 @@ export async function serve(mode='local'){
   delete env.SUPABASE_ACCESS_TOKEN
   delete env.Q2_TEMP
   delete env.Q4_TEMP
+  delete env.Q5_TEMP
   if(mode==='identity'){
     env.APP_ENV='development'
     env.NEXT_PUBLIC_SUPABASE_URL='https://identity-test.supabase.co'

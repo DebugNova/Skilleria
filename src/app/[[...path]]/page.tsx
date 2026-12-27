@@ -1,5 +1,7 @@
 import {commissionPath} from '@/domain/commissions'
 import {workPath} from '@/domain/work'
+import Link from 'next/link'
+import {textFor} from '@/features/commerce/copy'
 import {Identity} from '@/features/identity'
 import {identityRoute,returnPath} from '@/domain/identity'
 import {translate} from '@/features/identity/copy'
@@ -46,6 +48,11 @@ export default async function Page(props:Props){
     <section className="wrap info">
       <h1>{page==='careers'?t.passport:t[page]}</h1>
       <p>{({careers:t.passBody,hire:t.hireBody,help:t.helpBody,safety:t.safeBody,unavailable:t.later,error:t.errorBody})[page]}</p>
+      {(page==='safety'||page==='help')&&<>
+        <p>{textFor(lang)('danger')}</p>
+        <p>{textFor(lang)('guide')}</p>
+        <Link prefetch={false} className="btn" href="/contact">{textFor(lang)('contact')} <ArrowRight size={18}/></Link>
+      </>}
       <a className="btn" href={page==='hire'?'/business':page==='careers'?'/passport':page==='error'?'/':'/work'}>
         {page==='hire'?translate(lang)('business'):page==='careers'?t.passport:page==='error'?t.retry:t.work}<ArrowRight size={18}/></a>
     </section>

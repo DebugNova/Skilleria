@@ -588,3 +588,19 @@ html:not([lang='en']) .identity h1 {
   font-weight: 650;
   padding-block: 12px;
 }
+
+.commerce {display:grid; gap:20px; grid-template-columns:minmax(0,1fr)}
+.commerce .priceCard {border-top:5px solid var(--teal)}
+.commerce .price {display:block; font-size:2.35rem; letter-spacing:-.04em; color:var(--dark)}
+.commerce .figures {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:10px}
+.commerce .ratings {grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;text-align:center}
+.commerce .figures.ratings div {padding:10px 2px}
+.commerce .figures div {background:#f4f8f7;padding:10px 12px;border-radius:12px}
+.commerce .figures dt {margin:0}
+.commerce .figures dd {font-size:1.4rem;font-weight:650}
+.commerce .safetyCall {color:#7c3818; background:#fff4e5;padding:14px;border-radius:12px}
+.commerce .safetyCall svg {color:inherit}
+.caseTrail {border-left:2px solid var(--line);padding-left:18px}
+.caseTrail li+li {margin-top:16px}
+.commerce details form {padding-bottom:16px}
+.commerce summary {overflow-wrap:anywhere}

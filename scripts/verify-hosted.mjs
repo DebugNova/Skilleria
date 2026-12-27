@@ -16,5 +16,8 @@ if(error||!data?.available||data.areas?.length!==5||!Array.isArray(data.items)){
   const listings=await db.rpc('commission_board_v1').abortSignal(AbortSignal.timeout(8000))
   const denied=await db.rpc('commission_v1',{cmd:'load',payload:{}}).abortSignal(AbortSignal.timeout(8000))
   if(listings.error||!Array.isArray(listings.data.services)||!Array.isArray(listings.data.briefs)||denied.error?.code!=='42501')throw Error('Check commission migration and anonymous grants')
+  const desk=await db.rpc('commerce_v1',{cmd:'load',payload:{}}).abortSignal(AbortSignal.timeout(8000))
+  if(desk.error?.code!=='42501')throw Error('Check commerce migration and anonymous grants')
+  console.log('Hosted anonymous commerce denial passed')
   console.log('Hosted service and freelance discovery and anonymous private denial passed')
 }

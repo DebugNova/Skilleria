@@ -2,7 +2,7 @@
 
 [Project](../README.md) / [Status](../STATUS.md) / [Release](release.md)
 
-[Phase 1 results](phase-1-evidence.md) cover Q1. [Phase 2 results](phase-2-evidence.md) cover development Q2. [Phase 3 evidence](phase-3-evidence.md) covers the four employment journeys and hosted races. [Phase 4 evidence](phase-4-evidence.md) covers Q4. Q5 and Q6 remain pending.
+[Phase 1 results](phase-1-evidence.md) cover Q1. [Phase 2 results](phase-2-evidence.md) cover development Q2. [Phase 3 evidence](phase-3-evidence.md) covers the four employment journeys and hosted races. [Phase 4 evidence](phase-4-evidence.md) covers Q4. [Q5 evidence](phase-5-evidence.md) covers the synthetic scope. Provider verification and Q6 remain open.
 
 ## Shared checks for all phases
 
@@ -42,10 +42,12 @@
 
 ## Q5 · Commerce and trust
 
+The local fixture equivalents for Q5.1 and Q5.3 passed. Only an approved partner sandbox and its independent test statement can close those two checks. Q5.2 covers the synthetic plan. No worker payment is required.
+
 - [ ] Q5.1 Test successful, cancelled, failed, timed-out, mismatched and repeated provider notifications. Reject invalid signatures. Redirect alone grants nothing.
-- [ ] Q5.2 Exercise subscription renewal, failed renewal, grace, cancellation, entitlement expiry, invoice and a duplicate request. Keep applying free.
+- [x] Q5.2 Exercise subscription renewal, failed renewal, grace, cancellation, entitlement expiry, invoice and a duplicate request. Keep applying free.
 - [ ] Q5.3 Test partial and full refunds, failed transfer, recovery, reversal and dispute. Match provider totals, orders, journal and net balances to the paise.
-- [ ] Q5.4 Reject unrelated and duplicate reviews. Process a complaint, urgent escalation, staff conflict, restricted action and independent appeal. Verify audit evidence.
+- [x] Q5.4 Reject unrelated and duplicate reviews. Process a complaint, urgent escalation, staff conflict, restricted action and independent appeal. Verify audit evidence.
 
 ## Q6 · Production
 

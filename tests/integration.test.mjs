@@ -14,7 +14,7 @@ for (const mode of ['local','preview','production']) test(mode+' production serv
       assert.equal(response.status,200)
       assert.deepEqual((await response.json()).items,[])
       assert.equal((await get('/bad-route')).status,404)
-      for(const path of ['/work','/services','/freelance','/careers','/hire','/help','/safety','/unavailable','/error','/legal/privacy','/login','/admin']){
+      for(const path of ['/work','/services','/freelance','/careers','/hire','/help','/safety','/unavailable','/error','/legal/privacy','/login','/admin','/billing','/contact']){
         const result=await get(path)
         assert.equal(result.status,200,path)
         assert.match(await result.text(),/noindex/)
@@ -31,7 +31,7 @@ for (const mode of ['local','preview','production']) test(mode+' production serv
     assert.match(root.headers.get('content-security-policy'),/frame-ancestors 'none'/)
     if(mode==='production')assert.match(html,/rel="canonical" href="https:\/\/example.org\/"/)
     else assert.match(html,/noindex/)
-    for(const path of ['/settings','/p/sample','/work?q=test'])assert.match(await (await get(path)).text(),/noindex/)
+    for(const path of ['/settings','/billing','/contact','/p/sample','/work?q=test'])assert.match(await (await get(path)).text(),/noindex/)
     assert.doesNotMatch(server.logs()+html,/sbp_[a-f0-9]{20}|sb_secret_|SUPABASE_ACCESS_TOKEN|SUPABASE_SECRET_KEY|service_role/i)
   }finally{await server.close()}
 })

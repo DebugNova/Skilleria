@@ -1,10 +1,10 @@
 # Skilleria project status
 
-**26 December 2026 · Phase 4 verified in development · Phase 5 awaits founder instruction**
+**27 December 2026 · Phase 5 synthetic scope complete · Partner checks open**
 
 Open [development instructions](docs/development.md) for desktop, phone and test commands. Use the Git checkout of [DebugNova/Skilleria](https://github.com/DebugNova/Skilleria) on main. The old Desktop planning folder lacks the implementation. Keep one working copy.
 
-**Resume here** — Phase 4 is complete for synthetic development. Read [Q4 evidence](docs/phase-4-evidence.md), [decisions](DECISIONS.md) and the [Phase 5 handoff](prompt.md#phase-05--commerce-trust-and-support). Wait for explicit founder instruction. On authorization, fetch origin/main, verify the push run and all four Mumbai migrations, rerun npm run test:hosted and npm run check, then establish the approved sandbox and pricing scope. No release, real registration, paid provider or external contact is authorized.
+**Resume here** — Read [Q5 evidence](docs/phase-5-evidence.md) and [decisions](DECISIONS.md). The founders chose synthetic pricing. Keep checkout off. Before resuming Q5.1 and Q5.3, obtain a named approved test partner, its sandbox configuration through a secure store and the approved tax, invoice, refund and settlement rules. Verify origin/main, the latest push workflow and all five Mumbai migrations. Run npm run test:hosted and npm run check. Implement the partner adapter and match independent sandbox statements. No Phase 6, release, live money or external contact authorized.
 
 | Phase | State | Evidence or requirement |
 |---|---|---|
@@ -12,7 +12,7 @@ Open [development instructions](docs/development.md) for desktop, phone and test
 | [02](phases/02-identity.md) | Verified | [Q2 development results and limits](docs/phase-2-evidence.md) |
 | [03](phases/03-work.md) | Verified | [Q3 hiring journeys, permission checks and races](docs/phase-3-evidence.md) |
 | [04](phases/04-services-freelance.md) | Verified | [Q4 competing quotes, scheduling, contracts, private files and disputes](docs/phase-4-evidence.md) |
-| [05](phases/05-payments-trust.md) | Pending | Sandbox payments, disputes and reconciliation |
+| [05](phases/05-payments-trust.md) | In progress | [Q5 synthetic commerce, reviews, staff approvals and cases](docs/phase-5-evidence.md) passed. Provider portions of Q5.1 and Q5.3 remain open. |
 | [06](phases/06-release.md) | Pending | Production evidence and founder sign-off |
 
 Use Pending / Ready / In progress / Blocked / Verified. Keep a partially blocked phase In progress. Require its full checklist and acceptance suite before marking Verified.
@@ -21,12 +21,16 @@ Use Pending / Ready / In progress / Blocked / Verified. Keep a partially blocked
 
 | Environment | Target | Last applied migration | Last verified |
 |---|---|---|---|
-| Local | Disposable PGlite PostgreSQL | 20261226173326 | 26 December 2026 |
-| Hosted development | skilleria-dev, Mumbai, Free | 20261226173326 | 26 December 2026 via MCP and HTTPS |
+| Local | Disposable PGlite PostgreSQL | 20261226181659 | 27 December 2026 |
+| Hosted development | skilleria-dev, Mumbai, Free | 20261226181659 | 27 December 2026 via MCP and HTTPS |
 | Preview | No deployment | None | Never |
 | Production | No deployment | None | Never |
 
 ## Evidence log
+
+**26–27 December 2026 · Phase 5 · Codex** — Started on clean 6cdbd83 and verified its successful GitHub push workflow. Updated src/features/commerce, identity routes and controls, support pages, three-language copy, CSS, src/server/synthetic-events.ts, hosted types, scripts, tests, CI, package scripts, phase checklist, API contracts and docs. Applied 20261226181659_commerce once on the authorized Mumbai Free development project. Passed npm ci --no-audit --no-fund, npm run db:types, npm run check, npm run test:hosted and the manual tests/hosted-commerce.mjs drill. [Evidence](docs/phase-5-evidence.md) records repaired failures, checks skipped and advisor results. Verified cleanup of all four synthetic identities and dependent records. This commit identifies the submission. Check the [push workflow](https://github.com/DebugNova/Skilleria/actions/workflows/check.yml) against main.
+
+**Try Phase 5** — [Billing, Support & reviews and Admin](docs/development.md#try-phase-5) cover test invoices, disputes, review appeals and staff actions. One plan charge survived three replays and a late failure. The ₹1,050 booking exercise returned to zero after a partial refund, failed payout, retry, reversal and final refund. All money traces are synthetic. No paid partner, deployment or new spending. Development and marketing ceilings remain ₹50,000 and ₹3,00,000.
 
 **26 December 2026 · Phase 4 · Codex** — Clean main matched 8d34e14 and the [preceding workflow](https://github.com/DebugNova/Skilleria/actions/runs/51980307149) passed. Updated src/features/commissions, src/domain/commissions.ts, account routes, three languages, styling, generated types, migration, scripts, tests, Windows CI and docs. Applied 20261226173326_commissions once via MCP after confirming all prior history. Passed npm ci --no-audit --no-fund, npm run db:types, npm run check, npm run test:hosted and manual authenticated tests/hosted-commissions.mjs. [Full evidence](docs/phase-4-evidence.md) records repaired failures, skipped device and policy checks and informational advisors including the composite winner foreign key. Confirmed zero remaining synthetic users, staff, sessions and projects. The commit containing this update identifies the submission.
 

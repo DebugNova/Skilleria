@@ -60,4 +60,16 @@ Claim a case before accessing thread evidence. For absence, compare the roster a
 
 ## Development service and freelance desk
 
-Only synthetic cleaning and home organising may be reviewed. Check the scope, locality, service window and training claim. Reject prohibited tasks, out-of-scope work and descriptions with private information. The reviewer cannot approve their own listing or brief. Review the /admin exception list for overlapping offers, expired requests, late milestones, absences, reports and disputes. A concern can freeze progress without determining fault. No staff view grants general access to address, photos, attachments or delivery content. Keep case resolution, settlement and live support for separately authorized work.
+Only synthetic cleaning and home organising may be reviewed. Check the scope, locality, service window and training claim. Reject prohibited tasks, out-of-scope work and descriptions with private information. The reviewer cannot approve their own listing or brief. Review the /admin exception list for overlapping offers, expired requests, late milestones, absences, reports and disputes. A concern can freeze progress without determining fault. No staff view grants general access to address, photos, attachments or delivery content. Use the support queue to decide reported concerns. Contract progression, settlement and live support require separate checks.
+
+## Development support and finance drills
+
+Start on /admin. Check urgent, overdue and unassigned cases, pending approvals, payment exceptions and listing reviews. These are synthetic workload counts. They are excluded from pilot metrics. The development inbox is unstaffed. The safety link uses India's [emergency response number](https://www.mha.gov.in/index.php/scheme/dial-112-emergency-response-support-system-erss). Never use this test queue for a real emergency.
+
+- Claim only independent cases. Record the reason, check the linked context and attached text, and write a decision suitable for the participant. Keep sensitive notes out of participant-visible decisions. Urgent incidents require a lead. Resolve wage and attendance issues through the hiring desk first. Close in the support desk. Appeals require a different reviewer.
+- For reviews, check the specific completed outcome, author and reply. Remove or retain with a reason, preserve the history and allow the participant to appeal. The appeal reviewer may restore the review. Promotions are disabled.
+- For suspensions or restorations, one staff member proposes a change on a nonstaff account. A different lead checks the proposal. Suspension revokes sharing and turns off marketing. Restoration does not turn marketing back on.
+- For a refund, confirm the order, remaining untransferred amount and reason. Two finance-authorized staff including an independent lead must approve. Keep all amounts in paise. A matched test event is still required. Never repay an uncertain transfer. Review failed or reversed attempts against a fresh statement before a new attempt. Follow up on missing orders and chargebacks separately. No live disbursement, scheduler or statement feed exists.
+- Delivery is in-app only. The transactional outbox stores message kinds, with one entry per event and recipient. A failed read can retry on the next verified load. Users control optional notices in Settings. No email or SMS is sent.
+
+Partner onboarding, accepted commercial terms, response coverage, retention, support ownership, external messaging and India-specific policy review remain open.
